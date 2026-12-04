@@ -1,0 +1,171 @@
+{
+  "target_features_sent": {
+    "acousticness": 0.0905,
+    "danceability": 0.6638,
+    "energy": 0.7835,
+    "instrumentalness": 0.0088,
+    "liveness": 0.1902,
+    "loudness": -4.9087,
+    "speechiness": 0.0703,
+    "tempo": 123.5865,
+    "valence": 0.5944
+  },
+  "n_calls_per_variant": 10,
+  "variants": {
+    "V0 5 random seeds + targets, featureWeight=2 (current protocol)": {
+      "http_statuses": [
+        200
+      ],
+      "returned": 892,
+      "unique": 874,
+      "english_share": 0.308,
+      "popularity_p50_p90_max": [
+        42.0,
+        51.0,
+        63.0
+      ],
+      "n_popularity_ge_60": 3,
+      "fold0_heldout_retrieved": [],
+      "seed_input_songs_echoed": 0,
+      "non_dataset_playlist_songs_retrieved": 0,
+      "example_results": [
+        "Megham Karigena (From \"Thiru\") -- Anudeep Dev, Krishna Kanth, Anirudh Ravichander (pop 44)",
+        "DIESELDYRKAN 2025 -- FESTEN, Erik Meduza, Greta Tuborg (pop 47)",
+        "肯定 -- RE-D, 是二哈ya, Masta (pop 48)",
+        "E.T. -- Deepierro (pop 43)",
+        "Fushigi Purupuru Pururin Rin! -- Rumi Shishido (pop 43)",
+        "BLESSINGS -- Naïka (pop 53)",
+        "In the Heights -- Lin-Manuel Miranda, 'In The Heights' Original Broadway Company, In The Heights (Original Cast Recording) (pop 48)",
+        "Pour Over -- Vintage Culture, Adam K (pop 51)"
+      ]
+    },
+    "V1 5 random seeds only (no targets)": {
+      "http_statuses": [
+        200
+      ],
+      "returned": 880,
+      "unique": 867,
+      "english_share": 0.448,
+      "popularity_p50_p90_max": [
+        60.0,
+        72.0,
+        87.0
+      ],
+      "n_popularity_ge_60": 444,
+      "fold0_heldout_retrieved": [],
+      "seed_input_songs_echoed": 2,
+      "non_dataset_playlist_songs_retrieved": 1,
+      "example_results": [
+        "Alone With You -- Josiah Queen, Jervis Campbell (pop 63)",
+        "Corazon Duro -- Bronco, Invasion Grupera (pop 61)",
+        "Qué Tienes Tú (feat. Jesús de Reik & Mau y Ricky) -- Dvicio, Jesús Reik, Mau y Ricky (pop 50)",
+        "Strangelove -- Depeche Mode (pop 63)",
+        "Hold Them Down -- Jorge Rivera-Herrans, Ayron Alexander, Cast of EPIC: The Musical (pop 74)",
+        "Blue Flame -- LE SSERAFIM (pop 59)",
+        "Training Season (Live from the Royal Albert Hall) -- Dua Lipa (pop 67)",
+        "Fue Difícil -- Rodrigo Tapari (pop 59)"
+      ]
+    },
+    "V2 5 random seeds + targets, featureWeight=5": {
+      "http_statuses": [
+        200
+      ],
+      "returned": 870,
+      "unique": 637,
+      "english_share": 0.275,
+      "popularity_p50_p90_max": [
+        18.0,
+        22.0,
+        26.0
+      ],
+      "n_popularity_ge_60": 0,
+      "fold0_heldout_retrieved": [],
+      "seed_input_songs_echoed": 0,
+      "non_dataset_playlist_songs_retrieved": 0,
+      "example_results": [
+        "Clara -- Makai (pop 18)",
+        "MMM X EMOTIF - BVLLE MASHUP -- BVLLE (pop 22)",
+        "Cansancio Hastío -- BUHA 2030 (pop 12)",
+        "All Our Love -- Body Thief (pop 14)",
+        "Khatri T fekart el madi -- Cheb Adjel (pop 20)",
+        "Holy Visitation -- Micah Stampley (pop 20)",
+        "Nuestra Vida -- Diomedes Diaz, Elberto López (pop 18)",
+        "Boss: CHAOS - ver.6 -- SEGA SOUND TEAM, Jun Senoue (pop 21)"
+      ]
+    },
+    "V3 5 random seeds + targets, featureWeight=0.5": {
+      "http_statuses": [
+        400
+      ],
+      "returned": 0,
+      "unique": 0,
+      "english_share": null,
+      "popularity_p50_p90_max": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "n_popularity_ge_60": 0,
+      "fold0_heldout_retrieved": [],
+      "seed_input_songs_echoed": 0,
+      "non_dataset_playlist_songs_retrieved": 0,
+      "example_results": []
+    },
+    "V4 1 seed per call (no targets)": {
+      "http_statuses": [
+        200
+      ],
+      "returned": 879,
+      "unique": 879,
+      "english_share": 0.416,
+      "popularity_p50_p90_max": [
+        62.0,
+        74.0,
+        92.0
+      ],
+      "n_popularity_ge_60": 519,
+      "fold0_heldout_retrieved": [
+        "Super Bass"
+      ],
+      "seed_input_songs_echoed": 3,
+      "non_dataset_playlist_songs_retrieved": 1,
+      "example_results": [
+        "Your Love -- Wynn Williams (pop 25)",
+        "Ketahuan -- Dj Amoy (pop 22)",
+        "Jag gillar Dumle -- Marko Nilsson, Henkebooi, DJ Sebe (pop 27)",
+        "Feel Nothing -- Blind Channel (pop 27)",
+        "The Middle -- Zedd, Maren Morris, Grey (pop 22)",
+        "The Back of my Truck -- Jace Aaron (pop 24)",
+        "NO FORCEN RKT -- TIKETE DJ (pop 22)",
+        "I Play Computer! (Workman's Comp Mix by The Gothsicles) -- Caustic, The Gothsicles (pop 26)"
+      ]
+    },
+    "V5 5 most popular inputs as seeds (no targets)": {
+      "http_statuses": [
+        200
+      ],
+      "returned": 882,
+      "unique": 855,
+      "english_share": 0.461,
+      "popularity_p50_p90_max": [
+        66.0,
+        77.0,
+        100.0
+      ],
+      "n_popularity_ge_60": 664,
+      "fold0_heldout_retrieved": [],
+      "seed_input_songs_echoed": 5,
+      "non_dataset_playlist_songs_retrieved": 2,
+      "example_results": [
+        "Death Wish -- Gracie Abrams (pop 80)",
+        "IDGAF -- Dua Lipa (pop 74)",
+        "Chasing Cars -- Snow Patrol (pop 80)",
+        "Ja Morant -- Hades66, LA M RECORDS, Yama Make Them Bounce (pop 66)",
+        "Another One Bites The Dust - Remastered 2011 -- Queen (pop 80)",
+        "A Dios Le Pido -- Juanes (pop 72)",
+        "Die On This Hill -- SIENNA SPIRO (pop 64)",
+        "India Part II -- Lil Durk (pop 56)"
+      ]
+    }
+  }
+}

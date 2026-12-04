@@ -1,0 +1,151 @@
+{
+  "pool_size": 3309,
+  "held_out_in_pool": 5,
+  "n_targets": 25,
+  "results": {
+    "popularity": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.0015099312852461578,
+      "mean_pct_rank": 0.24703748488512697,
+      "held_out_ranks": [
+        115,
+        186,
+        362,
+        481,
+        2947
+      ],
+      "hits_in_top50": 0
+    },
+    "current app scoring (audio only)": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.000771056926462044,
+      "mean_pct_rank": 0.2694074969770254,
+      "held_out_ranks": [
+        152,
+        868,
+        1098,
+        1127,
+        1216
+      ],
+      "hits_in_top50": 0
+    },
+    "centroid [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.001008324433600852,
+      "mean_pct_rank": 0.2792623941958888,
+      "held_out_ranks": [
+        79,
+        686,
+        922,
+        1088,
+        1849
+      ],
+      "hits_in_top50": 0
+    },
+    "knn k=1 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.0008688980879979276,
+      "mean_pct_rank": 0.3437122128174123,
+      "held_out_ranks": [
+        158,
+        232,
+        1543,
+        1580,
+        2177
+      ],
+      "hits_in_top50": 0
+    },
+    "knn k=3 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.001373620473457868,
+      "mean_pct_rank": 0.3412938331318017,
+      "held_out_ranks": [
+        41,
+        800,
+        1256,
+        1594,
+        1959
+      ],
+      "hits_in_top50": 1
+    },
+    "knn k=5 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.002056852138326101,
+      "mean_pct_rank": 0.34105199516324064,
+      "held_out_ranks": [
+        24,
+        1115,
+        1179,
+        1460,
+        1868
+      ],
+      "hits_in_top50": 1
+    },
+    "knn k=13 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.0015511329213824681,
+      "mean_pct_rank": 0.32932285368802905,
+      "held_out_ranks": [
+        35,
+        927,
+        1223,
+        1322,
+        1945
+      ],
+      "hits_in_top50": 1
+    },
+    "cosine k=5 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.0004773954159248725,
+      "mean_pct_rank": 0.41813784764207984,
+      "held_out_ranks": [
+        419,
+        592,
+        1418,
+        1851,
+        2641
+      ],
+      "hits_in_top50": 0
+    },
+    "cosine k=13 [audio]": {
+      "recall@5": 0.0,
+      "precision@5": 0.0,
+      "recall@10": 0.0,
+      "precision@10": 0.0,
+      "ap": 0.00042624428518055814,
+      "mean_pct_rank": 0.42569528415961305,
+      "held_out_ranks": [
+        666,
+        843,
+        1104,
+        1951,
+        2482
+      ],
+      "hits_in_top50": 0
+    }
+  }
+}
