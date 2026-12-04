@@ -160,7 +160,7 @@ def main() -> None:
 
     def is_english(c):
         if c["reccobeats_id"] not in english_cache:
-            english_cache[c["reccobeats_id"]] = language_filter.is_english(c["title"], c["artist"])
+            english_cache[c["reccobeats_id"]] = language_filter.is_english_v1(c["title"], c["artist"])
         return english_cache[c["reccobeats_id"]]
 
     for split_idx, (name, sp) in enumerate(splits["splits"].items()):

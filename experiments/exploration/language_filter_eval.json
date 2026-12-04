@@ -1,0 +1,17 @@
+{
+  "note": "Phase-2 evaluation of English-filter candidates. 'Hand-judged' counts are Claude's judgment of each title/artist's language from the listed samples (title language, and where obvious, the artist's known language); they are estimates, not ground truth.",
+  "playlist_false_rejects_of_197_english_songs": {"current_app_filter": 60, "v2": 14, "v3": 14, "v4": 16, "v5_wordfreq": 21, "v6": 20, "v7_adopted": 9},
+  "v7_remaining_playlist_rejects": ["E.T. (feat. Kanye West)", "Viva La Vida", "3005", "TiK ToK", "GDFR", "Hey Ya! (Radio Mix/Club Mix)", "Uma Thurman", "Frontin'", "Pon de Replay"],
+  "known_foreign_titles_tested": 40,
+  "known_foreign_accepted_by_v7": ["Tareefan", "Kaisi Teri Khudgharzi", "Antha Ishtam", "Karma (Tiziano Ferro)"],
+  "all_cached_candidates_incl_artist_catalogues": {"n": 85699, "accepted_current": 53099, "accepted_v7": 73003, "newly_accepted": 21029, "newly_rejected": 1125,
+    "hand_judged_newly_accepted_sample": "3-5 of 100 non-English", "hand_judged_newly_rejected_sample": "about 25 of 60 non-English, 35 English"},
+  "recommendation_candidates_only": {"n": 16155, "accepted_current": 6138, "accepted_v7": 8289,
+    "hand_judged_random_sample_of_accepted": {"current": "about 8-10 of 80 non-English lyrics", "v7": "about 12-14 of 80 non-English lyrics"},
+    "main_leak_type": "foreign-language songs with English titles (K-pop, J-pop, Punjabi/Hindi, Dutch/Polish rap); no title-based filter can catch these"},
+  "rejected_ideas": {
+    "artist-name language veto": "fastText calls 'Akon' Tagalog (0.95), 'Nico & Vinz' German (0.99), 'Dan + Shay' Indonesian (0.90): rejected many English songs",
+    "MusicBrainz release country": "most streaming releases are tagged XW (worldwide), including Dutch/Polish ones: not informative"
+  },
+  "decision": "Adopt v7 (experiments/exploration/lang_filter_v5.py: is_english_v6 with common-word close-call rule): playlist false rejects 60 -> 9 and ~35% more English recommendation candidates, at a similar order of non-English leakage (title-only filtering cannot remove English-titled foreign-language songs). Remaining leakage is to be handled by ranking (release year, vibe features) and user feedback."
+}

@@ -1,5 +1,14 @@
 """Heuristic English-only filter applied to recommendation candidates.
 
+PHASE-2 UPDATE: `is_english` (bottom of this file) is a new word-frequency filter; the
+original logic described below is kept as `is_english_v1`. Measured on the early-2010s pop
+playlist, v1 rejected 60 of its 197 English songs ("Paradise", "Party Rock Anthem", "Mr.
+Brightside", ...) because langid is close to random on short titles; the new filter rejects
+9, and accepts ~35% more English ReccoBeats candidates at a similar order of non-English
+leakage. See experiments/exploration/language_filter_eval.json.
+
+--- original description (is_english_v1) ---
+
 There's no language field anywhere in ReccoBeats' data (checked every endpoint we use --
 tracks, artists, audio-features, recommendations -- none of them carry it), and no lyrics
 data either, so this can only ever be a heuristic guess from the track title, not a
@@ -148,7 +157,8 @@ def _alpha_char_count(text: str) -> int:
     return len(_ALPHA_PATTERN.findall(text))
 
 
-def is_english(title: str, artist: str) -> bool:
+def is_english_v1(title: str, artist: str) -> bool:
+    """The original filter (kept so the initial comparison stays reproducible)."""
     combined = f"{title} {artist}".strip()
     if not combined:
         return False
@@ -178,3 +188,59 @@ def is_english(title: str, artist: str) -> bool:
             return False
 
     return True
+
+
+# ---------------------------------------------------------------------------- phase 2: is_english
+
+import wordfreq  # noqa: E402
+
+_OTHER_LANGS = ["es", "pt", "it", "fr", "de", "nl", "sv", "nb", "da", "fi", "pl", "cs", "ro", "tr", "id", "ms",
+                "fil", "hu", "ca", "sh", "lt"]
+_UNKNOWN_ZIPF = 1.0    # below this a word counts as unknown in that language
+_CLEAR_FOREIGN = 1.5   # another language beats English by at least this -> reject
+_CLOSE_CALL_FT = 0.4   # close call: fastText English probability that tips it to English
+_COMMON_EN = 3.0       # close call: Zipf frequency at which every word counts as common English
+
+
+def _wf_tokens(text: str) -> list[str]:
+    return [t for t in wordfreq.tokenize(text, "en") if not t.isdigit()]
+
+
+def _wf_score(tokens: list[str], lang: str) -> float:
+    return sum(z if (z := wordfreq.zipf_frequency(t, lang)) >= _UNKNOWN_ZIPF else 0.0 for t in tokens)
+
+
+def is_english(title: str, artist: str) -> bool:
+    """Word-frequency language check on the core title.
+
+    wordfreq holds real usage frequencies (including modern slang) for English and the
+    other Latin-script languages that show up in ReccoBeats candidates. The core title's
+    words (featured artists and version qualifiers removed) are scored per language:
+      * non-Latin script anywhere                      -> reject
+      * English scores at least as high as any other   -> accept
+      * another language clearly wins (by >= 1.5)      -> reject ("Hoy", "Amigo Vulnerable")
+      * close call (international words like "Titanium", "Domino", "Solo")
+                                                       -> accept if fastText leans English
+                                                          or every word is common English
+      * words unknown in every language (names)        -> fastText decides
+    It still cannot catch foreign-language songs with English titles (common for K-pop,
+    J-pop, Punjabi), which no title-based filter can.
+    """
+    if _NON_LATIN_PATTERN.search(f"{title} {artist}"):
+        return False
+    core = _title_core(title)
+    tokens = _wf_tokens(core)
+    if not tokens:
+        return False
+    en = _wf_score(tokens, "en")
+    best_other = max(_wf_score(tokens, lang) for lang in _OTHER_LANGS)
+    labels, probs = _fasttext_model.predict(core.lower().replace("\n", " "), k=5)
+    p_en = dict(zip(labels, probs)).get("__label__en", 0.0)
+    if en == 0 and best_other == 0:
+        return p_en >= 0.5
+    gap = best_other - en
+    if gap <= 0:
+        return True
+    if gap >= _CLEAR_FOREIGN:
+        return False
+    return p_en >= _CLOSE_CALL_FT or all(wordfreq.zipf_frequency(t, "en") >= _COMMON_EN for t in tokens)

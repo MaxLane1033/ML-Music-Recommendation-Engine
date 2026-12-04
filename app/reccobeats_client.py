@@ -137,3 +137,22 @@ def get_recommendations(
     response.raise_for_status()
     content = response.json().get("content", [])
     return [_track_summary(t) for t in content]
+
+
+def get_seed_recommendations(seed_id: str, size: int = 100) -> list[dict[str, Any]]:
+    """Recommendations for ONE seed with no target-feature parameters (phase 2).
+
+    Sending target features + featureWeight (get_recommendations above) makes ReccoBeats
+    do a catalogue-wide numeric match: median popularity of results ~42, ~70% non-English,
+    and in tests it returned none of 164 held-out playlist songs. Seed-only, one call per
+    seed returned popular, much more English results and found 8 of 25 held-out songs on
+    the same dev split (experiments/exploration/probe_retrieval.py). size 100 is the API max.
+    Returns [] on a failed call so one bad seed doesn't sink a whole round.
+    """
+    try:
+        response = _client.get("/track/recommendation", params={"size": size, "seeds": [seed_id]})
+    except httpx.HTTPError:
+        return []
+    if response.status_code != 200:
+        return []
+    return [_track_summary(t) for t in response.json().get("content", [])]

@@ -90,7 +90,7 @@ def main() -> None:
                     dropped["playlist_equivalent"] += 1
                     continue
                 if c["reccobeats_id"] not in english:
-                    english[c["reccobeats_id"]] = language_filter.is_english(c["title"], c["artist"])
+                    english[c["reccobeats_id"]] = language_filter.is_english_v1(c["title"], c["artist"])
                 if not english[c["reccobeats_id"]]:
                     dropped["non_english"] += 1
                     continue
