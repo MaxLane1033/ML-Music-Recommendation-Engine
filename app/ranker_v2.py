@@ -11,8 +11,10 @@ numbers: approach_testing.pdf for the initial comparison, phase2_experiments.md 
     sliders multiply them.
   * The score blends vibe closeness with ReccoBeats popularity (both z-scored within the
     pool): for a vibe defined by hits, popularity carries real signal.
-  * Feedback: songs ranked #1-2 become extra profile songs; candidates close to songs
-    ranked #4-5 are pushed down.
+  * Feedback (Rank Recs): the profile is nudged 30% toward songs ranked #1-2 and 15% away
+    from songs ranked #4-5 (the app's original rule, now in the new feature space). A
+    simulated-feedback test found a "push down anything near #4-5" penalty hurt (#4-5 of
+    five are usually still decent matches), so it is not used.
 Everything here is plain numpy so it stays readable and dependency-free.
 """
 
@@ -35,10 +37,11 @@ FEATURE_NAMES = list(GROUPS)  # acousticness ... valence, key, mode, era
 
 LEARNED_WEIGHTS = {k: float(v) for k, v in _CONST["learned_weights_audio_era"].items()}
 UNKNOWN_YEAR = 1950          # far from any pop era: unknown-year tracks rank low, not neutral
-DEFAULT_POPULARITY_BETA = 0.5
+DEFAULT_POPULARITY_BETA = 0.25  # best on dev vibes of 3/5/10 seeds: more playlist hits AND more on-era picks than 0.5 or 1.0
 DEFAULT_PROFILE = "centroid"  # or "knn"
 KNN_K = 2
-DISLIKE_GAMMA = 0.5
+LIKE_PULL = 0.3
+DISLIKE_PUSH = 0.15
 
 _MEAN = np.array([_CONST["mean"][c] for c in COLUMNS])
 _STD = np.array([_CONST["std"][c] if not c.startswith("key_") else 1.0 for c in COLUMNS])
@@ -75,28 +78,45 @@ def _z(x: np.ndarray) -> np.ndarray:
     return (x - x.mean()) / sd if sd > 1e-9 else np.zeros_like(x)
 
 
-def score(profile_tracks: list[dict], candidates: list[dict], *, slider_weights: dict[str, float] | None = None,
-          disliked_tracks: list[dict] | None = None, popularity_beta: float = DEFAULT_POPULARITY_BETA,
-          profile: str = DEFAULT_PROFILE) -> tuple[np.ndarray, np.ndarray]:
+def _profile_matrix(tracks: list[dict], fallback_year: float) -> np.ndarray:
+    """Profile songs (seeds, feedback) with no known year take the vibe's mean year: unlike a
+    candidate, a profile song without a year must not drag the vibe's era centre to 1950."""
+    return vectorize([{**t, "era": t.get("era") or fallback_year} for t in tracks])
+
+
+def score(seed_tracks: list[dict], candidates: list[dict], *, slider_weights: dict[str, float] | None = None,
+          liked_tracks: list[dict] | None = None, disliked_tracks: list[dict] | None = None,
+          popularity_beta: float = DEFAULT_POPULARITY_BETA, profile: str = DEFAULT_PROFILE) -> tuple[np.ndarray, np.ndarray]:
     """Returns (score, closeness) per candidate; higher score = recommend first.
 
-    profile_tracks = seeds (+ songs the user ranked #1-2). closeness is the vibe-only part
-    (negative weighted distance), used for the match percentage and explanations.
+    closeness is the vibe-only part (negative weighted distance), used for the match
+    percentage and explanations; score adds the popularity blend.
     """
     w = _weights(slider_weights)
-    Xp, Xc = vectorize(profile_tracks), vectorize(candidates)
+    years = [t["era"] for t in seed_tracks if t.get("era")]
+    vibe_year = float(np.mean(years)) if years else float(_CONST["mean"]["era"])
+    Xs, Xc = _profile_matrix(seed_tracks, vibe_year), vectorize(candidates)
     if profile == "knn":
-        d = np.stack([np.sqrt(_group_sq(Xc, p) @ w) for p in Xp], axis=1)
-        dist = np.sort(d, axis=1)[:, :min(KNN_K, len(Xp))].mean(1)
+        d = np.stack([np.sqrt(_group_sq(Xc, p) @ w) for p in Xs], axis=1)
+        dist = np.sort(d, axis=1)[:, :min(KNN_K, len(Xs))].mean(1)
     else:
-        dist = np.sqrt(_group_sq(Xc, Xp.mean(0)) @ w)
+        centre = profile_centre(seed_tracks, liked_tracks, disliked_tracks)
+        dist = np.sqrt(_group_sq(Xc, centre) @ w)
     closeness = -dist
     s = _z(closeness) + popularity_beta * _z(np.array([float(c.get("popularity") or 0) for c in candidates]))
-    if disliked_tracks:
-        Xd = vectorize(disliked_tracks)
-        near_bad = -np.min(np.stack([np.sqrt(_group_sq(Xc, p) @ w) for p in Xd], axis=1), axis=1)
-        s = s - DISLIKE_GAMMA * _z(near_bad)
     return s, closeness
+
+
+def profile_centre(seed_tracks: list[dict], liked_tracks: list[dict] | None = None,
+                   disliked_tracks: list[dict] | None = None) -> np.ndarray:
+    years = [t["era"] for t in seed_tracks if t.get("era")]
+    vibe_year = float(np.mean(years)) if years else float(_CONST["mean"]["era"])
+    centre = _profile_matrix(seed_tracks, vibe_year).mean(0)
+    if liked_tracks:
+        centre = centre + LIKE_PULL * (_profile_matrix(liked_tracks, vibe_year).mean(0) - centre)
+    if disliked_tracks:
+        centre = centre - DISLIKE_PUSH * (_profile_matrix(disliked_tracks, vibe_year).mean(0) - centre)
+    return centre
 
 
 def match_percent(closeness: np.ndarray, slider_weights: dict[str, float] | None = None) -> np.ndarray:
@@ -107,10 +127,10 @@ def match_percent(closeness: np.ndarray, slider_weights: dict[str, float] | None
     return np.clip(100.0 * (1.0 + closeness / ref), 0.0, 100.0)
 
 
-def explain(profile_tracks: list[dict], candidate: dict, slider_weights: dict[str, float] | None = None) -> str:
+def explain(centre: np.ndarray, candidate: dict, slider_weights: dict[str, float] | None = None) -> str:
     """Name the closest-matching features and, if any, the one that differs most."""
     w = _weights(slider_weights)
-    contrib = _group_sq(vectorize([candidate]), vectorize(profile_tracks).mean(0))[0] * w
+    contrib = _group_sq(vectorize([candidate]), centre)[0] * w
     active = [(g, contrib[i]) for i, g in enumerate(FEATURE_NAMES) if w[i] > 0]
     if not active:
         return "matched using only de-emphasized features."

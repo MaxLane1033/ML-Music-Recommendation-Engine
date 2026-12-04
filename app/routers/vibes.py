@@ -1,3 +1,4 @@
+import logging
 import random
 import re
 
@@ -9,6 +10,7 @@ from .. import language_filter, models, musicbrainz_client, ranker_v2, reccobeat
 from ..database import get_db
 
 router = APIRouter(prefix="/api/vibes", tags=["vibes"])
+_log = logging.getLogger("vibe.generate")
 
 MIN_SEEDS = 3
 MAX_API_SEEDS = 5  # ReccoBeats' /recommendation endpoint caps the `seeds` param at 5
@@ -219,8 +221,9 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
        non-English titles (new word-frequency filter), duplicate recordings.
     3. Keep the FEATURE_CANDIDATE_CAP most popular (bounds API calls per round), fetch
        their audio features and release years (batched MusicBrainz search, cached).
-    4. Rank with ranker_v2: weighted distance to the profile (seeds + liked songs) incl.
-       release year, blended with popularity; pushed away from songs ranked #4-5.
+    4. Rank with ranker_v2: learned-weight distance to the vibe profile incl. release year
+       (profile nudged toward songs ranked #1-2, away from #4-5), blended with popularity.
+       Liked songs also become retrieval seeds, widening the pool around what worked.
     """
     vibe = _get_vibe_or_404(db, vibe_id)
     if len(vibe.seeds) < MIN_SEEDS:
@@ -242,7 +245,8 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
         d = known_details.get(rid) or {}
         return {**known_feats[rid], "era": (known_era.get(d.get("isrc") or "") or {}).get("release_year")}
 
-    profile = [with_era(r) for r in profile_ids if r in known_feats]
+    seeds_p = [with_era(r) for r in seed_ids if r in known_feats]
+    liked = [with_era(r) for r in liked_ids if r in known_feats]
     disliked = [with_era(r) for r in disliked_ids if r in known_feats]
     if len([r for r in seed_ids if r in known_feats]) < MIN_SEEDS:
         raise HTTPException(status_code=502,
@@ -255,6 +259,9 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
     results = [reccobeats_client.get_seed_recommendations(sid) for sid in retrieval_seeds[:RETRIEVAL_SEEDS_PER_ROUND]]
     if not any(results):
         raise HTTPException(status_code=502, detail="ReccoBeats returned no recommendations. Try again in a moment.")
+    if not all(results):
+        _log.warning("vibe %s: %d of %d retrieval calls came back empty", vibe.id,
+                     sum(1 for r in results if not r), len(results))
 
     # ---- clean
     seen_ids = set(seed_ids) | {song.reccobeats_id for r in vibe.rounds for song in r.songs}
@@ -286,13 +293,19 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
     era = _ensure_genre_era(db, [c["isrc"] for c in pool if c.get("isrc")])
     candidates = [{**c, **feats[c["reccobeats_id"]],
                    "era": (era.get(c.get("isrc") or "") or {}).get("release_year")} for c in pool]
+    known_year = sum(1 for c in candidates if c["era"])
+    if known_year < 0.3 * len(candidates):  # normal is ~55-60%; far lower means MusicBrainz lookups failed
+        _log.warning("vibe %s: only %d of %d candidates have a release year", vibe.id, known_year, len(candidates))
 
     # ---- rank
     fraction = vibe.popularity_fraction or recommender.DEFAULT_POPULARITY_FRACTION
-    beta = 1.0 - fraction  # slider: lower = favour popular tracks more; 1.0 = ignore popularity
+    # Slider -> popularity blend: default 0.5 gives 0.25 (best in the phase-2 tests); lower favours
+    # popular tracks more (up to 0.475); 1.0 ignores popularity entirely.
+    beta = 0.5 * (1.0 - fraction)
     sliders = {k: v for k, v in (vibe.feature_weights or {}).items() if k in ranker_v2.FEATURE_NAMES}
-    scores, closeness = ranker_v2.score(profile, candidates, slider_weights=sliders, disliked_tracks=disliked,
-                                        popularity_beta=beta)
+    scores, closeness = ranker_v2.score(seeds_p, candidates, slider_weights=sliders, liked_tracks=liked,
+                                        disliked_tracks=disliked, popularity_beta=beta)
+    centre = ranker_v2.profile_centre(seeds_p, liked, disliked)
     order = sorted(range(len(candidates)), key=lambda i: -scores[i])[:RECS_PER_ROUND]
     matches = ranker_v2.match_percent(closeness, sliders)
 
@@ -307,7 +320,7 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
         db.add(models.RecommendedSong(
             round_id=round_.id, reccobeats_id=c["reccobeats_id"], title=c["title"], artist=c["artist"],
             spotify_url=c.get("spotify_url"), thumbnail_url=thumbnails.get(c.get("spotify_url")), rank=rank,
-            match_score=round(float(matches[i]), 1), explanation=ranker_v2.explain(profile, c, sliders)))
+            match_score=round(float(matches[i]), 1), explanation=ranker_v2.explain(centre, c, sliders)))
     db.commit()
     db.refresh(round_)
     return round_

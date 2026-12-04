@@ -5,6 +5,8 @@ rest of the app never has to deal with HTTP or ReccoBeats' response
 envelopes directly.
 """
 
+import logging
+import time
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -14,7 +16,37 @@ BASE_URL = "https://api.reccobeats.com/v1"
 TIMEOUT = 15.0
 MAX_WORKERS = 4  # phase 2: 10 parallel requests tripped ReccoBeats rate limiting (HTTP 429) in testing
 
+RETRIES = 3            # extra attempts after a 429 / 5xx / network error
+MAX_RETRY_WAIT = 8.0   # seconds; caps a long Retry-After so one round can't hang
+
 _client = httpx.Client(base_url=BASE_URL, timeout=TIMEOUT, headers={"Accept": "application/json"})
+_log = logging.getLogger("vibe.reccobeats")
+
+
+def _get(path: str, params: dict[str, Any] | None = None) -> httpx.Response | None:
+    """GET with a few retries on rate limiting (429), server errors (5xx) and network errors,
+    honouring Retry-After (capped). Returns the final response (possibly still an error), or
+    None if the network never answered. Phase 2: in a live test a single burst of 429s made
+    every retrieval call of a round come back empty and the round fail outright."""
+    reason, response = "", None
+    for attempt in range(RETRIES + 1):
+        try:
+            response = _client.get(path, params=params)
+        except httpx.HTTPError as exc:
+            response, reason = None, type(exc).__name__
+        else:
+            if response.status_code != 429 and response.status_code < 500:
+                return response
+            reason = f"HTTP {response.status_code}"
+        if attempt < RETRIES:
+            retry_after = response.headers.get("retry-after") if response is not None else None
+            try:
+                wait = float(retry_after) if retry_after else 0.5 * 2 ** attempt
+            except ValueError:
+                wait = 0.5 * 2 ** attempt
+            time.sleep(min(MAX_RETRY_WAIT, max(wait, 0.2)))
+    _log.warning("ReccoBeats GET %s failed after %d attempts (%s)", path, RETRIES + 1, reason)
+    return response
 
 
 def _track_summary(raw: dict[str, Any]) -> dict[str, Any]:
@@ -82,8 +114,8 @@ def get_artist_tracks(artist_id: str, limit: int = 25) -> list[dict[str, Any]]:
 def get_track_detail(reccobeats_id: str) -> dict[str, Any] | None:
     """Same shape as a search result, fetched for a single known id -- used to get a
     seed's ISRC (needed for MusicBrainz lookups) without re-running a text search."""
-    response = _client.get(f"/track/{reccobeats_id}")
-    if response.status_code >= 400:
+    response = _get(f"/track/{reccobeats_id}")
+    if response is None or response.status_code >= 400:
         return None
     return _track_summary(response.json())
 
@@ -95,8 +127,8 @@ def get_track_details_bulk(reccobeats_ids: list[str]) -> dict[str, dict[str, Any
 
 
 def get_audio_features(reccobeats_id: str) -> dict[str, Any] | None:
-    response = _client.get(f"/track/{reccobeats_id}/audio-features")
-    if response.status_code >= 400:
+    response = _get(f"/track/{reccobeats_id}/audio-features")
+    if response is None or response.status_code >= 400:
         return None
     data = response.json()
     return {
@@ -149,10 +181,7 @@ def get_seed_recommendations(seed_id: str, size: int = 100) -> list[dict[str, An
     the same dev split (experiments/exploration/probe_retrieval.py). size 100 is the API max.
     Returns [] on a failed call so one bad seed doesn't sink a whole round.
     """
-    try:
-        response = _client.get("/track/recommendation", params={"size": size, "seeds": [seed_id]})
-    except httpx.HTTPError:
-        return []
-    if response.status_code != 200:
+    response = _get("/track/recommendation", params={"size": size, "seeds": [seed_id]})
+    if response is None or response.status_code != 200:
         return []
     return [_track_summary(t) for t in response.json().get("content", [])]

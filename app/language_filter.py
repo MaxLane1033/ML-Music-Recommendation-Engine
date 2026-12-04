@@ -237,10 +237,10 @@ def is_english(title: str, artist: str) -> bool:
     labels, probs = _fasttext_model.predict(core.lower().replace("\n", " "), k=5)
     p_en = dict(zip(labels, probs)).get("__label__en", 0.0)
     if en == 0 and best_other == 0:
-        return p_en >= 0.5
+        return bool(p_en >= 0.5)
     gap = best_other - en
     if gap <= 0:
         return True
     if gap >= _CLEAR_FOREIGN:
         return False
-    return p_en >= _CLOSE_CALL_FT or all(wordfreq.zipf_frequency(t, "en") >= _COMMON_EN for t in tokens)
+    return bool(p_en >= _CLOSE_CALL_FT or all(wordfreq.zipf_frequency(t, "en") >= _COMMON_EN for t in tokens))

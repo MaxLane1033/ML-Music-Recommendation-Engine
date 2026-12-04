@@ -1,9 +1,11 @@
+import os
 from pathlib import Path
 
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
-DB_PATH = Path(__file__).resolve().parent.parent / "vibes.db"
+# VIBES_DB_PATH lets tests run against a copy instead of the real vibes.db (default unchanged).
+DB_PATH = Path(os.environ.get("VIBES_DB_PATH") or Path(__file__).resolve().parent.parent / "vibes.db")
 
 engine = create_engine(
     f"sqlite:///{DB_PATH}",

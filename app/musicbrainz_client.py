@@ -14,6 +14,7 @@ ThreadPoolExecutor, with a minimum spacing enforced before every request.
 A descriptive User-Agent is mandatory -- MusicBrainz blocks requests without one.
 """
 
+import logging
 import re
 import threading
 import time
@@ -32,6 +33,9 @@ _client = httpx.Client(
 
 _rate_lock = threading.Lock()
 _last_request_at = 0.0
+
+_log = logging.getLogger("vibe.musicbrainz")
+BATCH_RETRIES = 3
 
 _YEAR_PATTERN = re.compile(r"^(\d{4})")
 
@@ -93,13 +97,21 @@ def get_genre_and_era_batch(isrcs: list[str]) -> dict[str, dict[str, Any]]:
     isrcs = [i for i in dict.fromkeys(isrcs) if i][:BATCH_SIZE]
     if not isrcs:
         return {}
-    _throttle()
-    try:
-        response = _client.get("/recording", params={"query": " OR ".join(f"isrc:{i}" for i in isrcs),
-                                                     "limit": 100, "fmt": "json"})
-    except httpx.HTTPError:
-        return {}
-    if response.status_code >= 400:
+    params = {"query": " OR ".join(f"isrc:{i}" for i in isrcs), "limit": 100, "fmt": "json"}
+    response = None
+    for attempt in range(BATCH_RETRIES + 1):  # MusicBrainz answers 503 when busy; brief waits usually clear it
+        _throttle()
+        try:
+            response = _client.get("/recording", params=params)
+        except httpx.HTTPError:
+            response = None
+        if response is not None and response.status_code < 500:
+            break
+        if attempt < BATCH_RETRIES:
+            time.sleep(1.5 * (attempt + 1))
+    if response is None or response.status_code >= 400:
+        _log.warning("MusicBrainz batch of %d ISRCs failed (%s); their release years count as unknown this round",
+                     len(isrcs), "network error" if response is None else f"HTTP {response.status_code}")
         return {}
     wanted, out = set(isrcs), {}
     for rec in response.json().get("recordings", []):
