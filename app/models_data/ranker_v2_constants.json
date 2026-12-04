@@ -1,0 +1,62 @@
+{
+  "_note": "Phase-2 ranker constants. mean/std: z-scaling fit on the development distractor sample of the early-2010s-pop experiment (a sample of ReccoBeats' catalogue, no playlist songs). learned_weights: nonnegative feature weights learned on that experiment's development folds (A2, audio+era). Key is encoded as (sin, cos) and not scaled.",
+  "columns": [
+    "acousticness",
+    "danceability",
+    "energy",
+    "instrumentalness",
+    "liveness",
+    "loudness",
+    "speechiness",
+    "tempo",
+    "valence",
+    "key_sin",
+    "key_cos",
+    "mode",
+    "era"
+  ],
+  "mean": {
+    "acousticness": 0.21220775666388683,
+    "danceability": 0.5242552126772316,
+    "energy": 0.6789057547956624,
+    "instrumentalness": 0.04331922858215178,
+    "liveness": 0.18771284403669752,
+    "loudness": -6.802758131776482,
+    "speechiness": 0.1102194328607174,
+    "tempo": 169.17364970809,
+    "valence": 0.5080079232693908,
+    "key_sin": 0.0,
+    "key_cos": 0.0,
+    "mode": 0.5237698081734778,
+    "era": 2016.9057547956631
+  },
+  "std": {
+    "acousticness": 0.2293180220390679,
+    "danceability": 0.14717325921383848,
+    "energy": 0.15415557155715023,
+    "instrumentalness": 0.15217320654970048,
+    "liveness": 0.13966828807599785,
+    "loudness": 0.8634950702400028,
+    "speechiness": 0.1086366362234839,
+    "tempo": 16.50509051357942,
+    "valence": 0.22207258510786007,
+    "key_sin": 1.0,
+    "key_cos": 1.0,
+    "mode": 0.49943467662888175,
+    "era": 9.99984780083974
+  },
+  "learned_weights_audio_era": {
+    "acousticness": 0.12856934708828863,
+    "danceability": 0.2375891548550406,
+    "energy": 0.3733505113254486,
+    "instrumentalness": 0.0,
+    "liveness": 0.037793934388420436,
+    "loudness": 0.018237060650241544,
+    "speechiness": 0.3866180260422357,
+    "tempo": 0.06460648835893631,
+    "valence": 0.2806434220468815,
+    "key": 0.7128224185564821,
+    "mode": 0.4038489910942059,
+    "era": 1.9561192724074463
+  }
+}

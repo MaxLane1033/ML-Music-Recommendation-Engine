@@ -25,6 +25,7 @@ from ..run_experiments import metrics
 
 SIZES = (3, 5, 10)
 N_EPISODES = 300
+CAP = 200
 OUT = EXP_DIR / "exploration" / "small_vibes_results.json"
 
 
@@ -119,6 +120,14 @@ def main() -> None:
         for base in ("knn k=2 [audio+era]", "learned weights [audio+era, unknown year penalized]", "centroid [audio+era, unknown year penalized]"):
             for beta in (0.5, 1.0):
                 s[f"{base} + {beta} x popularity"] = zscore(s[base]) + beta * pop
+        # The app can't fetch audio features for ~900 candidates per round, so it would rank
+        # only the CAP most popular. Same scorers, with everything else pushed to the bottom.
+        cap = np.zeros(len(pool), dtype=bool)
+        cap[np.argsort(-M.popularity(pool))[:CAP]] = True
+        for base in ("knn k=2 [audio+era] + 0.5 x popularity",
+                     "learned weights [audio+era, unknown year penalized] + 0.5 x popularity",
+                     "centroid [audio+era, unknown year penalized] + 0.5 x popularity"):
+            s[f"{base} | only {CAP} most popular ranked"] = np.where(cap, s[base], -1e9)
         return s
 
     results, pools_info = {}, {}

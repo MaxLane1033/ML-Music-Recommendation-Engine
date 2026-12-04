@@ -12,7 +12,7 @@ import httpx
 
 BASE_URL = "https://api.reccobeats.com/v1"
 TIMEOUT = 15.0
-MAX_WORKERS = 10
+MAX_WORKERS = 4  # phase 2: 10 parallel requests tripped ReccoBeats rate limiting (HTTP 429) in testing
 
 _client = httpx.Client(base_url=BASE_URL, timeout=TIMEOUT, headers={"Accept": "application/json"})
 

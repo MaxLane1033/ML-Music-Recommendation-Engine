@@ -2,7 +2,8 @@ from datetime import datetime
 
 from pydantic import BaseModel, model_validator
 
-from .recommender import DEFAULT_POPULARITY_FRACTION, DEFAULT_WEIGHTS
+from .ranker_v2 import FEATURE_NAMES
+from .recommender import DEFAULT_POPULARITY_FRACTION
 
 
 class VibeCreate(BaseModel):
@@ -93,8 +94,9 @@ class VibeDetail(BaseModel):
 
     @model_validator(mode="after")
     def _fill_defaults(self) -> "VibeDetail":
-        merged = dict(DEFAULT_WEIGHTS)
-        merged.update(self.feature_weights or {})
+        # Phase 2: slider values are multipliers on the ranker's learned weights; 1.0 = as learned.
+        merged = {f: 1.0 for f in FEATURE_NAMES}
+        merged.update({k: v for k, v in (self.feature_weights or {}).items() if k in FEATURE_NAMES})
         self.feature_weights = merged
         if self.popularity_fraction is None:
             self.popularity_fraction = DEFAULT_POPULARITY_FRACTION

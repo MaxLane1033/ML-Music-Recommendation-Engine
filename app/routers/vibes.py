@@ -1,8 +1,11 @@
+import random
+import re
+
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from .. import language_filter, models, musicbrainz_client, reccobeats_client, recommender, schemas, spotify_art
+from .. import language_filter, models, musicbrainz_client, ranker_v2, reccobeats_client, recommender, schemas, spotify_art
 from ..database import get_db
 
 router = APIRouter(prefix="/api/vibes", tags=["vibes"])
@@ -18,7 +21,18 @@ MAX_FEATURE_WEIGHT = 5.0
 # Bounds worst-case "Generate recommendations" latency to roughly this many seconds
 # (MusicBrainz allows ~1 request/second) regardless of how large the popularity-sliced
 # pool is.
-GENRE_ERA_SHORTLIST_SIZE = 15
+GENRE_ERA_SHORTLIST_SIZE = 15  # (original pipeline; unused by the phase-2 /generate)
+# Phase 2: seeds (+ liked songs) to retrieve from per round, one ReccoBeats call each, and
+# how many of the most popular cleaned candidates get audio features + release years.
+RETRIEVAL_SEEDS_PER_ROUND = 12
+FEATURE_CANDIDATE_CAP = 200
+
+
+def _song_key(title: str, artist: str) -> tuple[str, str]:
+    """(core title, first artist), normalized -- catches other copies/versions of a song."""
+    core = re.sub(r"[^a-z0-9]+", " ", language_filter._title_core(title).lower()).strip()
+    first = re.split(r",|&| feat", artist.lower())[0]
+    return core, re.sub(r"[^a-z0-9]+", " ", first).strip()
 
 
 def _ensure_audio_features(db: Session, reccobeats_ids: list[str]) -> dict[str, recommender.FeatureDict]:
@@ -82,15 +96,15 @@ def _ensure_genre_era(db: Session, isrcs: list[str]) -> dict[str, dict]:
     cache = {row.isrc: row for row in cached_rows}
 
     missing = [isrc for isrc in unique_isrcs if isrc not in cache]
-    for isrc in missing:
-        result = musicbrainz_client.get_genre_and_era(isrc)
-        if result is None:
-            continue  # request itself failed (network/HTTP error) -- don't cache, worth retrying later
-        row = models.MusicBrainzCache(
-            isrc=isrc, release_year=result["release_year"], genre_tags=result["genre_tags"] or None
-        )
-        db.add(row)
-        cache[isrc] = row
+    # Phase 2: batched search, up to 40 ISRCs per (rate-limited) request instead of one each.
+    for k in range(0, len(missing), musicbrainz_client.BATCH_SIZE):
+        results = musicbrainz_client.get_genre_and_era_batch(missing[k:k + musicbrainz_client.BATCH_SIZE])
+        for isrc, result in results.items():  # a failed request returns {} -> nothing cached, retried later
+            row = models.MusicBrainzCache(
+                isrc=isrc, release_year=result["release_year"], genre_tags=result["genre_tags"] or None
+            )
+            db.add(row)
+            cache[isrc] = row
     if missing:
         db.commit()
 
@@ -196,144 +210,104 @@ def update_popularity_fraction(
 
 @router.post("/{vibe_id}/generate", response_model=schemas.RoundOut)
 def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
+    """Phase-2 pipeline (see phase2_experiments.md for the evidence behind each step):
+
+    1. Retrieval: one ReccoBeats call per seed song, seed ONLY (no target features),
+       for up to RETRIEVAL_SEEDS_PER_ROUND seeds -- the vibe's seeds plus songs the user
+       ranked #1-2 in earlier rounds, rotated between rounds.
+    2. Clean: drop seeds, anything already recommended (same id or same title + artist),
+       non-English titles (new word-frequency filter), duplicate recordings.
+    3. Keep the FEATURE_CANDIDATE_CAP most popular (bounds API calls per round), fetch
+       their audio features and release years (batched MusicBrainz search, cached).
+    4. Rank with ranker_v2: weighted distance to the profile (seeds + liked songs) incl.
+       release year, blended with popularity; pushed away from songs ranked #4-5.
+    """
     vibe = _get_vibe_or_404(db, vibe_id)
-
     if len(vibe.seeds) < MIN_SEEDS:
-        raise HTTPException(
-            status_code=400,
-            detail=f"Add at least {MIN_SEEDS} seed songs before generating recommendations.",
-        )
+        raise HTTPException(status_code=400,
+                            detail=f"Add at least {MIN_SEEDS} seed songs before generating recommendations.")
 
-    seed_ids = [s.reccobeats_id for s in vibe.seeds]
-    seed_features_map = _ensure_audio_features(db, seed_ids)
-    seed_features = [seed_features_map[sid] for sid in seed_ids if sid in seed_features_map]
+    # ---- profile songs: seeds + feedback
+    ranked = [song for r in vibe.rounds for song in r.songs if song.user_rank is not None]
+    liked_ids = [s_.reccobeats_id for s_ in ranked if s_.user_rank <= 2]
+    disliked_ids = [s_.reccobeats_id for s_ in ranked if s_.user_rank >= 4]
+    seed_ids = [s_.reccobeats_id for s_ in vibe.seeds]
+    profile_ids = list(dict.fromkeys(seed_ids + liked_ids))
+    known_ids = list(dict.fromkeys(profile_ids + disliked_ids))
+    known_feats = _ensure_audio_features(db, known_ids)
+    known_details = reccobeats_client.get_track_details_bulk(known_ids)
+    known_era = _ensure_genre_era(db, [d["isrc"] for d in known_details.values() if d and d.get("isrc")])
 
-    if len(seed_features) < MIN_SEEDS:
-        raise HTTPException(
-            status_code=502,
-            detail="Couldn't fetch audio features for enough seed songs. Try again in a moment.",
-        )
+    def with_era(rid):
+        d = known_details.get(rid) or {}
+        return {**known_feats[rid], "era": (known_era.get(d.get("isrc") or "") or {}).get("release_year")}
 
-    # Enrich seeds with era/genre from MusicBrainz (via ISRC) before building the
-    # centroid, so both dimensions are part of the vibe's definition from the start.
-    seed_details = reccobeats_client.get_track_details_bulk(seed_ids)
-    seed_isrcs = [d["isrc"] for d in seed_details.values() if d and d.get("isrc")]
-    seed_genre_era = _ensure_genre_era(db, seed_isrcs)
-    for sid in seed_ids:
-        if sid not in seed_features_map:
-            continue
-        detail = seed_details.get(sid)
-        genre_era = seed_genre_era.get(detail["isrc"]) if detail and detail.get("isrc") else None
-        if genre_era:
-            seed_features_map[sid]["era"] = genre_era["release_year"]
-            seed_features_map[sid]["genre_tags"] = genre_era["genre_tags"]
+    profile = [with_era(r) for r in profile_ids if r in known_feats]
+    disliked = [with_era(r) for r in disliked_ids if r in known_feats]
+    if len([r for r in seed_ids if r in known_feats]) < MIN_SEEDS:
+        raise HTTPException(status_code=502,
+                            detail="Couldn't fetch audio features for enough seed songs. Try again in a moment.")
 
-    centroid = recommender.build_centroid(seed_features)
+    # ---- retrieval: one seed-only call per seed, rotated across rounds
+    rng = random.Random(f"{vibe.id}:{len(vibe.rounds)}")
+    retrieval_seeds = profile_ids[:]
+    rng.shuffle(retrieval_seeds)
+    results = [reccobeats_client.get_seed_recommendations(sid) for sid in retrieval_seeds[:RETRIEVAL_SEEDS_PER_ROUND]]
+    if not any(results):
+        raise HTTPException(status_code=502, detail="ReccoBeats returned no recommendations. Try again in a moment.")
 
-    # Rocchio-style feedback: nudge the centroid using every past "Rank Recs"
-    # submission for this vibe, toward #1-2 picks and away from #4-5 picks. Always
-    # recomputed from the base seed centroid above (not compounded across repeated
-    # "generate more" calls) -- see recommender.apply_feedback_nudge.
-    ranked_songs = [song for round_ in vibe.rounds for song in round_.songs if song.user_rank is not None]
-    liked_ids = [song.reccobeats_id for song in ranked_songs if song.user_rank <= 2]
-    disliked_ids = [song.reccobeats_id for song in ranked_songs if song.user_rank >= 4]
-    liked_features = list(_ensure_audio_features(db, liked_ids).values())
-    disliked_features = list(_ensure_audio_features(db, disliked_ids).values())
-    centroid = recommender.apply_feedback_nudge(centroid, liked_features, disliked_features)
+    # ---- clean
+    seen_ids = set(seed_ids) | {song.reccobeats_id for r in vibe.rounds for song in r.songs}
+    seen_keys = {_song_key(s_.title, s_.artist) for s_ in vibe.seeds} | {
+        _song_key(song.title, song.artist) for r in vibe.rounds for song in r.songs}
+    pool, by_key = [], {}
+    for pos in range(max(len(r) for r in results)):  # interleave calls so no single seed dominates
+        for r in results:
+            if pos >= len(r):
+                continue
+            c = r[pos]
+            key = _song_key(c["title"], c["artist"])
+            if c["reccobeats_id"] in seen_ids or key in seen_keys:
+                continue
+            dedupe = c.get("isrc") or key
+            if dedupe in by_key or key in by_key:
+                continue
+            if not language_filter.is_english(c["title"], c["artist"]):
+                continue
+            by_key[dedupe] = by_key[key] = c
+            pool.append(c)
+    pool = sorted(pool, key=lambda c: -(c.get("popularity") or 0))[:FEATURE_CANDIDATE_CAP]
 
-    target_features = recommender.centroid_target_features(centroid)
+    feats = _ensure_audio_features(db, [c["reccobeats_id"] for c in pool])
+    pool = [c for c in pool if c["reccobeats_id"] in feats]
+    if not pool:
+        raise HTTPException(status_code=502,
+                            detail="No usable English-language candidates came back. Try again, or add a few more seeds.")
+    era = _ensure_genre_era(db, [c["isrc"] for c in pool if c.get("isrc")])
+    candidates = [{**c, **feats[c["reccobeats_id"]],
+                   "era": (era.get(c.get("isrc") or "") or {}).get("release_year")} for c in pool]
 
-    # ReccoBeats caps `seeds` at 5 -- bias the candidate pool with the most recently added seeds.
-    # Our own scoring below still weighs every seed the vibe has ever been given equally.
-    api_seed_ids = seed_ids[-MAX_API_SEEDS:]
-
-    try:
-        candidates = reccobeats_client.get_recommendations(api_seed_ids, target_features, size=CANDIDATE_POOL_SIZE)
-    except httpx.HTTPError as exc:
-        raise HTTPException(status_code=502, detail=f"ReccoBeats recommendation request failed: {exc}") from exc
-
-    already_seen = set(seed_ids)
-    for round_ in vibe.rounds:
-        for song in round_.songs:
-            already_seen.add(song.reccobeats_id)
-
-    deduped: dict[str, dict] = {}
-    for c in candidates:
-        if c["reccobeats_id"] in already_seen or c["reccobeats_id"] in deduped:
-            continue
-        if not language_filter.is_english(c["title"], c["artist"]):
-            continue
-        deduped[c["reccobeats_id"]] = c
-
-    candidate_features = _ensure_audio_features(db, list(deduped.keys()))
-    usable_features = {cid: feats for cid, feats in candidate_features.items() if cid in deduped}
-
-    if not usable_features:
-        raise HTTPException(
-            status_code=502,
-            detail="No usable English-language candidates came back. Try again, or add a few more seeds.",
-        )
-
-    # Restrict to the most popular fraction of the eligible pool *before* ranking by
-    # centroid distance, so the top-5 we hand back are always drawn from well-known songs
-    # (unless the user's turned the "Popularity" slider up to allow deeper cuts through).
-    # Always keep at least enough candidates to fill a round, even if the fraction alone
-    # would cut deeper than that.
+    # ---- rank
     fraction = vibe.popularity_fraction or recommender.DEFAULT_POPULARITY_FRACTION
-    pool_size = max(RECS_PER_ROUND, round(len(usable_features) * fraction))
-    most_popular_ids = sorted(
-        usable_features, key=lambda cid: deduped[cid].get("popularity", 0), reverse=True
-    )[:pool_size]
-    popular_features = {cid: usable_features[cid] for cid in most_popular_ids}
+    beta = 1.0 - fraction  # slider: lower = favour popular tracks more; 1.0 = ignore popularity
+    sliders = {k: v for k, v in (vibe.feature_weights or {}).items() if k in ranker_v2.FEATURE_NAMES}
+    scores, closeness = ranker_v2.score(profile, candidates, slider_weights=sliders, disliked_tracks=disliked,
+                                        popularity_beta=beta)
+    order = sorted(range(len(candidates)), key=lambda i: -scores[i])[:RECS_PER_ROUND]
+    matches = ranker_v2.match_percent(closeness, sliders)
 
-    weights = {**recommender.DEFAULT_WEIGHTS, **(vibe.feature_weights or {})}
-
-    # MusicBrainz's ~1 req/sec limit makes enriching the whole popularity-sliced pool
-    # (which can run into the dozens) too slow to be worth it -- most of those candidates
-    # are audio-feature outliers that'd never make the final 5 anyway. So: do a coarse
-    # audio-features-only ranking first (era/genre aren't fetched yet, so this pass
-    # naturally skips them), take the strongest contenders from that, and only spend the
-    # MusicBrainz budget enriching those before the real, final ranking below.
-    provisional = recommender.rank_candidates(
-        centroid, popular_features, deduped, weights=weights, top_n=min(GENRE_ERA_SHORTLIST_SIZE, len(popular_features))
-    )
-    shortlist_features = {r["reccobeats_id"]: popular_features[r["reccobeats_id"]] for r in provisional}
-
-    candidate_isrcs = [deduped[cid]["isrc"] for cid in shortlist_features if deduped[cid].get("isrc")]
-    candidate_genre_era = _ensure_genre_era(db, candidate_isrcs)
-    for cid, feats in shortlist_features.items():
-        isrc = deduped[cid].get("isrc")
-        genre_era = candidate_genre_era.get(isrc) if isrc else None
-        if genre_era:
-            feats["era"] = genre_era["release_year"]
-            feats["genre_tags"] = genre_era["genre_tags"]
-
-    ranked = recommender.rank_candidates(centroid, shortlist_features, deduped, weights=weights, top_n=RECS_PER_ROUND)
-
-    round_ = models.RecommendationRound(
-        vibe_id=vibe.id,
-        round_number=len(vibe.rounds) + 1,
-        seed_count_at_time=len(vibe.seeds),
-    )
+    round_ = models.RecommendationRound(vibe_id=vibe.id, round_number=len(vibe.rounds) + 1,
+                                        seed_count_at_time=len(vibe.seeds))
     db.add(round_)
     db.flush()
-
-    thumbnails = spotify_art.get_thumbnails_bulk(db, [r["spotify_url"] for r in ranked if r["spotify_url"]])
-
-    for i, r in enumerate(ranked, start=1):
-        db.add(
-            models.RecommendedSong(
-                round_id=round_.id,
-                reccobeats_id=r["reccobeats_id"],
-                title=r["title"],
-                artist=r["artist"],
-                spotify_url=r["spotify_url"],
-                thumbnail_url=thumbnails.get(r["spotify_url"]),
-                rank=i,
-                match_score=r["match_score"],
-                explanation=r["explanation"],
-            )
-        )
+    chosen = [candidates[i] for i in order]
+    thumbnails = spotify_art.get_thumbnails_bulk(db, [c["spotify_url"] for c in chosen if c.get("spotify_url")])
+    for rank, i in enumerate(order, start=1):
+        c = candidates[i]
+        db.add(models.RecommendedSong(
+            round_id=round_.id, reccobeats_id=c["reccobeats_id"], title=c["title"], artist=c["artist"],
+            spotify_url=c.get("spotify_url"), thumbnail_url=thumbnails.get(c.get("spotify_url")), rank=rank,
+            match_score=round(float(matches[i]), 1), explanation=ranker_v2.explain(profile, c, sliders)))
     db.commit()
     db.refresh(round_)
     return round_
