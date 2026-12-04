@@ -118,7 +118,7 @@ def main() -> None:
         }
         # Popularity blends: vibe score (z-scored within the pool) + beta * popularity z-score.
         for base in ("knn k=2 [audio+era]", "learned weights [audio+era, unknown year penalized]", "centroid [audio+era, unknown year penalized]"):
-            for beta in (0.5, 1.0):
+            for beta in (0.25, 0.5, 1.0):
                 s[f"{base} + {beta} x popularity"] = zscore(s[base]) + beta * pop
         # The app can't fetch audio features for ~900 candidates per round, so it would rank
         # only the CAP most popular. Same scorers, with everything else pushed to the bottom.

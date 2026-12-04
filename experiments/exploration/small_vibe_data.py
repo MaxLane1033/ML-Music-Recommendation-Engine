@@ -38,7 +38,7 @@ def main() -> None:
           f"(live calls {stats['live_calls']})", flush=True)
 
     uniq = {c["reccobeats_id"]: c for lst in responses.values() for c in lst}
-    english = {cid: is_english_v7(c["title"], c["artist"]) for cid, c in uniq.items()}
+    english = {cid: bool(is_english_v7(c["title"], c["artist"])) for cid, c in uniq.items()}
     todo = [cid for cid, ok in english.items() if ok]
     print(f"{len(uniq)} unique candidates, {len(todo)} pass the v7 English filter; fetching audio features", flush=True)
     features = {}

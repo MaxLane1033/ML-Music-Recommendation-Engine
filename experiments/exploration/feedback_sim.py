@@ -31,7 +31,7 @@ N_EPISODES = 150
 N_SEEDS = 5
 ROUNDS = 4
 PER_ROUND = 5
-POP_BETA = 0.5          # popularity blend used by the selected base scorer
+POP_BETA = 0.25         # popularity blend of the final phase-2 ranker
 DISLIKE_GAMMA = 0.5     # strength of the push away from disliked songs
 OUT = EXP_DIR / "exploration" / "feedback_sim_results.json"
 
@@ -55,13 +55,18 @@ def main() -> None:
     w = np.array(list(read_json(EXP_DIR / "results" / "selected_configs.json")["A2"]["learned_weights"]["audio+era"]["weights"].values()))
     G = groups("audio+era")
 
-    def X(tracks):  # unknown release year treated as far from the 2010s (phase-2 choice)
+    def X(tracks):  # CANDIDATES: unknown release year treated as far from the 2010s (phase-2 choice)
         return prep.transform([{**t, "era": t.get("era") or 1950} for t in tracks])
+
+    def X_profile(tracks, fallback_year):
+        # PROFILE songs (seeds, liked): an unknown year must not drag the vibe's era centre
+        # to 1950 -- it takes the vibe's mean known year instead (bug found in the first run).
+        return prep.transform([{**t, "era": t.get("era") or fallback_year} for t in tracks])
 
     def wdist(Xc, centre):
         return np.sqrt(M._group_sq_diffs(Xc, centre, G) @ w)
 
-    totals = {s: np.zeros(ROUNDS) for s in ("none", "rocchio", "seed+penalty")}
+    totals = {s: np.zeros(ROUNDS) for s in ("none", "rocchio", "seed+penalty", "seed only", "penalty only")}
     proxy_q = {s: np.zeros(ROUNDS) for s in totals}
     n_eps = 0
     for ep in range(N_EPISODES):
@@ -72,7 +77,10 @@ def main() -> None:
         if len(pool) < ROUNDS * PER_ROUND * 3:
             continue
         n_eps += 1
-        Xc, Xs, Xh = X(pool), X([playlist[a] for a in seeds]), X([playlist[a] for a in hidden])
+        seed_years = [playlist[a]["era"] for a in seeds if playlist[a].get("era")]
+        vibe_year = float(np.mean(seed_years)) if seed_years else 2012.0
+        Xc, Xs, Xh = X(pool), X_profile([playlist[a] for a in seeds], vibe_year), X([playlist[a] for a in hidden])
+        Xc_prof = X_profile(pool, vibe_year)  # the same candidates, encoded as profile songs if liked
         pop = zscore(M.popularity(pool))
         d_hidden = np.sqrt(M._sq_dists(Xc, Xh))
         proxy = -np.sort(d_hidden, axis=1)[:, :5].mean(1)  # higher = closer to the hidden playlist
@@ -83,11 +91,11 @@ def main() -> None:
             centre = Xs.mean(0)
             liked, disliked = [], []
             for r in range(ROUNDS):
-                if strat == "seed+penalty" and liked:
-                    centre = np.vstack([Xs, Xc[liked]]).mean(0)
+                if strat in ("seed+penalty", "seed only") and liked:
+                    centre = np.vstack([Xs, Xc_prof[liked]]).mean(0)
                 base = -wdist(Xc, centre)
                 score = zscore(base) + POP_BETA * pop
-                if strat == "seed+penalty" and disliked:
+                if strat in ("seed+penalty", "penalty only") and disliked:
                     close_to_bad = -np.sqrt(M._sq_dists(Xc, Xc[disliked])).min(1)
                     score = score - DISLIKE_GAMMA * zscore(close_to_bad)
                 score[shown] = -np.inf
@@ -97,9 +105,9 @@ def main() -> None:
                 proxy_q[strat][r] += proxy[picks].mean()
                 ranked = picks[np.argsort(-user_score[picks])]
                 if strat == "rocchio":
-                    lk, dl = Xc[ranked[:2]].mean(0), Xc[ranked[3:]].mean(0)
+                    lk, dl = Xc_prof[ranked[:2]].mean(0), Xc_prof[ranked[3:]].mean(0)
                     centre = centre + 0.3 * (lk - centre) - 0.15 * (dl - centre)
-                elif strat == "seed+penalty":
+                elif strat != "none":
                     liked += list(ranked[:2])
                     disliked += list(ranked[3:])
 

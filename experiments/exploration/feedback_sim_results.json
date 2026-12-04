@@ -1,0 +1,69 @@
+{
+  "n_episodes": 150,
+  "rounds": 4,
+  "playlist_hits_per_round": {
+    "none": [
+      0.707,
+      0.347,
+      0.253,
+      0.113
+    ],
+    "rocchio": [
+      0.707,
+      0.36,
+      0.267,
+      0.12
+    ],
+    "seed+penalty": [
+      0.707,
+      0.18,
+      0.087,
+      0.14
+    ],
+    "seed only": [
+      0.707,
+      0.307,
+      0.227,
+      0.093
+    ],
+    "penalty only": [
+      0.707,
+      0.16,
+      0.1,
+      0.18
+    ]
+  },
+  "mean_proxy_closeness_per_round": {
+    "none": [
+      -2.145,
+      -2.306,
+      -2.405,
+      -2.512
+    ],
+    "rocchio": [
+      -2.145,
+      -2.26,
+      -2.341,
+      -2.42
+    ],
+    "seed+penalty": [
+      -2.145,
+      -4.153,
+      -3.04,
+      -2.84
+    ],
+    "seed only": [
+      -2.145,
+      -2.275,
+      -2.407,
+      -2.439
+    ],
+    "penalty only": [
+      -2.145,
+      -4.173,
+      -3.067,
+      -2.886
+    ]
+  },
+  "note": "hits = held-out dev playlist songs among each round's 5; proxy closeness is the simulated user's own score (higher = closer to the hidden playlist)"
+}
