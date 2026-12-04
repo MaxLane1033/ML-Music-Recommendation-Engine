@@ -1,0 +1,2206 @@
+{
+  "A1": {
+    "selection_metric": "mean dev average precision",
+    "selected": [
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": true
+        },
+        "label": "current_app_scoring(era=True,genre=True)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=True)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.17933333333333334,
+          "recall@5_std": 0.038740590255355346,
+          "recall@10_mean": 0.30133333333333334,
+          "recall@10_std": 0.05021343335093597,
+          "precision@5_mean": 0.8800000000000001,
+          "precision@5_std": 0.17888543819998318,
+          "precision@10_mean": 0.74,
+          "precision@10_std": 0.11401754250991383,
+          "ap_mean": 0.581570410804796,
+          "ap_std": 0.08448016853125985,
+          "mean_pct_rank_mean": 0.16341340824828957,
+          "mean_pct_rank_std": 0.035552753066965224,
+          "runtime_ms_mean": 1.440375205129385,
+          "runtime_ms_std": 0.032538236990913766
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=True,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.19533333333333336,
+          "recall@5_std": 0.020186629238186354,
+          "recall@10_mean": 0.3826666666666667,
+          "recall@10_std": 0.04199206274206274,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9400000000000001,
+          "precision@10_std": 0.08944271909999157,
+          "ap_mean": 0.6848314571376811,
+          "ap_std": 0.062447074031891515,
+          "mean_pct_rank_mean": 0.13744501777319112,
+          "mean_pct_rank_std": 0.03128922149873745,
+          "runtime_ms_mean": 1.1452668346464634,
+          "runtime_ms_std": 0.024629416517266634
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": false,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=False,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=False,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.19533333333333336,
+          "recall@5_std": 0.020186629238186354,
+          "recall@10_mean": 0.3826666666666667,
+          "recall@10_std": 0.04199206274206274,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9400000000000001,
+          "precision@10_std": 0.08944271909999157,
+          "ap_mean": 0.6801849173825963,
+          "ap_std": 0.0630987309101805,
+          "mean_pct_rank_mean": 0.13888013607002256,
+          "mean_pct_rank_std": 0.03150500803533118,
+          "runtime_ms_mean": 1.0533831547945738,
+          "runtime_ms_std": 0.01148250064708953
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_pipeline"
+        },
+        "label": "current_app_pipeline",
+        "dev": {
+          "method": "current_app_pipeline",
+          "family": "current_app_pipeline",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.17066666666666666,
+          "recall@5_std": 0.016733200530681516,
+          "recall@10_mean": 0.31633333333333336,
+          "recall@10_std": 0.046998817952038835,
+          "precision@5_mean": 0.8400000000000001,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.78,
+          "precision@10_std": 0.13038404810405302,
+          "ap_mean": 0.5856233891526438,
+          "ap_std": 0.08407820441876689,
+          "mean_pct_rank_mean": 0.15809612811986393,
+          "mean_pct_rank_std": 0.01942729722917925,
+          "runtime_ms_mean": 1.3296585995703936,
+          "runtime_ms_std": 0.03061177772762043
+        }
+      },
+      {
+        "spec": {
+          "family": "popularity"
+        },
+        "label": "popularity",
+        "dev": {
+          "method": "popularity",
+          "family": "popularity",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.40666666666666673,
+          "recall@10_std": 0.009128709291752767,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 1.0,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.7977080620496732,
+          "ap_std": 0.031959392564073735,
+          "mean_pct_rank_mean": 0.18937327523602032,
+          "mean_pct_rank_std": 0.020681762351490274,
+          "runtime_ms_mean": 0.021941540762782097,
+          "runtime_ms_std": 0.0008684181069627651
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio"
+        },
+        "label": "centroid[audio]",
+        "dev": {
+          "method": "centroid[audio]",
+          "family": "centroid",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.14633333333333334,
+          "recall@5_std": 0.021997474602528558,
+          "recall@10_mean": 0.2766666666666667,
+          "recall@10_std": 0.03541421560145964,
+          "precision@5_mean": 0.72,
+          "precision@5_std": 0.10954451150103325,
+          "precision@10_mean": 0.68,
+          "precision@10_std": 0.08366600265340758,
+          "ap_mean": 0.5322722971252913,
+          "ap_std": 0.03009505940249237,
+          "mean_pct_rank_mean": 0.1431851087413523,
+          "mean_pct_rank_std": 0.0207055882836503,
+          "runtime_ms_mean": 0.416799820959568,
+          "runtime_ms_std": 0.01942042012187117
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio",
+          "k": 8
+        },
+        "label": "knn(k=8)[audio]",
+        "dev": {
+          "method": "knn(k=8)[audio]",
+          "family": "knn",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.187,
+          "recall@5_std": 0.021997474602528565,
+          "recall@10_mean": 0.32566666666666666,
+          "recall@10_std": 0.03406692759195573,
+          "precision@5_mean": 0.9199999999999999,
+          "precision@5_std": 0.1095445115010332,
+          "precision@10_mean": 0.8,
+          "precision@10_std": 0.07071067811865477,
+          "ap_mean": 0.6426411257761938,
+          "ap_std": 0.028265863684031715,
+          "mean_pct_rank_mean": 0.10753621526583343,
+          "mean_pct_rank_std": 0.014667504701900737,
+          "runtime_ms_mean": 1.13560832105577,
+          "runtime_ms_std": 0.01869837424450727
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio",
+          "k": 13
+        },
+        "label": "cosine(k=13)[audio]",
+        "dev": {
+          "method": "cosine(k=13)[audio]",
+          "family": "cosine",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.195,
+          "recall@5_std": 0.01624465724134828,
+          "recall@10_mean": 0.39033333333333337,
+          "recall@10_std": 0.02255856575425152,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.96,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.8415133424333444,
+          "ap_std": 0.043640573354732336,
+          "mean_pct_rank_mean": 0.057386385353361616,
+          "mean_pct_rank_std": 0.00834538472511313,
+          "runtime_ms_mean": 1.111666765064001,
+          "runtime_ms_std": 0.02196221043294445
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_clusters": 2
+        },
+        "label": "kmeans(n_clusters=2)[audio]",
+        "dev": {
+          "method": "kmeans(n_clusters=2)[audio]",
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.195,
+          "recall@5_std": 0.01624465724134828,
+          "recall@10_mean": 0.33366666666666667,
+          "recall@10_std": 0.036975968171533,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.8200000000000001,
+          "precision@10_std": 0.08366600265340758,
+          "ap_mean": 0.70850152119312,
+          "ap_std": 0.018902372951311645,
+          "mean_pct_rank_mean": 0.09362645721056453,
+          "mean_pct_rank_std": 0.01000115580943686,
+          "runtime_ms_mean": 3.4659001510590315,
+          "runtime_ms_std": 0.9705086206649955
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.01
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.01)[audio]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.01)[audio]",
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.17066666666666666,
+          "recall@5_std": 0.016733200530681516,
+          "recall@10_mean": 0.31733333333333336,
+          "recall@10_std": 0.021908902300206624,
+          "precision@5_mean": 0.8400000000000001,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.7799999999999999,
+          "precision@10_std": 0.044721359549995836,
+          "ap_mean": 0.5910966277993766,
+          "ap_std": 0.028849885210091606,
+          "mean_pct_rank_mean": 0.14009547834728434,
+          "mean_pct_rank_std": 0.020829677598885533,
+          "runtime_ms_mean": 2.9585584066808224,
+          "runtime_ms_std": 1.0098742068969937
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio+era"
+        },
+        "label": "centroid[audio+era]",
+        "dev": {
+          "method": "centroid[audio+era]",
+          "family": "centroid",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.17066666666666666,
+          "recall@5_std": 0.016733200530681516,
+          "recall@10_mean": 0.29300000000000004,
+          "recall@10_std": 0.036522443632496564,
+          "precision@5_mean": 0.8400000000000001,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.72,
+          "precision@10_std": 0.0836660026534076,
+          "ap_mean": 0.5814847557688072,
+          "ap_std": 0.036229486739755803,
+          "mean_pct_rank_mean": 0.1329617016397202,
+          "mean_pct_rank_std": 0.02117443445686011,
+          "runtime_ms_mean": 0.4922415129840374,
+          "runtime_ms_std": 0.02563833020651971
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio+era",
+          "k": 5
+        },
+        "label": "knn(k=5)[audio+era]",
+        "dev": {
+          "method": "knn(k=5)[audio+era]",
+          "family": "knn",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.187,
+          "recall@5_std": 0.021997474602528565,
+          "recall@10_mean": 0.3496666666666667,
+          "recall@10_std": 0.022373098926066447,
+          "precision@5_mean": 0.9199999999999999,
+          "precision@5_std": 0.1095445115010332,
+          "precision@10_mean": 0.86,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.7007872588471519,
+          "ap_std": 0.015545665894254672,
+          "mean_pct_rank_mean": 0.0955470320681879,
+          "mean_pct_rank_std": 0.014422541717582484,
+          "runtime_ms_mean": 1.2168083805590868,
+          "runtime_ms_std": 0.004835792644184459
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "k": 13
+        },
+        "label": "cosine(k=13)[audio+era]",
+        "dev": {
+          "method": "cosine(k=13)[audio+era]",
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.195,
+          "recall@5_std": 0.01624465724134828,
+          "recall@10_mean": 0.39033333333333337,
+          "recall@10_std": 0.02255856575425152,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.96,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.8719744578294488,
+          "ap_std": 0.04482681935220513,
+          "mean_pct_rank_mean": 0.053824790735007455,
+          "mean_pct_rank_std": 0.008735245883461917,
+          "runtime_ms_mean": 1.2255584355443716,
+          "runtime_ms_std": 0.025109097697142337
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_clusters": 2
+        },
+        "label": "kmeans(n_clusters=2)[audio+era]",
+        "dev": {
+          "method": "kmeans(n_clusters=2)[audio+era]",
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.195,
+          "recall@5_std": 0.01624465724134828,
+          "recall@10_mean": 0.3656666666666667,
+          "recall@10_std": 0.024369835635245668,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9,
+          "precision@10_std": 0.07071067811865474,
+          "ap_mean": 0.7440792993721652,
+          "ap_std": 0.02481000615663829,
+          "mean_pct_rank_mean": 0.08636731261705462,
+          "mean_pct_rank_std": 0.011654546241845356,
+          "runtime_ms_mean": 3.7857004441320896,
+          "runtime_ms_std": 0.6439832189910938
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.01
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.366,
+          "recall@10_std": 0.008215838362577499,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.7598494968718168,
+          "ap_std": 0.04074012721053303,
+          "mean_pct_rank_mean": 0.10395023506478615,
+          "mean_pct_rank_std": 0.022326129796317887,
+          "runtime_ms_mean": 2.004891773685813,
+          "runtime_ms_std": 0.09934029491538143
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "lam": 0.01,
+          "weights": [
+            0.18349131091409462,
+            0.32907102912001207,
+            0.41596235081611865,
+            0.12156329384854087,
+            0.0,
+            0.0,
+            0.41883692169456715,
+            0.38986286548173515,
+            0.36583508691636973,
+            1.8519148078054302,
+            0.7161825715259269
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio]",
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.195,
+          "recall@5_std": 0.01624465724134828,
+          "recall@10_mean": 0.39033333333333337,
+          "recall@10_std": 0.02255856575425152,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.96,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.7731848330898451,
+          "ap_std": 0.044404128443014224,
+          "mean_pct_rank_mean": 0.09717872568130566,
+          "mean_pct_rank_std": 0.03483649492734792,
+          "runtime_ms_mean": 0.4975997842848301,
+          "runtime_ms_std": 0.008513221629201108
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "lam": 0.01,
+          "weights": [
+            0.2149723145756895,
+            0.2763769803764101,
+            0.43813046957085733,
+            0.03918630170727181,
+            0.0,
+            0.0,
+            0.44002785806266304,
+            0.339609070420258,
+            0.439197973192538,
+            1.509079516314441,
+            0.8461260648769819,
+            1.868265995774703
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio+era]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio+era]",
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.40666666666666673,
+          "recall@10_std": 0.009128709291752767,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 1.0,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.8489093656959383,
+          "ap_std": 0.058460604155356005,
+          "mean_pct_rank_mean": 0.07804177655467645,
+          "mean_pct_rank_std": 0.028180773863944467,
+          "runtime_ms_mean": 0.5204502027481794,
+          "runtime_ms_std": 0.0147957820675025
+        }
+      }
+    ],
+    "learned_weights": {
+      "audio": {
+        "lambda_dev_ap": {
+          "0.01": 0.7731848330898451,
+          "0.1": 0.6610684367272024,
+          "1.0": 0.5560882418119721
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.18349131091409462,
+          "danceability": 0.32907102912001207,
+          "energy": 0.41596235081611865,
+          "instrumentalness": 0.12156329384854087,
+          "liveness": 0.0,
+          "loudness": 0.0,
+          "speechiness": 0.41883692169456715,
+          "tempo": 0.38986286548173515,
+          "valence": 0.36583508691636973,
+          "key": 1.8519148078054302,
+          "mode": 0.7161825715259269
+        }
+      },
+      "audio+era": {
+        "lambda_dev_ap": {
+          "0.01": 0.8489093656959383,
+          "0.1": 0.7280864894554029,
+          "1.0": 0.6097360790487782
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.2149723145756895,
+          "danceability": 0.2763769803764101,
+          "energy": 0.43813046957085733,
+          "instrumentalness": 0.03918630170727181,
+          "liveness": 0.0,
+          "loudness": 0.0,
+          "speechiness": 0.44002785806266304,
+          "tempo": 0.339609070420258,
+          "valence": 0.439197973192538,
+          "key": 1.509079516314441,
+          "mode": 0.8461260648769819,
+          "era": 1.868265995774703
+        }
+      }
+    }
+  },
+  "A2": {
+    "selection_metric": "mean dev average precision",
+    "selected": [
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": true
+        },
+        "label": "current_app_scoring(era=True,genre=True)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=True)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.024666666666666663,
+          "recall@5_std": 0.037088482788536326,
+          "recall@10_mean": 0.065,
+          "recall@10_std": 0.060736223860961995,
+          "precision@5_mean": 0.12000000000000002,
+          "precision@5_std": 0.1788854381999832,
+          "precision@10_mean": 0.15999999999999998,
+          "precision@10_std": 0.15165750888103102,
+          "ap_mean": 0.14838263309077,
+          "ap_std": 0.04690707302119096,
+          "mean_pct_rank_mean": 0.34974288116806174,
+          "mean_pct_rank_std": 0.0563777309252643,
+          "runtime_ms_mean": 1.8015331588685513,
+          "runtime_ms_std": 0.03863184071917609
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=True,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.048999999999999995,
+          "recall@5_std": 0.03418901707988822,
+          "recall@10_mean": 0.08133333333333333,
+          "recall@10_std": 0.05659799760886717,
+          "precision@5_mean": 0.24,
+          "precision@5_std": 0.16733200530681513,
+          "precision@10_mean": 0.2,
+          "precision@10_std": 0.14142135623730953,
+          "ap_mean": 0.1737123379587723,
+          "ap_std": 0.05694065775574169,
+          "mean_pct_rank_mean": 0.35264144020181176,
+          "mean_pct_rank_std": 0.055440634130616034,
+          "runtime_ms_mean": 1.226499816402793,
+          "runtime_ms_std": 0.0113464722766987
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": false,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=False,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=False,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.048999999999999995,
+          "recall@5_std": 0.03418901707988822,
+          "recall@10_mean": 0.08133333333333333,
+          "recall@10_std": 0.05659799760886717,
+          "precision@5_mean": 0.24,
+          "precision@5_std": 0.16733200530681513,
+          "precision@10_mean": 0.2,
+          "precision@10_std": 0.14142135623730953,
+          "ap_mean": 0.17005965529026687,
+          "ap_std": 0.05448031379636715,
+          "mean_pct_rank_mean": 0.3554040438787601,
+          "mean_pct_rank_std": 0.05546397342741305,
+          "runtime_ms_mean": 1.1723168194293976,
+          "runtime_ms_std": 0.06097261775713575
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_pipeline"
+        },
+        "label": "current_app_pipeline",
+        "dev": {
+          "method": "current_app_pipeline",
+          "family": "current_app_pipeline",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.065,
+          "recall@5_std": 0.022110831935702666,
+          "recall@10_mean": 0.08933333333333333,
+          "recall@10_std": 0.05258062592079161,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.10954451150103323,
+          "precision@10_mean": 0.22000000000000003,
+          "precision@10_std": 0.13038404810405296,
+          "ap_mean": 0.1981989563775125,
+          "ap_std": 0.038450973458768536,
+          "mean_pct_rank_mean": 0.2826266100982303,
+          "mean_pct_rank_std": 0.032126244641032226,
+          "runtime_ms_mean": 1.4332502149045467,
+          "runtime_ms_std": 0.02599641428403683
+        }
+      },
+      {
+        "spec": {
+          "family": "popularity"
+        },
+        "label": "popularity",
+        "dev": {
+          "method": "popularity",
+          "family": "popularity",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.057333333333333326,
+          "recall@5_std": 0.0472375792022505,
+          "recall@10_mean": 0.10633333333333332,
+          "recall@10_std": 0.0570379990298865,
+          "precision@5_mean": 0.27999999999999997,
+          "precision@5_std": 0.22803508501982758,
+          "precision@10_mean": 0.26,
+          "precision@10_std": 0.1341640786499874,
+          "ap_mean": 0.257606205963193,
+          "ap_std": 0.08297199445665146,
+          "mean_pct_rank_mean": 0.28914891258647707,
+          "mean_pct_rank_std": 0.03152431867671617,
+          "runtime_ms_mean": 0.024291593581438065,
+          "runtime_ms_std": 0.0013545469900559564
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio"
+        },
+        "label": "centroid[audio]",
+        "dev": {
+          "method": "centroid[audio]",
+          "family": "centroid",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.08133333333333334,
+          "recall@5_std": 0.028343135559308417,
+          "recall@10_mean": 0.11366666666666667,
+          "recall@10_std": 0.033048785487854504,
+          "precision@5_mean": 0.4,
+          "precision@5_std": 0.1414213562373095,
+          "precision@10_mean": 0.27999999999999997,
+          "precision@10_std": 0.08366600265340755,
+          "ap_mean": 0.21135508198079597,
+          "ap_std": 0.047825052880628355,
+          "mean_pct_rank_mean": 0.29241726866185075,
+          "mean_pct_rank_std": 0.04761496359410268,
+          "runtime_ms_mean": 0.4701666533946991,
+          "runtime_ms_std": 0.03035822275361428
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio",
+          "k": 13
+        },
+        "label": "knn(k=13)[audio]",
+        "dev": {
+          "method": "knn(k=13)[audio]",
+          "family": "knn",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.065,
+          "recall@5_std": 0.022110831935702666,
+          "recall@10_mean": 0.09766666666666667,
+          "recall@10_std": 0.022779132751026516,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.10954451150103323,
+          "precision@10_mean": 0.24,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.1977840216948535,
+          "ap_std": 0.026261461353945262,
+          "mean_pct_rank_mean": 0.2852232542139663,
+          "mean_pct_rank_std": 0.03950969836310059,
+          "runtime_ms_mean": 1.1973585933446884,
+          "runtime_ms_std": 0.009091509815494834
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio",
+          "k": 5
+        },
+        "label": "cosine(k=5)[audio]",
+        "dev": {
+          "method": "cosine(k=5)[audio]",
+          "family": "cosine",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.041,
+          "recall@5_std": 0.02947692129257886,
+          "recall@10_mean": 0.07333333333333333,
+          "recall@10_std": 0.03490065265228654,
+          "precision@5_mean": 0.2,
+          "precision@5_std": 0.14142135623730953,
+          "precision@10_mean": 0.18,
+          "precision@10_std": 0.08366600265340755,
+          "ap_mean": 0.1684182078912422,
+          "ap_std": 0.018260018393363678,
+          "mean_pct_rank_mean": 0.30378779191988686,
+          "mean_pct_rank_std": 0.035562163062484664,
+          "runtime_ms_mean": 1.152733201161027,
+          "runtime_ms_std": 0.007846274693819722
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_clusters": 1
+        },
+        "label": "kmeans(n_clusters=1)[audio]",
+        "dev": {
+          "method": "kmeans(n_clusters=1)[audio]",
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.08133333333333334,
+          "recall@5_std": 0.028343135559308417,
+          "recall@10_mean": 0.11366666666666667,
+          "recall@10_std": 0.033048785487854504,
+          "precision@5_mean": 0.4,
+          "precision@5_std": 0.1414213562373095,
+          "precision@10_mean": 0.27999999999999997,
+          "precision@10_std": 0.08366600265340755,
+          "ap_mean": 0.21135508198079597,
+          "ap_std": 0.047825052880628355,
+          "mean_pct_rank_mean": 0.29241726866185075,
+          "mean_pct_rank_std": 0.04761496359410268,
+          "runtime_ms_mean": 1.802292000502348,
+          "runtime_ms_std": 0.1594419443878137
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_components": 2,
+          "cov": "diag",
+          "reg": 0.1
+        },
+        "label": "gmm(n_components=2,cov=diag,reg=0.1)[audio]",
+        "dev": {
+          "method": "gmm(n_components=2,cov=diag,reg=0.1)[audio]",
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.073,
+          "recall@5_std": 0.05204698731808489,
+          "recall@10_mean": 0.13,
+          "recall@10_std": 0.04344536799245692,
+          "precision@5_mean": 0.36,
+          "precision@5_std": 0.260768096208106,
+          "precision@10_mean": 0.32,
+          "precision@10_std": 0.10954451150103321,
+          "ap_mean": 0.22788111885330214,
+          "ap_std": 0.06398114633567384,
+          "mean_pct_rank_mean": 0.2712597561441731,
+          "mean_pct_rank_std": 0.04750827658550772,
+          "runtime_ms_mean": 3.858758183196187,
+          "runtime_ms_std": 0.668059159607721
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio+era"
+        },
+        "label": "centroid[audio+era]",
+        "dev": {
+          "method": "centroid[audio+era]",
+          "family": "centroid",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.06533333333333333,
+          "recall@5_std": 0.04622409184253019,
+          "recall@10_mean": 0.146,
+          "recall@10_std": 0.04511713150850302,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.2280350850198276,
+          "precision@10_mean": 0.36,
+          "precision@10_std": 0.1140175425099138,
+          "ap_mean": 0.2458074217060525,
+          "ap_std": 0.04876887463977936,
+          "mean_pct_rank_mean": 0.27524905400756794,
+          "mean_pct_rank_std": 0.04897823221029629,
+          "runtime_ms_mean": 0.4798581823706627,
+          "runtime_ms_std": 0.017756962574140663
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio+era",
+          "k": 13
+        },
+        "label": "knn(k=13)[audio+era]",
+        "dev": {
+          "method": "knn(k=13)[audio+era]",
+          "family": "knn",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.08933333333333333,
+          "recall@5_std": 0.017224014243685082,
+          "recall@10_mean": 0.13033333333333333,
+          "recall@10_std": 0.02042601826647137,
+          "precision@5_mean": 0.43999999999999995,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.32,
+          "precision@10_std": 0.04472135954999581,
+          "ap_mean": 0.24693681602953754,
+          "ap_std": 0.04394857387581305,
+          "mean_pct_rank_mean": 0.2560419676642587,
+          "mean_pct_rank_std": 0.04009607072541806,
+          "runtime_ms_mean": 1.255391864106059,
+          "runtime_ms_std": 0.015926204085193563
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "k": 8
+        },
+        "label": "cosine(k=8)[audio+era]",
+        "dev": {
+          "method": "cosine(k=8)[audio+era]",
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.04033333333333333,
+          "recall@5_std": 0.028294090470548008,
+          "recall@10_mean": 0.098,
+          "recall@10_std": 0.037516662964608136,
+          "precision@5_mean": 0.2,
+          "precision@5_std": 0.14142135623730953,
+          "precision@10_mean": 0.24,
+          "precision@10_std": 0.08944271909999157,
+          "ap_mean": 0.1909469310959924,
+          "ap_std": 0.026300530655838258,
+          "mean_pct_rank_mean": 0.2765862477544624,
+          "mean_pct_rank_std": 0.03672859449303784,
+          "runtime_ms_mean": 1.19086685590446,
+          "runtime_ms_std": 0.00901295851565809
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_clusters": 1
+        },
+        "label": "kmeans(n_clusters=1)[audio+era]",
+        "dev": {
+          "method": "kmeans(n_clusters=1)[audio+era]",
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.06533333333333333,
+          "recall@5_std": 0.04622409184253019,
+          "recall@10_mean": 0.146,
+          "recall@10_std": 0.04511713150850302,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.2280350850198276,
+          "precision@10_mean": 0.36,
+          "precision@10_std": 0.1140175425099138,
+          "ap_mean": 0.2458074217060525,
+          "ap_std": 0.04876887463977936,
+          "mean_pct_rank_mean": 0.27524905400756794,
+          "mean_pct_rank_std": 0.04897823221029629,
+          "runtime_ms_mean": 2.06465027295053,
+          "runtime_ms_std": 0.28988733331842226
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.01
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.11366666666666667,
+          "recall@5_std": 0.051886628549388546,
+          "recall@10_mean": 0.1786666666666667,
+          "recall@10_std": 0.06674370548765048,
+          "precision@5_mean": 0.5599999999999999,
+          "precision@5_std": 0.2607680962081059,
+          "precision@10_mean": 0.44000000000000006,
+          "precision@10_std": 0.1673320053068151,
+          "ap_mean": 0.3329824178317538,
+          "ap_std": 0.08286318826752342,
+          "mean_pct_rank_mean": 0.2007522073156748,
+          "mean_pct_rank_std": 0.035852470327345634,
+          "runtime_ms_mean": 1.9277667626738548,
+          "runtime_ms_std": 0.047701570471809104
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "lam": 0.01,
+          "weights": [
+            0.12903910451425385,
+            0.23923637922186233,
+            0.3821423668458209,
+            0.05850937454432884,
+            0.04285370924925959,
+            0.025416468614955955,
+            0.39212656959770553,
+            0.06665335358113585,
+            0.27257805517298295,
+            0.7886161853357324,
+            0.24918730778986192
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio]",
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.06533333333333334,
+          "recall@5_std": 0.04695446967246273,
+          "recall@10_mean": 0.11400000000000002,
+          "recall@10_std": 0.034168699126539775,
+          "precision@5_mean": 0.31999999999999995,
+          "precision@5_std": 0.22803508501982758,
+          "precision@10_mean": 0.28,
+          "precision@10_std": 0.08366600265340755,
+          "ap_mean": 0.2152532232739656,
+          "ap_std": 0.05498127642473006,
+          "mean_pct_rank_mean": 0.2754681420326415,
+          "mean_pct_rank_std": 0.042112755590666365,
+          "runtime_ms_mean": 0.5059163551777601,
+          "runtime_ms_std": 0.028417700846797633
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "lam": 0.01,
+          "weights": [
+            0.12856934708828863,
+            0.2375891548550406,
+            0.3733505113254486,
+            0.0,
+            0.037793934388420436,
+            0.018237060650241544,
+            0.3866180260422357,
+            0.06460648835893631,
+            0.2806434220468815,
+            0.7128224185564821,
+            0.4038489910942059,
+            1.9561192724074463
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio+era]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio+era]",
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.08966666666666666,
+          "recall@5_std": 0.034528571100209494,
+          "recall@10_mean": 0.16233333333333333,
+          "recall@10_std": 0.06253443495831361,
+          "precision@5_mean": 0.44000000000000006,
+          "precision@5_std": 0.16733200530681508,
+          "precision@10_mean": 0.4,
+          "precision@10_std": 0.15811388300841897,
+          "ap_mean": 0.33094231819915204,
+          "ap_std": 0.06191208963581501,
+          "mean_pct_rank_mean": 0.1846421664182242,
+          "mean_pct_rank_std": 0.039637533268492786,
+          "runtime_ms_mean": 0.5132084246724844,
+          "runtime_ms_std": 0.007158222605139712
+        }
+      }
+    ],
+    "learned_weights": {
+      "audio": {
+        "lambda_dev_ap": {
+          "0.01": 0.2152532232739656,
+          "0.1": 0.21285342587991646,
+          "1.0": 0.21349965395734155
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.12903910451425385,
+          "danceability": 0.23923637922186233,
+          "energy": 0.3821423668458209,
+          "instrumentalness": 0.05850937454432884,
+          "liveness": 0.04285370924925959,
+          "loudness": 0.025416468614955955,
+          "speechiness": 0.39212656959770553,
+          "tempo": 0.06665335358113585,
+          "valence": 0.27257805517298295,
+          "key": 0.7886161853357324,
+          "mode": 0.24918730778986192
+        }
+      },
+      "audio+era": {
+        "lambda_dev_ap": {
+          "0.01": 0.33094231819915204,
+          "0.1": 0.2937694766099216,
+          "1.0": 0.2573390018821208
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.12856934708828863,
+          "danceability": 0.2375891548550406,
+          "energy": 0.3733505113254486,
+          "instrumentalness": 0.0,
+          "liveness": 0.037793934388420436,
+          "loudness": 0.018237060650241544,
+          "speechiness": 0.3866180260422357,
+          "tempo": 0.06460648835893631,
+          "valence": 0.2806434220468815,
+          "key": 0.7128224185564821,
+          "mode": 0.4038489910942059,
+          "era": 1.9561192724074463
+        }
+      }
+    }
+  },
+  "A1y": {
+    "selection_metric": "mean dev average precision",
+    "selected": [
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": true
+        },
+        "label": "current_app_scoring(era=True,genre=True)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=True)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.19533333333333336,
+          "recall@5_std": 0.020186629238186354,
+          "recall@10_mean": 0.3656666666666667,
+          "recall@10_std": 0.024369835635245668,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9,
+          "precision@10_std": 0.07071067811865474,
+          "ap_mean": 0.7079492597378584,
+          "ap_std": 0.07091230374336199,
+          "mean_pct_rank_mean": 0.16901479651174361,
+          "mean_pct_rank_std": 0.03816558290524212,
+          "runtime_ms_mean": 1.2421829625964165,
+          "runtime_ms_std": 0.061833532818244684
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=True,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.3986666666666667,
+          "recall@10_std": 0.02316606713852542,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9800000000000001,
+          "precision@10_std": 0.04472135954999579,
+          "ap_mean": 0.7541371828165518,
+          "ap_std": 0.06446609256795907,
+          "mean_pct_rank_mean": 0.15524612080442884,
+          "mean_pct_rank_std": 0.03646577423620679,
+          "runtime_ms_mean": 0.8555085398256779,
+          "runtime_ms_std": 0.04947451450923049
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": false,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=False,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=False,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.3986666666666667,
+          "recall@10_std": 0.02316606713852542,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9800000000000001,
+          "precision@10_std": 0.04472135954999579,
+          "ap_mean": 0.7466007473667438,
+          "ap_std": 0.06423237607627434,
+          "mean_pct_rank_mean": 0.15794455519785494,
+          "mean_pct_rank_std": 0.03698363121218023,
+          "runtime_ms_mean": 0.7723997812718153,
+          "runtime_ms_std": 0.044515681251012414
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_pipeline"
+        },
+        "label": "current_app_pipeline",
+        "dev": {
+          "method": "current_app_pipeline",
+          "family": "current_app_pipeline",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.18666666666666668,
+          "recall@5_std": 0.01825741858350555,
+          "recall@10_mean": 0.35700000000000004,
+          "recall@10_std": 0.04619403520898439,
+          "precision@5_mean": 0.9199999999999999,
+          "precision@5_std": 0.1095445115010332,
+          "precision@10_mean": 0.8800000000000001,
+          "precision@10_std": 0.130384048104053,
+          "ap_mean": 0.6706842125395238,
+          "ap_std": 0.10056349352392309,
+          "mean_pct_rank_mean": 0.17484577361745934,
+          "mean_pct_rank_std": 0.027913582878084937,
+          "runtime_ms_mean": 1.0089668445289135,
+          "runtime_ms_std": 0.0484427955662744
+        }
+      },
+      {
+        "spec": {
+          "family": "popularity"
+        },
+        "label": "popularity",
+        "dev": {
+          "method": "popularity",
+          "family": "popularity",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.40666666666666673,
+          "recall@10_std": 0.009128709291752767,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 1.0,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.8104545285637776,
+          "ap_std": 0.032512913507238284,
+          "mean_pct_rank_mean": 0.20807823309185053,
+          "mean_pct_rank_std": 0.018677318953675817,
+          "runtime_ms_mean": 0.016391649842262268,
+          "runtime_ms_std": 0.0016849596854919698
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio"
+        },
+        "label": "centroid[audio]",
+        "dev": {
+          "method": "centroid[audio]",
+          "family": "centroid",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.179,
+          "recall@5_std": 0.023321425532949077,
+          "recall@10_mean": 0.33366666666666667,
+          "recall@10_std": 0.05447221513966751,
+          "precision@5_mean": 0.8800000000000001,
+          "precision@5_std": 0.1095445115010332,
+          "precision@10_mean": 0.82,
+          "precision@10_std": 0.130384048104053,
+          "ap_mean": 0.6624001554736958,
+          "ap_std": 0.039342880356123454,
+          "mean_pct_rank_mean": 0.15286892313279815,
+          "mean_pct_rank_std": 0.01942402990218216,
+          "runtime_ms_mean": 0.32765823416411877,
+          "runtime_ms_std": 0.01839651716542475
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio",
+          "k": 8
+        },
+        "label": "knn(k=8)[audio]",
+        "dev": {
+          "method": "knn(k=8)[audio]",
+          "family": "knn",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.19533333333333336,
+          "recall@5_std": 0.020186629238186354,
+          "recall@10_mean": 0.36633333333333334,
+          "recall@10_std": 0.05299895177160477,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9,
+          "precision@10_std": 0.12247448713915893,
+          "ap_mean": 0.7481678448604165,
+          "ap_std": 0.04614401021326788,
+          "mean_pct_rank_mean": 0.12233612270605362,
+          "mean_pct_rank_std": 0.015867715923505832,
+          "runtime_ms_mean": 0.807050010189414,
+          "runtime_ms_std": 0.05465540833048289
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio",
+          "k": 13
+        },
+        "label": "cosine(k=13)[audio]",
+        "dev": {
+          "method": "cosine(k=13)[audio]",
+          "family": "cosine",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.3986666666666667,
+          "recall@10_std": 0.02316606713852542,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9800000000000001,
+          "precision@10_std": 0.04472135954999578,
+          "ap_mean": 0.9076965807744461,
+          "ap_std": 0.03569784204625399,
+          "mean_pct_rank_mean": 0.07556826168632892,
+          "mean_pct_rank_std": 0.005753974534971546,
+          "runtime_ms_mean": 0.7911750115454197,
+          "runtime_ms_std": 0.05197379254785838
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_clusters": 2
+        },
+        "label": "kmeans(n_clusters=2)[audio]",
+        "dev": {
+          "method": "kmeans(n_clusters=2)[audio]",
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.37433333333333335,
+          "recall@10_std": 0.03744625778662299,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9200000000000002,
+          "precision@10_std": 0.08366600265340754,
+          "ap_mean": 0.8052580874855264,
+          "ap_std": 0.03432531502172673,
+          "mean_pct_rank_mean": 0.1085659723704994,
+          "mean_pct_rank_std": 0.009937211750266555,
+          "runtime_ms_mean": 3.7682747934013605,
+          "runtime_ms_std": 0.7357989824984656
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.1
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.1)[audio]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.1)[audio]",
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.358,
+          "recall@10_std": 0.02252776065213762,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.8800000000000001,
+          "precision@10_std": 0.04472135954999578,
+          "ap_mean": 0.6992276948649343,
+          "ap_std": 0.04454911641224879,
+          "mean_pct_rank_mean": 0.15185680996169787,
+          "mean_pct_rank_std": 0.027739441478749568,
+          "runtime_ms_mean": 1.725999964401126,
+          "runtime_ms_std": 0.059884309734355615
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio+era"
+        },
+        "label": "centroid[audio+era]",
+        "dev": {
+          "method": "centroid[audio+era]",
+          "family": "centroid",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.179,
+          "recall@5_std": 0.023321425532949077,
+          "recall@10_mean": 0.35,
+          "recall@10_std": 0.039843443626273053,
+          "precision@5_mean": 0.8800000000000001,
+          "precision@5_std": 0.1095445115010332,
+          "precision@10_mean": 0.86,
+          "precision@10_std": 0.08944271909999163,
+          "ap_mean": 0.6986689279303431,
+          "ap_std": 0.04010829269764298,
+          "mean_pct_rank_mean": 0.1416401286906291,
+          "mean_pct_rank_std": 0.020168565193874936,
+          "runtime_ms_mean": 0.34609981812536716,
+          "runtime_ms_std": 0.017311919558313644
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio+era",
+          "k": 5
+        },
+        "label": "knn(k=5)[audio+era]",
+        "dev": {
+          "method": "knn(k=5)[audio+era]",
+          "family": "knn",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.19533333333333336,
+          "recall@5_std": 0.020186629238186354,
+          "recall@10_mean": 0.37433333333333335,
+          "recall@10_std": 0.03744625778662299,
+          "precision@5_mean": 0.96,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.9200000000000002,
+          "precision@10_std": 0.08366600265340754,
+          "ap_mean": 0.7886865625318793,
+          "ap_std": 0.0386962567549632,
+          "mean_pct_rank_mean": 0.11045194835105185,
+          "mean_pct_rank_std": 0.015683160324002837,
+          "runtime_ms_mean": 0.829958263784647,
+          "runtime_ms_std": 0.052210317287035686
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "k": 13
+        },
+        "label": "cosine(k=13)[audio+era]",
+        "dev": {
+          "method": "cosine(k=13)[audio+era]",
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.3986666666666667,
+          "recall@10_std": 0.02316606713852542,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9800000000000001,
+          "precision@10_std": 0.04472135954999578,
+          "ap_mean": 0.9271461250421524,
+          "ap_std": 0.0351515446768306,
+          "mean_pct_rank_mean": 0.072484889511742,
+          "mean_pct_rank_std": 0.00606209085997972,
+          "runtime_ms_mean": 0.8105999324470758,
+          "runtime_ms_std": 0.050626717395787786
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_clusters": 2
+        },
+        "label": "kmeans(n_clusters=2)[audio+era]",
+        "dev": {
+          "method": "kmeans(n_clusters=2)[audio+era]",
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.38233333333333336,
+          "recall@10_std": 0.025210227201585396,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9400000000000001,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.8385276911500373,
+          "ap_std": 0.031125933431735822,
+          "mean_pct_rank_mean": 0.0999831223031612,
+          "mean_pct_rank_std": 0.010716718457881783,
+          "runtime_ms_mean": 2.5364666245877743,
+          "runtime_ms_std": 0.02731240478541851
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.01
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.366,
+          "recall@10_std": 0.008215838362577499,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 0.9,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.8092447564863935,
+          "ap_std": 0.036559878626158886,
+          "mean_pct_rank_mean": 0.11843055143126717,
+          "mean_pct_rank_std": 0.025215006640847224,
+          "runtime_ms_mean": 2.0223083905875683,
+          "runtime_ms_std": 0.27717040744732
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "lam": 0.01,
+          "weights": [
+            0.1600722676057637,
+            0.325290327537108,
+            0.45374484623566186,
+            0.12445241974372642,
+            0.0,
+            0.0,
+            0.4385441320652966,
+            0.41752195458574826,
+            0.3765251292724738,
+            1.7481560312328475,
+            0.7511218077224984
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio]",
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.40666666666666673,
+          "recall@10_std": 0.009128709291752767,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 1.0,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.8455235754220197,
+          "ap_std": 0.05066081545413752,
+          "mean_pct_rank_mean": 0.11295129197962055,
+          "mean_pct_rank_std": 0.035418825397167286,
+          "runtime_ms_mean": 0.45047495514154434,
+          "runtime_ms_std": 0.1723664369314673
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "lam": 0.01,
+          "weights": [
+            0.19951261499817766,
+            0.25986691100145376,
+            0.49490071537539215,
+            0.055246716960746914,
+            0.0,
+            0.0,
+            0.4699966049800393,
+            0.3700416005634354,
+            0.4672755733202568,
+            1.4283426185380983,
+            0.9059403830464269,
+            1.7512622631194892
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio+era]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio+era]",
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.20333333333333337,
+          "recall@5_std": 0.004564354645876383,
+          "recall@10_mean": 0.40666666666666673,
+          "recall@10_std": 0.009128709291752767,
+          "precision@5_mean": 1.0,
+          "precision@5_std": 0.0,
+          "precision@10_mean": 1.0,
+          "precision@10_std": 0.0,
+          "ap_mean": 0.8852075735321818,
+          "ap_std": 0.04388827671035058,
+          "mean_pct_rank_mean": 0.09616073464457739,
+          "mean_pct_rank_std": 0.028524390459325543,
+          "runtime_ms_mean": 0.3919420298188925,
+          "runtime_ms_std": 0.016374361726118013
+        }
+      }
+    ],
+    "learned_weights": {
+      "audio": {
+        "lambda_dev_ap": {
+          "0.01": 0.8455235754220197,
+          "0.1": 0.7696182878137716,
+          "1.0": 0.6838814165414993
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.1600722676057637,
+          "danceability": 0.325290327537108,
+          "energy": 0.45374484623566186,
+          "instrumentalness": 0.12445241974372642,
+          "liveness": 0.0,
+          "loudness": 0.0,
+          "speechiness": 0.4385441320652966,
+          "tempo": 0.41752195458574826,
+          "valence": 0.3765251292724738,
+          "key": 1.7481560312328475,
+          "mode": 0.7511218077224984
+        }
+      },
+      "audio+era": {
+        "lambda_dev_ap": {
+          "0.01": 0.8852075735321818,
+          "0.1": 0.804121544802897,
+          "1.0": 0.7174404822732162
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.19951261499817766,
+          "danceability": 0.25986691100145376,
+          "energy": 0.49490071537539215,
+          "instrumentalness": 0.055246716960746914,
+          "liveness": 0.0,
+          "loudness": 0.0,
+          "speechiness": 0.4699966049800393,
+          "tempo": 0.3700416005634354,
+          "valence": 0.4672755733202568,
+          "key": 1.4283426185380983,
+          "mode": 0.9059403830464269,
+          "era": 1.7512622631194892
+        }
+      }
+    }
+  },
+  "A2y": {
+    "selection_metric": "mean dev average precision",
+    "selected": [
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": true
+        },
+        "label": "current_app_scoring(era=True,genre=True)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=True)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.03266666666666666,
+          "recall@5_std": 0.04474619785213289,
+          "recall@10_mean": 0.065,
+          "recall@10_std": 0.060736223860961995,
+          "precision@5_mean": 0.16,
+          "precision@5_std": 0.21908902300206645,
+          "precision@10_mean": 0.15999999999999998,
+          "precision@10_std": 0.15165750888103102,
+          "ap_mean": 0.16269106287075308,
+          "ap_std": 0.05394342709147855,
+          "mean_pct_rank_mean": 0.34225883208423363,
+          "mean_pct_rank_std": 0.0589193935241168,
+          "runtime_ms_mean": 2.3058917839080095,
+          "runtime_ms_std": 0.48182116939172
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": true,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=True,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=True,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.048999999999999995,
+          "recall@5_std": 0.03418901707988822,
+          "recall@10_mean": 0.08933333333333333,
+          "recall@10_std": 0.0713909424693824,
+          "precision@5_mean": 0.24,
+          "precision@5_std": 0.16733200530681513,
+          "precision@10_mean": 0.21999999999999997,
+          "precision@10_std": 0.1788854381999832,
+          "ap_mean": 0.18021188463449891,
+          "ap_std": 0.057781917285327146,
+          "mean_pct_rank_mean": 0.3512729223750049,
+          "mean_pct_rank_std": 0.05674109865147348,
+          "runtime_ms_mean": 2.1421085577458143,
+          "runtime_ms_std": 1.761306349063555
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_scoring",
+          "era": false,
+          "genre": false
+        },
+        "label": "current_app_scoring(era=False,genre=False)",
+        "dev": {
+          "method": "current_app_scoring(era=False,genre=False)",
+          "family": "current_app_scoring",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.048999999999999995,
+          "recall@5_std": 0.03418901707988822,
+          "recall@10_mean": 0.08133333333333333,
+          "recall@10_std": 0.05659799760886717,
+          "precision@5_mean": 0.24,
+          "precision@5_std": 0.16733200530681513,
+          "precision@10_mean": 0.2,
+          "precision@10_std": 0.14142135623730953,
+          "ap_mean": 0.17630816248006198,
+          "ap_std": 0.05518963623482596,
+          "mean_pct_rank_mean": 0.3542425398224163,
+          "mean_pct_rank_std": 0.05682428861050329,
+          "runtime_ms_mean": 1.322575006633997,
+          "runtime_ms_std": 0.4166733797020014
+        }
+      },
+      {
+        "spec": {
+          "family": "current_app_pipeline"
+        },
+        "label": "current_app_pipeline",
+        "dev": {
+          "method": "current_app_pipeline",
+          "family": "current_app_pipeline",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.065,
+          "recall@5_std": 0.022110831935702666,
+          "recall@10_mean": 0.08933333333333333,
+          "recall@10_std": 0.05258062592079161,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.10954451150103323,
+          "precision@10_mean": 0.22000000000000003,
+          "precision@10_std": 0.13038404810405296,
+          "ap_mean": 0.20212442119854876,
+          "ap_std": 0.030456129179746126,
+          "mean_pct_rank_mean": 0.28678935132983724,
+          "mean_pct_rank_std": 0.02926906353877149,
+          "runtime_ms_mean": 1.791874784976244,
+          "runtime_ms_std": 0.42898152697805253
+        }
+      },
+      {
+        "spec": {
+          "family": "popularity"
+        },
+        "label": "popularity",
+        "dev": {
+          "method": "popularity",
+          "family": "popularity",
+          "feature_set": "app",
+          "n_splits": 5,
+          "recall@5_mean": 0.057333333333333326,
+          "recall@5_std": 0.0472375792022505,
+          "recall@10_mean": 0.10633333333333332,
+          "recall@10_std": 0.0570379990298865,
+          "precision@5_mean": 0.27999999999999997,
+          "precision@5_std": 0.22803508501982758,
+          "precision@10_mean": 0.26,
+          "precision@10_std": 0.1341640786499874,
+          "ap_mean": 0.2585331932620939,
+          "ap_std": 0.08286235184688642,
+          "mean_pct_rank_mean": 0.29536225522839604,
+          "mean_pct_rank_std": 0.034075303514089425,
+          "runtime_ms_mean": 0.027325237169861794,
+          "runtime_ms_std": 0.0034546516438412876
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio"
+        },
+        "label": "centroid[audio]",
+        "dev": {
+          "method": "centroid[audio]",
+          "family": "centroid",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.08133333333333334,
+          "recall@5_std": 0.028343135559308417,
+          "recall@10_mean": 0.12166666666666667,
+          "recall@10_std": 0.0392286743197994,
+          "precision@5_mean": 0.4,
+          "precision@5_std": 0.1414213562373095,
+          "precision@10_mean": 0.3,
+          "precision@10_std": 0.1,
+          "ap_mean": 0.21833134967956352,
+          "ap_std": 0.05038986446677515,
+          "mean_pct_rank_mean": 0.2933962766872221,
+          "mean_pct_rank_std": 0.04969285226537203,
+          "runtime_ms_mean": 0.4834999796003103,
+          "runtime_ms_std": 0.09981522748657456
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio",
+          "k": 13
+        },
+        "label": "knn(k=13)[audio]",
+        "dev": {
+          "method": "knn(k=13)[audio]",
+          "family": "knn",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.065,
+          "recall@5_std": 0.022110831935702666,
+          "recall@10_mean": 0.09766666666666667,
+          "recall@10_std": 0.022779132751026516,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.10954451150103323,
+          "precision@10_mean": 0.24,
+          "precision@10_std": 0.0547722557505166,
+          "ap_mean": 0.20690021351152676,
+          "ap_std": 0.027890035335147594,
+          "mean_pct_rank_mean": 0.28614797065657327,
+          "mean_pct_rank_std": 0.04031976731730297,
+          "runtime_ms_mean": 1.5630495734512806,
+          "runtime_ms_std": 0.30056888632419015
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio",
+          "k": 5
+        },
+        "label": "cosine(k=5)[audio]",
+        "dev": {
+          "method": "cosine(k=5)[audio]",
+          "family": "cosine",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.049,
+          "recall@5_std": 0.019206480387850576,
+          "recall@10_mean": 0.08166666666666667,
+          "recall@10_std": 0.03009245014211298,
+          "precision@5_mean": 0.24000000000000005,
+          "precision@5_std": 0.08944271909999159,
+          "precision@10_mean": 0.2,
+          "precision@10_std": 0.07071067811865475,
+          "ap_mean": 0.17496089078906146,
+          "ap_std": 0.018704347335309148,
+          "mean_pct_rank_mean": 0.3062604752990318,
+          "mean_pct_rank_std": 0.036187053366380076,
+          "runtime_ms_mean": 1.4511166140437126,
+          "runtime_ms_std": 0.41147356304280647
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_clusters": 1
+        },
+        "label": "kmeans(n_clusters=1)[audio]",
+        "dev": {
+          "method": "kmeans(n_clusters=1)[audio]",
+          "family": "kmeans",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.08133333333333334,
+          "recall@5_std": 0.028343135559308417,
+          "recall@10_mean": 0.12166666666666667,
+          "recall@10_std": 0.0392286743197994,
+          "precision@5_mean": 0.4,
+          "precision@5_std": 0.1414213562373095,
+          "precision@10_mean": 0.3,
+          "precision@10_std": 0.1,
+          "ap_mean": 0.21833134967956352,
+          "ap_std": 0.05038986446677515,
+          "mean_pct_rank_mean": 0.2933962766872221,
+          "mean_pct_rank_std": 0.04969285226537203,
+          "runtime_ms_mean": 3.1008167658001184,
+          "runtime_ms_std": 0.5103466028171406
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_components": 2,
+          "cov": "diag",
+          "reg": 0.1
+        },
+        "label": "gmm(n_components=2,cov=diag,reg=0.1)[audio]",
+        "dev": {
+          "method": "gmm(n_components=2,cov=diag,reg=0.1)[audio]",
+          "family": "gmm",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.073,
+          "recall@5_std": 0.05204698731808489,
+          "recall@10_mean": 0.13,
+          "recall@10_std": 0.04344536799245692,
+          "precision@5_mean": 0.36,
+          "precision@5_std": 0.260768096208106,
+          "precision@10_mean": 0.32,
+          "precision@10_std": 0.10954451150103321,
+          "ap_mean": 0.23557775116660945,
+          "ap_std": 0.0633565537428323,
+          "mean_pct_rank_mean": 0.2724602020602674,
+          "mean_pct_rank_std": 0.0474552146530512,
+          "runtime_ms_mean": 9.538924833759665,
+          "runtime_ms_std": 3.3027250986320764
+        }
+      },
+      {
+        "spec": {
+          "family": "centroid",
+          "feature_set": "audio+era"
+        },
+        "label": "centroid[audio+era]",
+        "dev": {
+          "method": "centroid[audio+era]",
+          "family": "centroid",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.06533333333333333,
+          "recall@5_std": 0.04622409184253019,
+          "recall@10_mean": 0.146,
+          "recall@10_std": 0.04511713150850302,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.2280350850198276,
+          "precision@10_mean": 0.36,
+          "precision@10_std": 0.1140175425099138,
+          "ap_mean": 0.2526882590097118,
+          "ap_std": 0.051366106025219314,
+          "mean_pct_rank_mean": 0.27631391891850143,
+          "mean_pct_rank_std": 0.050584678529986146,
+          "runtime_ms_mean": 0.47710821963846684,
+          "runtime_ms_std": 0.04086432531257061
+        }
+      },
+      {
+        "spec": {
+          "family": "knn",
+          "feature_set": "audio+era",
+          "k": 13
+        },
+        "label": "knn(k=13)[audio+era]",
+        "dev": {
+          "method": "knn(k=13)[audio+era]",
+          "family": "knn",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.08933333333333333,
+          "recall@5_std": 0.017224014243685082,
+          "recall@10_mean": 0.13033333333333333,
+          "recall@10_std": 0.02042601826647137,
+          "precision@5_mean": 0.43999999999999995,
+          "precision@5_std": 0.08944271909999157,
+          "precision@10_mean": 0.32,
+          "precision@10_std": 0.04472135954999581,
+          "ap_mean": 0.2565864335719522,
+          "ap_std": 0.04521774273416947,
+          "mean_pct_rank_mean": 0.2572063861910548,
+          "mean_pct_rank_std": 0.04044279335497353,
+          "runtime_ms_mean": 1.3300749473273754,
+          "runtime_ms_std": 0.16416955204223707
+        }
+      },
+      {
+        "spec": {
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "k": 8
+        },
+        "label": "cosine(k=8)[audio+era]",
+        "dev": {
+          "method": "cosine(k=8)[audio+era]",
+          "family": "cosine",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.04033333333333333,
+          "recall@5_std": 0.028294090470548008,
+          "recall@10_mean": 0.098,
+          "recall@10_std": 0.037516662964608136,
+          "precision@5_mean": 0.2,
+          "precision@5_std": 0.14142135623730953,
+          "precision@10_mean": 0.24,
+          "precision@10_std": 0.08944271909999157,
+          "ap_mean": 0.19888295922592186,
+          "ap_std": 0.025379994866119887,
+          "mean_pct_rank_mean": 0.27929526870621635,
+          "mean_pct_rank_std": 0.03765753680437049,
+          "runtime_ms_mean": 1.8104415386915207,
+          "runtime_ms_std": 0.24790777649402296
+        }
+      },
+      {
+        "spec": {
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_clusters": 1
+        },
+        "label": "kmeans(n_clusters=1)[audio+era]",
+        "dev": {
+          "method": "kmeans(n_clusters=1)[audio+era]",
+          "family": "kmeans",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.06533333333333333,
+          "recall@5_std": 0.04622409184253019,
+          "recall@10_mean": 0.146,
+          "recall@10_std": 0.04511713150850302,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.2280350850198276,
+          "precision@10_mean": 0.36,
+          "precision@10_std": 0.1140175425099138,
+          "ap_mean": 0.2526882590097118,
+          "ap_std": 0.051366106025219314,
+          "mean_pct_rank_mean": 0.27631391891850143,
+          "mean_pct_rank_std": 0.050584678529986146,
+          "runtime_ms_mean": 2.509433636441827,
+          "runtime_ms_std": 0.553596331159743
+        }
+      },
+      {
+        "spec": {
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_components": 1,
+          "cov": "diag",
+          "reg": 0.01
+        },
+        "label": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+        "dev": {
+          "method": "gmm(n_components=1,cov=diag,reg=0.01)[audio+era]",
+          "family": "gmm",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.11366666666666667,
+          "recall@5_std": 0.051886628549388546,
+          "recall@10_mean": 0.1786666666666667,
+          "recall@10_std": 0.06674370548765048,
+          "precision@5_mean": 0.5599999999999999,
+          "precision@5_std": 0.2607680962081059,
+          "precision@10_mean": 0.44000000000000006,
+          "precision@10_std": 0.1673320053068151,
+          "ap_mean": 0.3367417335702351,
+          "ap_std": 0.08333873464572879,
+          "mean_pct_rank_mean": 0.20391780744892435,
+          "mean_pct_rank_std": 0.03567144116709563,
+          "runtime_ms_mean": 1.936741592362523,
+          "runtime_ms_std": 0.054773496413201
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "lam": 1.0,
+          "weights": [
+            0.961634616378811,
+            0.969969497386477,
+            0.9709930183709539,
+            0.9262274597652224,
+            0.8733887523640863,
+            0.5953578256952409,
+            0.988190709293102,
+            0.8127044022180803,
+            0.9868535494139886,
+            1.0010909420311251,
+            0.9907393241151201
+          ]
+        },
+        "label": "learned_weights(lam=1.0)[audio]",
+        "dev": {
+          "method": "learned_weights(lam=1.0)[audio]",
+          "family": "learned_weights",
+          "feature_set": "audio",
+          "n_splits": 5,
+          "recall@5_mean": 0.065,
+          "recall@5_std": 0.022110831935702666,
+          "recall@10_mean": 0.12200000000000003,
+          "recall@10_std": 0.028416544476765646,
+          "precision@5_mean": 0.32,
+          "precision@5_std": 0.10954451150103323,
+          "precision@10_mean": 0.3,
+          "precision@10_std": 0.07071067811865477,
+          "ap_mean": 0.22463843217074692,
+          "ap_std": 0.05035950970730285,
+          "mean_pct_rank_mean": 0.28578360225470106,
+          "mean_pct_rank_std": 0.04879212942985601,
+          "runtime_ms_mean": 0.5044665653258562,
+          "runtime_ms_std": 0.0458130900292321
+        }
+      },
+      {
+        "spec": {
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "lam": 0.01,
+          "weights": [
+            0.12982618981708577,
+            0.23565079555667562,
+            0.3763907416458008,
+            0.0,
+            0.03527949856208691,
+            0.017319763832955488,
+            0.3833868640736706,
+            0.07008515423502334,
+            0.2827403604098349,
+            0.7269774537809165,
+            0.38656199303602357,
+            1.9063022242349577
+          ]
+        },
+        "label": "learned_weights(lam=0.01)[audio+era]",
+        "dev": {
+          "method": "learned_weights(lam=0.01)[audio+era]",
+          "family": "learned_weights",
+          "feature_set": "audio+era",
+          "n_splits": 5,
+          "recall@5_mean": 0.08166666666666667,
+          "recall@5_std": 0.03009245014211298,
+          "recall@10_mean": 0.16233333333333333,
+          "recall@10_std": 0.06253443495831361,
+          "precision@5_mean": 0.4,
+          "precision@5_std": 0.1414213562373095,
+          "precision@10_mean": 0.4,
+          "precision@10_std": 0.15811388300841897,
+          "ap_mean": 0.33323128182154615,
+          "ap_std": 0.06319860544648633,
+          "mean_pct_rank_mean": 0.18942508651315698,
+          "mean_pct_rank_std": 0.03933111679874913,
+          "runtime_ms_mean": 0.7194749545305967,
+          "runtime_ms_std": 0.35243225609684625
+        }
+      }
+    ],
+    "learned_weights": {
+      "audio": {
+        "lambda_dev_ap": {
+          "0.01": 0.22033597343076958,
+          "0.1": 0.22224186212026992,
+          "1.0": 0.22463843217074692
+        },
+        "chosen_lambda": 1.0,
+        "weights": {
+          "acousticness": 0.961634616378811,
+          "danceability": 0.969969497386477,
+          "energy": 0.9709930183709539,
+          "instrumentalness": 0.9262274597652224,
+          "liveness": 0.8733887523640863,
+          "loudness": 0.5953578256952409,
+          "speechiness": 0.988190709293102,
+          "tempo": 0.8127044022180803,
+          "valence": 0.9868535494139886,
+          "key": 1.0010909420311251,
+          "mode": 0.9907393241151201
+        }
+      },
+      "audio+era": {
+        "lambda_dev_ap": {
+          "0.01": 0.33323128182154615,
+          "0.1": 0.29885918288544466,
+          "1.0": 0.2642731109139611
+        },
+        "chosen_lambda": 0.01,
+        "weights": {
+          "acousticness": 0.12982618981708577,
+          "danceability": 0.23565079555667562,
+          "energy": 0.3763907416458008,
+          "instrumentalness": 0.0,
+          "liveness": 0.03527949856208691,
+          "loudness": 0.017319763832955488,
+          "speechiness": 0.3833868640736706,
+          "tempo": 0.07008515423502334,
+          "valence": 0.2827403604098349,
+          "key": 0.7269774537809165,
+          "mode": 0.38656199303602357,
+          "era": 1.9063022242349577
+        }
+      }
+    }
+  }
+}

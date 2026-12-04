@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 vibes.db
 .DS_Store
+# raw HTTP response cache for the experiments (large; processed data is committed instead)
+experiments/cache/
