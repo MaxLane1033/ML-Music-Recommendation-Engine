@@ -1,0 +1,2173 @@
+{
+ "songs": 108,
+ "per_vibe": {
+  "late night drive": 26,
+  "dancing on the beach": 30,
+  "workout": 26,
+  "morning groove": 26
+ },
+ "draws_per_vibe": 500,
+ "rounds": 4,
+ "results": [
+  {
+   "method": "App as shipped",
+   "mode": "none",
+   "pull": 0.0,
+   "push": 0.0,
+   "per_round": [
+    1.59,
+    1.54,
+    1.43,
+    1.25
+   ],
+   "rounds_2_4": 4.22,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.12,
+    "dancing on the beach": 4.1,
+    "workout": 3.42,
+    "morning groove": 3.24
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "app ranking",
+   "pull": 0.3,
+   "push": 0.15,
+   "per_round": [
+    1.59,
+    1.48,
+    1.4,
+    1.35
+   ],
+   "rounds_2_4": 4.23,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.31,
+    "dancing on the beach": 3.94,
+    "workout": 3.53,
+    "morning groove": 3.13
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.0,
+   "per_round": [
+    1.59,
+    1.51,
+    1.38,
+    1.29
+   ],
+   "rounds_2_4": 4.18,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.33,
+    "dancing on the beach": 3.8,
+    "workout": 3.54,
+    "morning groove": 3.07
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.15,
+   "per_round": [
+    1.59,
+    1.56,
+    1.47,
+    1.33
+   ],
+   "rounds_2_4": 4.36,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.42,
+    "dancing on the beach": 3.83,
+    "workout": 3.93,
+    "morning groove": 3.25
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.3,
+   "per_round": [
+    1.59,
+    1.62,
+    1.52,
+    1.38
+   ],
+   "rounds_2_4": 4.52,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.5,
+    "dancing on the beach": 3.86,
+    "workout": 4.29,
+    "morning groove": 3.42
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.5,
+   "per_round": [
+    1.59,
+    1.65,
+    1.58,
+    1.45
+   ],
+   "rounds_2_4": 4.68,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.51,
+    "dancing on the beach": 3.89,
+    "workout": 4.7,
+    "morning groove": 3.62
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.75,
+   "per_round": [
+    1.59,
+    1.68,
+    1.64,
+    1.51
+   ],
+   "rounds_2_4": 4.83,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.52,
+    "dancing on the beach": 3.88,
+    "workout": 5.15,
+    "morning groove": 3.75
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 1.0,
+   "per_round": [
+    1.59,
+    1.72,
+    1.69,
+    1.57
+   ],
+   "rounds_2_4": 4.97,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.49,
+    "dancing on the beach": 3.98,
+    "workout": 5.57,
+    "morning groove": 3.83
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 1.5,
+   "per_round": [
+    1.59,
+    1.75,
+    1.77,
+    1.61
+   ],
+   "rounds_2_4": 5.13,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.54,
+    "dancing on the beach": 4.07,
+    "workout": 5.97,
+    "morning groove": 3.95
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 2.0,
+   "per_round": [
+    1.59,
+    1.77,
+    1.79,
+    1.66
+   ],
+   "rounds_2_4": 5.21,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.5,
+    "dancing on the beach": 4.19,
+    "workout": 6.19,
+    "morning groove": 3.96
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 3.0,
+   "per_round": [
+    1.59,
+    1.72,
+    1.84,
+    1.74
+   ],
+   "rounds_2_4": 5.31,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.44,
+    "dancing on the beach": 4.45,
+    "workout": 6.34,
+    "morning groove": 4
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 4.0,
+   "per_round": [
+    1.59,
+    1.68,
+    1.86,
+    1.82
+   ],
+   "rounds_2_4": 5.37,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.42,
+    "dancing on the beach": 4.69,
+    "workout": 6.26,
+    "morning groove": 4.1
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 6.0,
+   "per_round": [
+    1.59,
+    1.67,
+    1.87,
+    1.9
+   ],
+   "rounds_2_4": 5.43,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.21,
+    "dancing on the beach": 5.04,
+    "workout": 6.08,
+    "morning groove": 4.39
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 8.0,
+   "per_round": [
+    1.59,
+    1.65,
+    1.83,
+    1.97
+   ],
+   "rounds_2_4": 5.45,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.01,
+    "dancing on the beach": 5.24,
+    "workout": 6.0,
+    "morning groove": 4.54
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 12.0,
+   "per_round": [
+    1.59,
+    1.67,
+    1.79,
+    1.84
+   ],
+   "rounds_2_4": 5.3,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.36,
+    "dancing on the beach": 5.5,
+    "workout": 5.79,
+    "morning groove": 4.54
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.0,
+   "per_round": [
+    1.59,
+    1.51,
+    1.39,
+    1.25
+   ],
+   "rounds_2_4": 4.15,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.2,
+    "dancing on the beach": 3.64,
+    "workout": 3.78,
+    "morning groove": 2.98
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.15,
+   "per_round": [
+    1.59,
+    1.54,
+    1.47,
+    1.32
+   ],
+   "rounds_2_4": 4.34,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.42,
+    "dancing on the beach": 3.61,
+    "workout": 4.16,
+    "morning groove": 3.16
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.3,
+   "per_round": [
+    1.59,
+    1.58,
+    1.53,
+    1.4
+   ],
+   "rounds_2_4": 4.51,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.55,
+    "dancing on the beach": 3.61,
+    "workout": 4.52,
+    "morning groove": 3.35
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.5,
+   "per_round": [
+    1.59,
+    1.59,
+    1.62,
+    1.46
+   ],
+   "rounds_2_4": 4.66,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.61,
+    "dancing on the beach": 3.6,
+    "workout": 4.9,
+    "morning groove": 3.55
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.75,
+   "per_round": [
+    1.59,
+    1.63,
+    1.68,
+    1.52
+   ],
+   "rounds_2_4": 4.83,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.54,
+    "dancing on the beach": 3.63,
+    "workout": 5.41,
+    "morning groove": 3.76
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 1.0,
+   "per_round": [
+    1.59,
+    1.66,
+    1.73,
+    1.62
+   ],
+   "rounds_2_4": 5.0,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.56,
+    "dancing on the beach": 3.71,
+    "workout": 5.8,
+    "morning groove": 3.93
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 1.5,
+   "per_round": [
+    1.59,
+    1.68,
+    1.81,
+    1.69
+   ],
+   "rounds_2_4": 5.18,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.56,
+    "dancing on the beach": 3.91,
+    "workout": 6.1,
+    "morning groove": 4.14
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 2.0,
+   "per_round": [
+    1.59,
+    1.69,
+    1.84,
+    1.75
+   ],
+   "rounds_2_4": 5.29,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.51,
+    "dancing on the beach": 4.2,
+    "workout": 6.31,
+    "morning groove": 4.14
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 3.0,
+   "per_round": [
+    1.59,
+    1.67,
+    1.88,
+    1.84
+   ],
+   "rounds_2_4": 5.4,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.43,
+    "dancing on the beach": 4.64,
+    "workout": 6.3,
+    "morning groove": 4.23
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 4.0,
+   "per_round": [
+    1.59,
+    1.64,
+    1.92,
+    1.88
+   ],
+   "rounds_2_4": 5.43,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.36,
+    "dancing on the beach": 4.91,
+    "workout": 6.21,
+    "morning groove": 4.25
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 6.0,
+   "per_round": [
+    1.59,
+    1.62,
+    1.92,
+    2.01
+   ],
+   "rounds_2_4": 5.56,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.25,
+    "dancing on the beach": 5.38,
+    "workout": 6.07,
+    "morning groove": 4.52
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 8.0,
+   "per_round": [
+    1.59,
+    1.63,
+    1.89,
+    2.03
+   ],
+   "rounds_2_4": 5.55,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.97,
+    "dancing on the beach": 5.6,
+    "workout": 5.96,
+    "morning groove": 4.65
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 12.0,
+   "per_round": [
+    1.59,
+    1.65,
+    1.8,
+    1.96
+   ],
+   "rounds_2_4": 5.41,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.34,
+    "dancing on the beach": 5.64,
+    "workout": 5.79,
+    "morning groove": 4.85
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.0,
+   "per_round": [
+    1.59,
+    1.48,
+    1.39,
+    1.28
+   ],
+   "rounds_2_4": 4.15,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.04,
+    "dancing on the beach": 3.59,
+    "workout": 4.02,
+    "morning groove": 2.95
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.15,
+   "per_round": [
+    1.59,
+    1.52,
+    1.44,
+    1.34
+   ],
+   "rounds_2_4": 4.3,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.19,
+    "dancing on the beach": 3.54,
+    "workout": 4.36,
+    "morning groove": 3.11
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.3,
+   "per_round": [
+    1.59,
+    1.54,
+    1.48,
+    1.39
+   ],
+   "rounds_2_4": 4.41,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.27,
+    "dancing on the beach": 3.48,
+    "workout": 4.6,
+    "morning groove": 3.28
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.5,
+   "per_round": [
+    1.59,
+    1.56,
+    1.58,
+    1.47
+   ],
+   "rounds_2_4": 4.61,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.42,
+    "dancing on the beach": 3.48,
+    "workout": 5.03,
+    "morning groove": 3.51
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.75,
+   "per_round": [
+    1.59,
+    1.59,
+    1.67,
+    1.55
+   ],
+   "rounds_2_4": 4.81,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.48,
+    "dancing on the beach": 3.51,
+    "workout": 5.42,
+    "morning groove": 3.8
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 1.0,
+   "per_round": [
+    1.59,
+    1.59,
+    1.73,
+    1.63
+   ],
+   "rounds_2_4": 4.95,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.56,
+    "dancing on the beach": 3.63,
+    "workout": 5.6,
+    "morning groove": 4.0
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 1.5,
+   "per_round": [
+    1.59,
+    1.61,
+    1.81,
+    1.71
+   ],
+   "rounds_2_4": 5.13,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.61,
+    "dancing on the beach": 3.87,
+    "workout": 5.81,
+    "morning groove": 4.24
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 2.0,
+   "per_round": [
+    1.59,
+    1.62,
+    1.86,
+    1.79
+   ],
+   "rounds_2_4": 5.27,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.63,
+    "dancing on the beach": 4.14,
+    "workout": 5.87,
+    "morning groove": 4.42
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 3.0,
+   "per_round": [
+    1.59,
+    1.59,
+    1.89,
+    1.86
+   ],
+   "rounds_2_4": 5.34,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.53,
+    "dancing on the beach": 4.65,
+    "workout": 5.86,
+    "morning groove": 4.3
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 4.0,
+   "per_round": [
+    1.59,
+    1.56,
+    1.93,
+    1.92
+   ],
+   "rounds_2_4": 5.41,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.42,
+    "dancing on the beach": 4.91,
+    "workout": 5.87,
+    "morning groove": 4.43
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 6.0,
+   "per_round": [
+    1.59,
+    1.56,
+    1.96,
+    1.99
+   ],
+   "rounds_2_4": 5.51,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.2,
+    "dancing on the beach": 5.22,
+    "workout": 5.92,
+    "morning groove": 4.68
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 8.0,
+   "per_round": [
+    1.59,
+    1.55,
+    1.92,
+    2.05
+   ],
+   "rounds_2_4": 5.51,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.01,
+    "dancing on the beach": 5.36,
+    "workout": 5.84,
+    "morning groove": 4.83
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 12.0,
+   "per_round": [
+    1.59,
+    1.54,
+    1.79,
+    2.0
+   ],
+   "rounds_2_4": 5.33,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.47,
+    "dancing on the beach": 5.39,
+    "workout": 5.62,
+    "morning groove": 4.83
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.0,
+   "per_round": [
+    1.59,
+    1.47,
+    1.35,
+    1.32
+   ],
+   "rounds_2_4": 4.14,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.89,
+    "dancing on the beach": 3.48,
+    "workout": 4.2,
+    "morning groove": 2.97
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.15,
+   "per_round": [
+    1.59,
+    1.51,
+    1.42,
+    1.38
+   ],
+   "rounds_2_4": 4.31,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.03,
+    "dancing on the beach": 3.57,
+    "workout": 4.48,
+    "morning groove": 3.16
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.3,
+   "per_round": [
+    1.59,
+    1.53,
+    1.43,
+    1.4
+   ],
+   "rounds_2_4": 4.37,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.05,
+    "dancing on the beach": 3.5,
+    "workout": 4.65,
+    "morning groove": 3.28
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.5,
+   "per_round": [
+    1.59,
+    1.55,
+    1.54,
+    1.48
+   ],
+   "rounds_2_4": 4.57,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.17,
+    "dancing on the beach": 3.6,
+    "workout": 4.94,
+    "morning groove": 3.57
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.75,
+   "per_round": [
+    1.59,
+    1.57,
+    1.64,
+    1.49
+   ],
+   "rounds_2_4": 4.7,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.24,
+    "dancing on the beach": 3.64,
+    "workout": 5.17,
+    "morning groove": 3.74
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 1.0,
+   "per_round": [
+    1.59,
+    1.58,
+    1.69,
+    1.6
+   ],
+   "rounds_2_4": 4.87,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.34,
+    "dancing on the beach": 3.75,
+    "workout": 5.37,
+    "morning groove": 4.04
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 1.5,
+   "per_round": [
+    1.59,
+    1.56,
+    1.77,
+    1.7
+   ],
+   "rounds_2_4": 5.03,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.49,
+    "dancing on the beach": 3.89,
+    "workout": 5.53,
+    "morning groove": 4.22
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 2.0,
+   "per_round": [
+    1.59,
+    1.55,
+    1.83,
+    1.74
+   ],
+   "rounds_2_4": 5.12,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.53,
+    "dancing on the beach": 4.06,
+    "workout": 5.58,
+    "morning groove": 4.31
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 3.0,
+   "per_round": [
+    1.59,
+    1.49,
+    1.92,
+    1.87
+   ],
+   "rounds_2_4": 5.28,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.58,
+    "dancing on the beach": 4.59,
+    "workout": 5.59,
+    "morning groove": 4.36
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 4.0,
+   "per_round": [
+    1.59,
+    1.45,
+    1.96,
+    1.87
+   ],
+   "rounds_2_4": 5.28,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.3,
+    "dancing on the beach": 4.81,
+    "workout": 5.54,
+    "morning groove": 4.47
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 6.0,
+   "per_round": [
+    1.59,
+    1.48,
+    1.91,
+    1.95
+   ],
+   "rounds_2_4": 5.34,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.19,
+    "dancing on the beach": 4.87,
+    "workout": 5.61,
+    "morning groove": 4.69
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 8.0,
+   "per_round": [
+    1.59,
+    1.49,
+    1.83,
+    1.94
+   ],
+   "rounds_2_4": 5.26,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.9,
+    "dancing on the beach": 4.97,
+    "workout": 5.52,
+    "morning groove": 4.64
+   }
+  },
+  {
+   "method": "App as shipped",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 12.0,
+   "per_round": [
+    1.59,
+    1.48,
+    1.76,
+    1.93
+   ],
+   "rounds_2_4": 5.18,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.55,
+    "dancing on the beach": 5.02,
+    "workout": 5.3,
+    "morning groove": 4.82
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "none",
+   "pull": 0.0,
+   "push": 0.0,
+   "per_round": [
+    2.04,
+    1.69,
+    1.43,
+    1.32
+   ],
+   "rounds_2_4": 4.44,
+   "se": 0.03,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.19,
+    "dancing on the beach": 3.44,
+    "workout": 4.71,
+    "morning groove": 4.42
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "app ranking",
+   "pull": 0.3,
+   "push": 0.15,
+   "per_round": [
+    2.04,
+    1.63,
+    1.54,
+    1.34
+   ],
+   "rounds_2_4": 4.51,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.29,
+    "dancing on the beach": 3.43,
+    "workout": 4.91,
+    "morning groove": 4.42
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.0,
+   "per_round": [
+    2.04,
+    1.63,
+    1.5,
+    1.37
+   ],
+   "rounds_2_4": 4.49,
+   "se": 0.03,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.19,
+    "dancing on the beach": 3.41,
+    "workout": 5.01,
+    "morning groove": 4.35
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.15,
+   "per_round": [
+    2.04,
+    1.66,
+    1.59,
+    1.38
+   ],
+   "rounds_2_4": 4.63,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.35,
+    "dancing on the beach": 3.39,
+    "workout": 5.32,
+    "morning groove": 4.45
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.3,
+   "per_round": [
+    2.04,
+    1.71,
+    1.63,
+    1.4
+   ],
+   "rounds_2_4": 4.73,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.5,
+    "dancing on the beach": 3.38,
+    "workout": 5.52,
+    "morning groove": 4.52
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.5,
+   "per_round": [
+    2.04,
+    1.74,
+    1.67,
+    1.45
+   ],
+   "rounds_2_4": 4.85,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.64,
+    "dancing on the beach": 3.43,
+    "workout": 5.72,
+    "morning groove": 4.62
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 0.75,
+   "per_round": [
+    2.04,
+    1.74,
+    1.73,
+    1.48
+   ],
+   "rounds_2_4": 4.95,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.83,
+    "dancing on the beach": 3.49,
+    "workout": 5.88,
+    "morning groove": 4.58
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 1.0,
+   "per_round": [
+    2.04,
+    1.75,
+    1.77,
+    1.55
+   ],
+   "rounds_2_4": 5.06,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.03,
+    "dancing on the beach": 3.56,
+    "workout": 6.03,
+    "morning groove": 4.63
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 1.5,
+   "per_round": [
+    2.04,
+    1.75,
+    1.81,
+    1.61
+   ],
+   "rounds_2_4": 5.17,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.07,
+    "dancing on the beach": 3.74,
+    "workout": 6.22,
+    "morning groove": 4.67
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 2.0,
+   "per_round": [
+    2.04,
+    1.77,
+    1.86,
+    1.68
+   ],
+   "rounds_2_4": 5.31,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.28,
+    "dancing on the beach": 3.87,
+    "workout": 6.49,
+    "morning groove": 4.59
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 3.0,
+   "per_round": [
+    2.04,
+    1.75,
+    1.94,
+    1.78
+   ],
+   "rounds_2_4": 5.47,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.55,
+    "dancing on the beach": 4.19,
+    "workout": 6.49,
+    "morning groove": 4.66
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 4.0,
+   "per_round": [
+    2.04,
+    1.71,
+    1.9,
+    1.85
+   ],
+   "rounds_2_4": 5.46,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.51,
+    "dancing on the beach": 4.34,
+    "workout": 6.35,
+    "morning groove": 4.62
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 6.0,
+   "per_round": [
+    2.04,
+    1.69,
+    1.82,
+    1.97
+   ],
+   "rounds_2_4": 5.48,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.35,
+    "dancing on the beach": 4.7,
+    "workout": 6.1,
+    "morning groove": 4.78
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 8.0,
+   "per_round": [
+    2.04,
+    1.67,
+    1.75,
+    1.99
+   ],
+   "rounds_2_4": 5.41,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.04,
+    "dancing on the beach": 4.85,
+    "workout": 5.76,
+    "morning groove": 4.96
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.3,
+   "push": 12.0,
+   "per_round": [
+    2.04,
+    1.63,
+    1.7,
+    1.93
+   ],
+   "rounds_2_4": 5.25,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.53,
+    "dancing on the beach": 5.01,
+    "workout": 5.4,
+    "morning groove": 5.06
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.0,
+   "per_round": [
+    2.04,
+    1.58,
+    1.5,
+    1.38
+   ],
+   "rounds_2_4": 4.47,
+   "se": 0.03,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.09,
+    "dancing on the beach": 3.4,
+    "workout": 5.11,
+    "morning groove": 4.26
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.15,
+   "per_round": [
+    2.04,
+    1.61,
+    1.58,
+    1.44
+   ],
+   "rounds_2_4": 4.63,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.31,
+    "dancing on the beach": 3.4,
+    "workout": 5.41,
+    "morning groove": 4.39
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.3,
+   "per_round": [
+    2.04,
+    1.63,
+    1.65,
+    1.49
+   ],
+   "rounds_2_4": 4.76,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.5,
+    "dancing on the beach": 3.4,
+    "workout": 5.68,
+    "morning groove": 4.48
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.5,
+   "per_round": [
+    2.04,
+    1.67,
+    1.7,
+    1.52
+   ],
+   "rounds_2_4": 4.89,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.61,
+    "dancing on the beach": 3.44,
+    "workout": 5.9,
+    "morning groove": 4.61
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 0.75,
+   "per_round": [
+    2.04,
+    1.7,
+    1.74,
+    1.57
+   ],
+   "rounds_2_4": 5.02,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.87,
+    "dancing on the beach": 3.5,
+    "workout": 6.03,
+    "morning groove": 4.66
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 1.0,
+   "per_round": [
+    2.04,
+    1.73,
+    1.75,
+    1.64
+   ],
+   "rounds_2_4": 5.12,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.03,
+    "dancing on the beach": 3.56,
+    "workout": 6.11,
+    "morning groove": 4.75
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 1.5,
+   "per_round": [
+    2.04,
+    1.73,
+    1.82,
+    1.71
+   ],
+   "rounds_2_4": 5.26,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.17,
+    "dancing on the beach": 3.78,
+    "workout": 6.37,
+    "morning groove": 4.73
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 2.0,
+   "per_round": [
+    2.04,
+    1.74,
+    1.87,
+    1.79
+   ],
+   "rounds_2_4": 5.39,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.34,
+    "dancing on the beach": 3.91,
+    "workout": 6.66,
+    "morning groove": 4.67
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 3.0,
+   "per_round": [
+    2.04,
+    1.71,
+    1.96,
+    1.87
+   ],
+   "rounds_2_4": 5.55,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.53,
+    "dancing on the beach": 4.26,
+    "workout": 6.65,
+    "morning groove": 4.75
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 4.0,
+   "per_round": [
+    2.04,
+    1.68,
+    2.0,
+    1.96
+   ],
+   "rounds_2_4": 5.64,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.51,
+    "dancing on the beach": 4.56,
+    "workout": 6.59,
+    "morning groove": 4.88
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 6.0,
+   "per_round": [
+    2.04,
+    1.67,
+    1.95,
+    2.03
+   ],
+   "rounds_2_4": 5.65,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.26,
+    "dancing on the beach": 4.96,
+    "workout": 6.26,
+    "morning groove": 5.13
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 8.0,
+   "per_round": [
+    2.04,
+    1.64,
+    1.93,
+    2.01
+   ],
+   "rounds_2_4": 5.59,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.08,
+    "dancing on the beach": 5.09,
+    "workout": 5.94,
+    "morning groove": 5.24
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.5,
+   "push": 12.0,
+   "per_round": [
+    2.04,
+    1.63,
+    1.87,
+    1.96
+   ],
+   "rounds_2_4": 5.45,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.66,
+    "dancing on the beach": 5.24,
+    "workout": 5.67,
+    "morning groove": 5.24
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.0,
+   "per_round": [
+    2.04,
+    1.56,
+    1.46,
+    1.37
+   ],
+   "rounds_2_4": 4.4,
+   "se": 0.03,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 4.87,
+    "dancing on the beach": 3.41,
+    "workout": 5.19,
+    "morning groove": 4.11
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.15,
+   "per_round": [
+    2.04,
+    1.58,
+    1.53,
+    1.41
+   ],
+   "rounds_2_4": 4.53,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.05,
+    "dancing on the beach": 3.4,
+    "workout": 5.47,
+    "morning groove": 4.22
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.3,
+   "per_round": [
+    2.04,
+    1.61,
+    1.57,
+    1.48
+   ],
+   "rounds_2_4": 4.67,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.23,
+    "dancing on the beach": 3.41,
+    "workout": 5.68,
+    "morning groove": 4.35
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.5,
+   "per_round": [
+    2.04,
+    1.64,
+    1.67,
+    1.51
+   ],
+   "rounds_2_4": 4.82,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.43,
+    "dancing on the beach": 3.45,
+    "workout": 5.89,
+    "morning groove": 4.52
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 0.75,
+   "per_round": [
+    2.04,
+    1.67,
+    1.74,
+    1.59
+   ],
+   "rounds_2_4": 5.0,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.72,
+    "dancing on the beach": 3.5,
+    "workout": 6.15,
+    "morning groove": 4.64
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 1.0,
+   "per_round": [
+    2.04,
+    1.69,
+    1.74,
+    1.68
+   ],
+   "rounds_2_4": 5.1,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.93,
+    "dancing on the beach": 3.55,
+    "workout": 6.24,
+    "morning groove": 4.68
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 1.5,
+   "per_round": [
+    2.04,
+    1.68,
+    1.81,
+    1.81
+   ],
+   "rounds_2_4": 5.3,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.26,
+    "dancing on the beach": 3.65,
+    "workout": 6.55,
+    "morning groove": 4.74
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 2.0,
+   "per_round": [
+    2.04,
+    1.7,
+    1.89,
+    1.87
+   ],
+   "rounds_2_4": 5.46,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.45,
+    "dancing on the beach": 3.86,
+    "workout": 6.79,
+    "morning groove": 4.73
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 3.0,
+   "per_round": [
+    2.04,
+    1.67,
+    1.96,
+    1.96
+   ],
+   "rounds_2_4": 5.59,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.52,
+    "dancing on the beach": 4.19,
+    "workout": 6.81,
+    "morning groove": 4.84
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 4.0,
+   "per_round": [
+    2.04,
+    1.64,
+    2.0,
+    2.0
+   ],
+   "rounds_2_4": 5.64,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.47,
+    "dancing on the beach": 4.5,
+    "workout": 6.63,
+    "morning groove": 4.95
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 6.0,
+   "per_round": [
+    2.04,
+    1.62,
+    1.99,
+    2.06
+   ],
+   "rounds_2_4": 5.68,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.34,
+    "dancing on the beach": 4.8,
+    "workout": 6.3,
+    "morning groove": 5.26
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 8.0,
+   "per_round": [
+    2.04,
+    1.61,
+    1.98,
+    2.06
+   ],
+   "rounds_2_4": 5.65,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.13,
+    "dancing on the beach": 5.04,
+    "workout": 6.07,
+    "morning groove": 5.37
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 0.75,
+   "push": 12.0,
+   "per_round": [
+    2.04,
+    1.61,
+    1.89,
+    2.05
+   ],
+   "rounds_2_4": 5.55,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.82,
+    "dancing on the beach": 5.17,
+    "workout": 5.79,
+    "morning groove": 5.42
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.0,
+   "per_round": [
+    2.04,
+    1.53,
+    1.46,
+    1.33
+   ],
+   "rounds_2_4": 4.33,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 4.65,
+    "dancing on the beach": 3.49,
+    "workout": 5.14,
+    "morning groove": 4.03
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.15,
+   "per_round": [
+    2.04,
+    1.56,
+    1.51,
+    1.42
+   ],
+   "rounds_2_4": 4.49,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 4.88,
+    "dancing on the beach": 3.52,
+    "workout": 5.42,
+    "morning groove": 4.13
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.3,
+   "per_round": [
+    2.04,
+    1.6,
+    1.51,
+    1.49
+   ],
+   "rounds_2_4": 4.6,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.08,
+    "dancing on the beach": 3.49,
+    "workout": 5.65,
+    "morning groove": 4.19
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.5,
+   "per_round": [
+    2.04,
+    1.65,
+    1.61,
+    1.48
+   ],
+   "rounds_2_4": 4.74,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.25,
+    "dancing on the beach": 3.46,
+    "workout": 5.93,
+    "morning groove": 4.31
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 0.75,
+   "per_round": [
+    2.04,
+    1.66,
+    1.68,
+    1.59
+   ],
+   "rounds_2_4": 4.93,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.5,
+    "dancing on the beach": 3.59,
+    "workout": 6.17,
+    "morning groove": 4.45
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 1.0,
+   "per_round": [
+    2.04,
+    1.64,
+    1.74,
+    1.67
+   ],
+   "rounds_2_4": 5.05,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.73,
+    "dancing on the beach": 3.66,
+    "workout": 6.26,
+    "morning groove": 4.52
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 1.5,
+   "per_round": [
+    2.04,
+    1.68,
+    1.81,
+    1.78
+   ],
+   "rounds_2_4": 5.27,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.15,
+    "dancing on the beach": 3.83,
+    "workout": 6.56,
+    "morning groove": 4.55
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 2.0,
+   "per_round": [
+    2.04,
+    1.66,
+    1.88,
+    1.9
+   ],
+   "rounds_2_4": 5.44,
+   "se": 0.05,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.34,
+    "dancing on the beach": 4.03,
+    "workout": 6.72,
+    "morning groove": 4.68
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 3.0,
+   "per_round": [
+    2.04,
+    1.65,
+    1.92,
+    1.99
+   ],
+   "rounds_2_4": 5.56,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.33,
+    "dancing on the beach": 4.41,
+    "workout": 6.82,
+    "morning groove": 4.67
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 4.0,
+   "per_round": [
+    2.04,
+    1.62,
+    1.98,
+    2.01
+   ],
+   "rounds_2_4": 5.61,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.35,
+    "dancing on the beach": 4.48,
+    "workout": 6.67,
+    "morning groove": 4.93
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 6.0,
+   "per_round": [
+    2.04,
+    1.56,
+    1.98,
+    2.09
+   ],
+   "rounds_2_4": 5.63,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.23,
+    "dancing on the beach": 4.82,
+    "workout": 6.41,
+    "morning groove": 5.07
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 8.0,
+   "per_round": [
+    2.04,
+    1.58,
+    2.03,
+    2.05
+   ],
+   "rounds_2_4": 5.65,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 6.06,
+    "dancing on the beach": 4.87,
+    "workout": 6.25,
+    "morning groove": 5.43
+   }
+  },
+  {
+   "method": "Best setting (85-song run)",
+   "mode": "thumbs",
+   "pull": 1.0,
+   "push": 12.0,
+   "per_round": [
+    2.04,
+    1.6,
+    1.85,
+    2.05
+   ],
+   "rounds_2_4": 5.5,
+   "se": 0.04,
+   "by_vibe_rounds_2_4": {
+    "late night drive": 5.69,
+    "dancing on the beach": 5.01,
+    "workout": 5.85,
+    "morning groove": 5.45
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+position,label,title,artist,match_status,split,reccobeats_id,isrc,era,popularity
+1,late night drive,Roll Some Mo,Lucky Daye,matched,test,0e543371-16be-47d9-b8b8-4a5dfbff6f99,USRC11802921,2020,52
+2,late night drive,Belong to the City,PARTYNEXTDOOR,ambiguous_popular_copy,test,c5e348c5-3cc4-4a40-87e2-ddc0467314e2,USWB11401863,2014,75
+3,late night drive,Fight the Feeling (feat. Kendrick Lamar & Iman Omari),Mac Miller,ambiguous_popular_copy,test,c1a1214e-086a-46b7-83dd-40456926ec29,USA2P1829656,2012,65
+4,late night drive,Love Galore (feat. Travis Scott),SZA,ambiguous_popular_copy,test,b235a6a3-3773-4274-b5c8-6fd09ee2d6c6,USRC11700886,2017,78
+5,late night drive,Club Paradise,Drake,matched,dev,4abd3005-779c-47eb-af7d-2a358b9e4324,USUG11902771,2019,28
+6,late night drive,Citgo,Chief Keef,matched,test,9b34d27f-e325-4736-a3e2-59636c0c680f,USUM71214709,2012,46
+7,late night drive,Solo,Future,matched,test,871e6545-3651-4d93-8b44-0ad03f3cfcad,USSM11701750,2017,0
+8,late night drive,Unforgettable (feat. Young Jeezy),Drake,matched,test,7a50fbd9-4fe5-4d98-a5cf-4aa8e9c1b5df,USCM51000258,2010,50
+9,late night drive,Pretty Little Fears (feat. J. Cole),6LACK,ambiguous_popular_copy,dev,e2a01cff-cc19-42af-a4bf-b924d4ed08b0,USUM71812666,2018,69
+10,late night drive,Sativa (feat. Swae Lee),Jhené Aiko,ambiguous_popular_copy,dev,914b96b3-8dd2-4db3-8a14-d8310eaaf4e3,USUM71710460,2017,76
+11,late night drive,Delilah (pull me out of this),Fred again.. & Delilah Montagu,matched_equivalent,test,46be4d44-caf1-41f1-9ff9-5a8bd660bd80,GBAHS2201419,2022,70
+12,late night drive,Fast Car,Luke Combs,matched,test,e2b3c5de-da8e-4687-a265-69b538dc4fbb,US6XF2200436,2023,82
+13,late night drive,Waves,Luke Bryan,matched,dev,e4241a54-bcfe-4fc0-821f-caf57bca8b27,USUG12100296,2021,51
+14,late night drive,Right My Wrongs,Bryson Tiller,matched,dev,d211e7bb-4d7b-4df1-a7d4-a8fe3994a7b2,USRC11502201,2015,79
+15,late night drive,The Color Violet,Tory Lanez,matched,test,c5dd91d6-dc84-4751-b525-06185c609dae,QZTGW2100275,2021,83
+16,dancing on the beach,Love Never Felt So Good,Michael Jackson & Justin Timberlake,matched,dev,af7948a5-c3a0-4528-bd69-29b4a8f60afd,USSM11401760,2014,68
+17,dancing on the beach,"Love With A Quality (feat. Damian ""Jr. Gong"" Marley)",KAROL G,matched,test,b15b801d-b18f-49e8-b5bc-9deefe6ae5f4,USUM71904907,2019,10
+18,dancing on the beach,Jamming,Bob Marley & The Wailers,matched,dev,1e3c890f-76af-4b36-8422-6bbd7ee3ccd4,USIR27700013,1977,39
+19,dancing on the beach,The Good Good (feat. Iza Lach),Snoop Lion,matched,dev,f8c3664e-263b-46f9-b3ca-4c0eeb6fca34,USRC11300300,,39
+20,dancing on the beach,Hey Baby (feat. Mos Def),Stephen Marley featuring Mos Def,matched,test,0fe7b078-9168-4ca0-89ee-32915cf0f0b6,USUM70621652,,53
+21,dancing on the beach,Lisztomania,Phoenix,matched,dev,e77b0347-1fda-4a83-bad0-ad8252ffd976,FR31Q0900001,2009,69
+22,dancing on the beach,Mona June (feat. Angela Hunte),Slightly Stoopid,matched,dev,3a783ea2-4bb9-4f0c-b7a9-80e08df321e5,USME31201182,,42
+23,dancing on the beach,Passionfruit,Drake,matched_equivalent,dev,f578c128-da0d-4d45-86e2-7142b5dd1509,USCM51700072,2017,81
+24,dancing on the beach,Teen Scene (feat. Buddy),Maeta,matched_equivalent,test,efe8f5b0-bdff-4cb8-b7ad-4857edbe99a8,QMJMT2003065,2021,42
+25,dancing on the beach,Take My Mind,WizTheMc & bees & honey,matched,dev,b7396b11-7ee4-4dad-b6df-ad87acbbef22,DE1FB2500191,2025,63
+26,workout,Waterfalls (feat. Sam Harper & Bobby Harvey),James Hype,matched,test,66f514fa-be6d-4df1-9ea2-b689a9b19577,GBUM72504512,2025,77
+27,workout,If U Want My Heart,"KETTAMA, DJ HEARTSTRING & KLP",matched,dev,1d710205-23c8-4619-b99c-113987276891,CBEFB2500977,2025,54
+28,workout,solo (KETTAMA remix),Fred again.. & Blanco,matched,dev,5d2c4b84-5f24-4603-a94e-7507ce45cefc,GBAHS2600024,2026,40
+29,workout,Mannequin Challenge (feat. Juice WRLD),Young Thug,ambiguous_popular_copy,dev,3c029eef-153a-4ea0-bfdf-c0da0be97329,USAT21904894,2019,21
+30,workout,Fly Away XTC,KETTAMA,matched,test,697d081a-fb25-43b1-8a91-06d5efcc3351,USZXT2351948,2023,54
+31,workout,DNA,Empire Of The Sun,matched,dev,d763719e-3039-4ab1-9f14-cf6f978a8bd2,AUEI11300005,2013,45
+32,workout,Sleazy Flow (Remix) [feat. Lil Baby],SleazyWorld Go,matched_equivalent,test,4722ae24-4e06-4a99-a761-7d7dc6605e3d,USUG12202987,2022,62
+33,workout,Finally,Swedish House Mafia & Alicia Keys,matched,dev,0a988ad0-6e49-46db-b039-c36f4d3c9d42,USUG12405837,2024,70
+34,workout,Chasing the Sun,The Wanted,ambiguous_popular_copy,test,67baa53b-ec25-4ea7-a574-c03b784ecd50,GBUM71202380,2012,65
+35,workout,Bust Down,Trippie Redd,matched,test,ec34cb7e-eae1-4fb5-b549-ee1b9b7610c3,QMEU31714047,2017,49
+36,workout,Save Me,Chief Keef,matched,dev,97211daa-baa5-4ede-900a-55062dc6a45a,USZEG1500773,2015,61
+37,workout,SIRENS,Travis Scott,matched_equivalent,dev,5077a76c-a18e-4d2d-b205-dc0335080b7d,USSM12305009,2023,66
+38,workout,Clarity (feat. Foxes),Zedd,ambiguous_popular_copy,dev,6f5a3918-a389-4757-8109-ff171ad662e8,USUM71210662,2012,74
+39,morning groove,Play That Funky Music,Wild Cherry,ambiguous_popular_copy,test,679c3917-8351-4b1f-9892-d73c625fb639,USSM19912699,1976,69
+40,morning groove,Smooth (feat. Rob Thomas),Santana,matched,dev,c819a939-9653-4f70-99b2-a9f5b47b4006,USAR19900033,1999,67
+41,morning groove,You Rock My World,Michael Jackson,matched,dev,2ef9986b-e4c8-4a54-83dd-f42bd2a9b235,USSM10109858,2001,66
+42,morning groove,Paradise,Sade,matched,test,deadea74-a4e4-40ff-9c69-aab22c19fd08,GBBBM8900001,1988,69
+43,morning groove,No Church in the Wild (feat. Frank Ocean & The-Dream),JAŸ-Z & Kanye West,matched,dev,14b8ef90-4761-4394-af9d-d6c22fed0319,USUM71111617,2011,74
+44,morning groove,What You Know,Two Door Cinema Club,matched,dev,5fc9f6e9-c67f-4c66-8da2-0a875d2855bb,FRU700900116,2010,77
+45,morning groove,FM,Steely Dan,not_found,,,,,
+46,morning groove,London Summers,Odeal,matched,test,c78b72d2-8961-4aba-b0a3-5da2e0c6da44,QM6P42599098,,58
+47,morning groove,Me+U,Omar+,not_found,,,,,
+48,morning groove,"Feel Good Inc. (feat. David Jolicoeur, Kelvin Mercer & Vincent Mason)",Gorillaz & De La Soul,matched,dev,9b501423-5d80-4961-b3a5-d39f1ab7e15b,GBAYE0500172,2005,85
+49,morning groove,Poor Thang,J. Cole,matched,test,3146b020-ecfd-4697-a2b7-c6eb45cb1233,USUG12600539,2026,0
+50,morning groove,One of These Nights,Eagles,duration_mismatch,,,,,
+51,morning groove,The 6th Sense,Common,matched,dev,35fc8382-dcc4-49de-9a60-ac0cd9a2ba1f,USMC10000195,,8
+52,morning groove,Puff Lah,KAYTRANADA,matched,test,6e0c2de7-ec2e-4996-9b58-963830023db7,USRC11903721,2019,43
+53,morning groove,Early In The Morning,The Gap Band,ambiguous_popular_copy,dev,3838d0c6-2720-42fd-8450-9783f6acb6ea,USMR18287009,,46
+54,morning groove,Night On the Town,Eric Darius,matched,test,a910d842-5973-4f07-9fd0-cf78de881865,USHOM0400002,2004,17
+55,morning groove,Return of the Mack,Mark Morrison,ambiguous_popular_copy,dev,26f4d584-05fd-404f-b819-48dae32d1bdf,GBAHT0200668,1996,73
+56,morning groove,Lively Up Yourself,Bob Marley & The Wailers,duration_mismatch,,,,,
+57,morning groove,Breathe Deeper (Lil Yachty Remix),Tame Impala & Lil Yachty,matched,test,9cd44b11-29f1-4495-98a1-4eae248176fb,AUUM72100307,2021,49
+58,morning groove,Superstar (feat. Matthew Santos),Lupe Fiasco,matched,test,dbd822bd-6897-429a-9b3c-0ef6bf27e48c,USAT20704985,2007,67
+59,morning groove,Buffalo Soldier,Bob Marley & The Wailers,matched,test,93bc7147-c167-41ce-9c77-0e8b4b59978e,USIR28300004,1983,61
+60,morning groove,Burnin' It Down,Jason Aldean,not_found,,,,,
+61,morning groove,Sundress,A$AP Rocky,matched_equivalent,test,d22e9d42-c65c-4b10-b37b-e7482a7a3455,USRC11803252,2018,81
+62,morning groove,SUN CAME OUT,Gunna,ambiguous_popular_copy,dev,903b36e4-14da-4dff-9ef0-ae95898932d5,QMCE32000359,2020,52
+63,morning groove,BLUE SKY,Kid Cudi,matched,dev,57fee987-f3e8-4204-b9b2-168b2596e157,USUM72312226,2024,2
+64,late night drive,Ghost Town (feat. PARTYNEXTDOOR),Kanye West,matched,dev,d9cf05d5-69f5-4227-95bc-74ae993962a2,USUM71807761,2018,77
+65,late night drive,Power Trip (feat. Miguel),J. Cole,ambiguous_popular_copy,dev,229e440c-7555-4f93-9239-fd88e140418e,USQX91300310,2013,77
+66,late night drive,Pound Cake / Paris Morton Music 2 (feat. JAŸ-Z),Drake,not_found,,,,,
+67,late night drive,Poetic Justice (feat. Drake),Kendrick Lamar,ambiguous_popular_copy,dev,bed76293-8c35-4a3d-b06f-124189f81782,USUM71211004,2012,64
+68,late night drive,All The Stars,"Kendrick Lamar, SZA",matched_equivalent,test,0b3f3bb9-af0c-43e9-848c-2547285e674d,USUM71713947,2018,86
+69,late night drive,Lost,Frank Ocean,ambiguous_popular_copy,dev,761be64e-1f93-4d69-8b59-6b126b1a8226,USUM71207186,2012,81
+70,late night drive,R.I.P. SCREW,Travis Scott,not_found,,,,,
+71,late night drive,She's Alright,Zach Bryan,not_found,,,,,
+72,late night drive,Night Changes,One Direction,matched,dev,12f90a69-c629-4142-bcdf-c61d7abe912f,GBHMU1400165,2014,87
+73,late night drive,The Party & The After Party,The Weeknd,not_found,,,,,
+74,dancing on the beach,Walking on a Dream,Empire Of The Sun,matched,test,daf45b4c-d427-4076-aa53-348a6f46354d,AUEI10800039,2008,78
+75,dancing on the beach,Kids,MGMT,matched_equivalent,dev,b265cbf1-9879-4e46-9d78-c006bd9ffaab,USSM10702135,2007,78
+76,dancing on the beach,"Club Can't Handle Me (feat. David Guetta) [From ""Step Up 3D""]",Flo Rida,not_found,,,,,
+77,dancing on the beach,Escape (The Pina Colada Song),Rupert Holmes,matched,test,457d58b0-acc9-49bc-9d7a-a78aec451c58,USMC17948997,1979,73
+78,dancing on the beach,September,"Earth, Wind & Fire",ambiguous_popular_copy,dev,d2cf3dce-fec7-43ba-8020-25c3ec1700c1,USSM17800845,1978,80
+79,dancing on the beach,Lady Killers II,G-Eazy,matched,test,9bcf9b25-8c1a-423b-852d-e3f2f9f91442,TCAIA2495220,2013,78
+80,dancing on the beach,Flashed Junk Mind,Milky Chance,matched,test,05592ef7-c24d-46b1-9ce7-e8b27cc80fcf,DEL211300732,2013,66
+81,dancing on the beach,Everywhere,Fleetwood Mac,ambiguous_popular_copy,test,5036a697-c2b9-46fb-837d-c94b10295adb,USWB19900202,1987,65
+82,dancing on the beach,I Got You (I Feel Good),James Brown & The Famous Flames,matched,dev,8309322b-60b3-4c91-967e-6f3862f4fddd,USF066625050,1965,68
+83,dancing on the beach,Closer (feat. Halsey),The Chainsmokers,matched,dev,b55c74ef-2895-44a3-a016-a292497af637,USQX91601347,2016,85
+84,dancing on the beach,Wait for Me,Kings of Leon,matched,test,42124732-4895-4140-9b12-6836e0be44d6,USRC11300789,2013,62
+85,dancing on the beach,adore u,Fred again.. & Obongjayar,matched,test,4feba3f4-03cf-4f26-aa97-f76b3d6b58c0,GBAHS2300908,2023,69
+86,dancing on the beach,Tongue Tied,GROUPLOVE,matched,test,70314b98-c416-4a6c-85b8-f50007ba34a2,USAT21101334,2011,75
+87,dancing on the beach,U Are My High,DJ Snake & Future,matched,dev,e909337b-0fb4-4e14-8bd8-c37cbb9c8de1,USUG12103124,2021,71
+88,dancing on the beach,Say Hey (I Love You) [feat. Cherine Anderson],Michael Franti & Spearhead,ambiguous_popular_copy,test,c88bed4c-aff2-4a60-90c3-7afe8c789a91,USEP40806106,2008,60
+89,workout,NO BYSTANDERS,Travis Scott,ambiguous_popular_copy,test,949b7b21-07ce-46ff-a03b-0e55c33aa5b6,USSM11806663,2018,70
+90,workout,Don't Play (feat. The 1975 & Big Sean),Travis Scott,not_found,,,,,
+91,workout,LVL,A$AP Rocky,ambiguous_popular_copy,test,1a94f7f6-9d77-4734-9311-3d080fa028c8,USRC11201447,2013,76
+92,workout,Hook Up,"Quality Control, Offset & Lil Baby",matched,dev,c3d8851a-b3cd-413a-8522-99f2e5c5fbcd,USUM71713679,2017,43
+93,workout,I Was Lovin' You (feat. Dots Per Inch & Ayak) [TS7 Remix],James Hype,not_found,,,,,
+94,workout,m.A.A.d city (feat. MC Eiht),Kendrick Lamar,not_found,,,,,
+95,workout,Sold Out Dates (feat. Lil Baby),Gunna,matched,test,25eec225-c49f-421f-b3b6-540ed5a61e1a,QZ5FA1752325,2018,65
+96,workout,"Shook Ones, Pt. II",Mobb Deep,not_found,,,,,
+97,workout,Neon Jungle,Arte Bionico,matched,test,bf35f465-7e4d-493e-8fbc-31df61b2f622,DEL029410013,,8
+98,workout,I Like It (feat. Pitbull),Enrique Iglesias,matched,test,8b7662af-6bf0-47ba-b88e-c6aae8f5f634,GBUM71003038,2010,64
+99,workout,F****d A Fan,Veeze & Rylo Rodriguez,not_found,,,,,
+100,workout,MONEY ON THE DASH - SPED UP,Elley Duhé & Whethan,matched,dev,38b9f940-7ae2-49c2-9aff-2d3b48421384,QZLBC2201771,2023,76

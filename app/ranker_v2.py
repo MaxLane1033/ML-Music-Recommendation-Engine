@@ -11,10 +11,12 @@ numbers: approach_testing.pdf for the initial comparison, phase2_experiments.md 
     sliders multiply them.
   * The score blends vibe closeness with ReccoBeats popularity (both z-scored within the
     pool): for a vibe defined by hits, popularity carries real signal.
-  * Feedback (Rank Recs): the profile is nudged 30% toward songs ranked #1-2 and 15% away
-    from songs ranked #4-5 (the app's original rule, now in the new feature space). A
-    simulated-feedback test found a "push down anything near #4-5" penalty hurt (#4-5 of
-    five are usually still decent matches), so it is not used.
+  * Feedback (thumbs up / down): the profile moves 50% of the way toward the average
+    thumbs-up song and 6x the distance away from the average thumbs-down song. Chosen in
+    experiments/feedback_strength.py (closed-pool simulation on the hand-labeled playlist):
+    the dislike push is what helps, peaking around 6; the like pull is best near 0.5. The
+    earlier 1-5 "Rank Recs" rule (30% toward #1-2, 15% away from #4-5) was no better than
+    no feedback in that test.
 Everything here is plain numpy so it stays readable and dependency-free.
 """
 
@@ -40,8 +42,8 @@ UNKNOWN_YEAR = 1950          # far from any pop era: unknown-year tracks rank lo
 DEFAULT_POPULARITY_BETA = 0.25  # best on dev vibes of 3/5/10 seeds: more playlist hits AND more on-era picks than 0.5 or 1.0
 DEFAULT_PROFILE = "centroid"  # or "knn"
 KNN_K = 2
-LIKE_PULL = 0.3
-DISLIKE_PUSH = 0.15
+LIKE_PULL = 0.5     # thumbs up: move this fraction of the way toward the liked songs
+DISLIKE_PUSH = 6.0  # thumbs down: move this many times the distance away from the disliked songs
 
 _MEAN = np.array([_CONST["mean"][c] for c in COLUMNS])
 _STD = np.array([_CONST["std"][c] if not c.startswith("key_") else 1.0 for c in COLUMNS])
@@ -86,7 +88,8 @@ def _profile_matrix(tracks: list[dict], fallback_year: float) -> np.ndarray:
 
 def score(seed_tracks: list[dict], candidates: list[dict], *, slider_weights: dict[str, float] | None = None,
           liked_tracks: list[dict] | None = None, disliked_tracks: list[dict] | None = None,
-          popularity_beta: float = DEFAULT_POPULARITY_BETA, profile: str = DEFAULT_PROFILE) -> tuple[np.ndarray, np.ndarray]:
+          popularity_beta: float = DEFAULT_POPULARITY_BETA, profile: str = DEFAULT_PROFILE,
+          like_pull: float = LIKE_PULL, dislike_push: float = DISLIKE_PUSH) -> tuple[np.ndarray, np.ndarray]:
     """Returns (score, closeness) per candidate; higher score = recommend first.
 
     closeness is the vibe-only part (negative weighted distance), used for the match
@@ -100,7 +103,7 @@ def score(seed_tracks: list[dict], candidates: list[dict], *, slider_weights: di
         d = np.stack([np.sqrt(_group_sq(Xc, p) @ w) for p in Xs], axis=1)
         dist = np.sort(d, axis=1)[:, :min(KNN_K, len(Xs))].mean(1)
     else:
-        centre = profile_centre(seed_tracks, liked_tracks, disliked_tracks)
+        centre = profile_centre(seed_tracks, liked_tracks, disliked_tracks, like_pull, dislike_push)
         dist = np.sqrt(_group_sq(Xc, centre) @ w)
     closeness = -dist
     s = _z(closeness) + popularity_beta * _z(np.array([float(c.get("popularity") or 0) for c in candidates]))
@@ -108,14 +111,15 @@ def score(seed_tracks: list[dict], candidates: list[dict], *, slider_weights: di
 
 
 def profile_centre(seed_tracks: list[dict], liked_tracks: list[dict] | None = None,
-                   disliked_tracks: list[dict] | None = None) -> np.ndarray:
+                   disliked_tracks: list[dict] | None = None, like_pull: float = LIKE_PULL,
+                   dislike_push: float = DISLIKE_PUSH) -> np.ndarray:
     years = [t["era"] for t in seed_tracks if t.get("era")]
     vibe_year = float(np.mean(years)) if years else float(_CONST["mean"]["era"])
     centre = _profile_matrix(seed_tracks, vibe_year).mean(0)
     if liked_tracks:
-        centre = centre + LIKE_PULL * (_profile_matrix(liked_tracks, vibe_year).mean(0) - centre)
+        centre = centre + like_pull * (_profile_matrix(liked_tracks, vibe_year).mean(0) - centre)
     if disliked_tracks:
-        centre = centre - DISLIKE_PUSH * (_profile_matrix(disliked_tracks, vibe_year).mean(0) - centre)
+        centre = centre - dislike_push * (_profile_matrix(disliked_tracks, vibe_year).mean(0) - centre)
     return centre
 
 

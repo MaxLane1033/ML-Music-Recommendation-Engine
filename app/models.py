@@ -76,6 +76,9 @@ class RecommendedSong(Base):
     # match-score ordering) so both are preserved -- future feedback-driven tuning
     # (e.g. Rocchio-style centroid nudging) can compare the two.
     user_rank: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    # Thumbs feedback: 1 = thumbs up, -1 = thumbs down, None = no feedback yet.
+    # Replaces the 1-5 ranking; user_rank is kept only so older rounds still count.
+    thumbs: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     round: Mapped["RecommendationRound"] = relationship(back_populates="songs")
 

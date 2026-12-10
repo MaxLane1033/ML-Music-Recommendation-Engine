@@ -230,10 +230,18 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=400,
                             detail=f"Add at least {MIN_SEEDS} seed songs before generating recommendations.")
 
-    # ---- profile songs: seeds + feedback
-    ranked = [song for r in vibe.rounds for song in r.songs if song.user_rank is not None]
-    liked_ids = [s_.reccobeats_id for s_ in ranked if s_.user_rank <= 2]
-    disliked_ids = [s_.reccobeats_id for s_ in ranked if s_.user_rank >= 4]
+    # ---- profile songs: seeds + thumbs feedback (older rounds ranked 1-5 still count:
+    # #1-2 as thumbs up, #4-5 as thumbs down)
+    def vote(song):
+        if song.thumbs is not None:
+            return song.thumbs
+        if song.user_rank is not None:
+            return 1 if song.user_rank <= 2 else -1 if song.user_rank >= 4 else 0
+        return 0
+
+    rated = [song for r in vibe.rounds for song in r.songs]
+    liked_ids = [s_.reccobeats_id for s_ in rated if vote(s_) == 1]
+    disliked_ids = [s_.reccobeats_id for s_ in rated if vote(s_) == -1]
     seed_ids = [s_.reccobeats_id for s_ in vibe.seeds]
     profile_ids = list(dict.fromkeys(seed_ids + liked_ids))
     known_ids = list(dict.fromkeys(profile_ids + disliked_ids))
@@ -303,9 +311,14 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
     # popular tracks more (up to 0.475); 1.0 ignores popularity entirely.
     beta = 0.5 * (1.0 - fraction)
     sliders = {k: v for k, v in (vibe.feature_weights or {}).items() if k in ranker_v2.FEATURE_NAMES}
-    scores, closeness = ranker_v2.score(seeds_p, candidates, slider_weights=sliders, liked_tracks=liked,
-                                        disliked_tracks=disliked, popularity_beta=beta)
-    centre = ranker_v2.profile_centre(seeds_p, liked, disliked)
+    scores, _ = ranker_v2.score(seeds_p, candidates, slider_weights=sliders, liked_tracks=liked,
+                                disliked_tracks=disliked, popularity_beta=beta)
+    # Ranking uses the full feedback (the strong thumbs-down push moves the profile well past
+    # the seeds). The match % and explanation shown to the user describe closeness to the
+    # seeds + thumbs-up songs, so they stay meaningful.
+    _, closeness = ranker_v2.score(seeds_p, candidates, slider_weights=sliders, liked_tracks=liked,
+                                   popularity_beta=beta)
+    centre = ranker_v2.profile_centre(seeds_p, liked)
     order = sorted(range(len(candidates)), key=lambda i: -scores[i])[:RECS_PER_ROUND]
     matches = ranker_v2.match_percent(closeness, sliders)
 
@@ -326,26 +339,18 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
     return round_
 
 
-@router.put("/{vibe_id}/rounds/{round_id}/rank", response_model=schemas.RoundOut)
-def submit_round_rank(
-    vibe_id: int, round_id: int, payload: schemas.RoundRankSubmission, db: Session = Depends(get_db)
-):
+@router.put("/{vibe_id}/rounds/{round_id}/songs/{song_id}/thumbs", response_model=schemas.RecommendedSongOut)
+def set_thumbs(vibe_id: int, round_id: int, song_id: int, payload: schemas.SongThumbs,
+               db: Session = Depends(get_db)):
+    """Thumbs up (1), thumbs down (-1) or clear (null) one recommended song."""
     _get_vibe_or_404(db, vibe_id)
-
     round_ = db.get(models.RecommendationRound, round_id)
     if round_ is None or round_.vibe_id != vibe_id:
         raise HTTPException(status_code=404, detail="Round not found")
-
-    songs_by_id = {song.id: song for song in round_.songs}
-    if set(payload.song_ids) != set(songs_by_id):
-        raise HTTPException(
-            status_code=400,
-            detail="Ranking must include exactly the songs in this round, each exactly once.",
-        )
-
-    for position, song_id in enumerate(payload.song_ids, start=1):
-        songs_by_id[song_id].user_rank = position
-
+    song = next((s_ for s_ in round_.songs if s_.id == song_id), None)
+    if song is None:
+        raise HTTPException(status_code=404, detail="Song not found in this round")
+    song.thumbs = payload.thumbs
     db.commit()
-    db.refresh(round_)
-    return round_
+    db.refresh(song)
+    return song

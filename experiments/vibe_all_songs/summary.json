@@ -1,0 +1,767 @@
+{
+ "songs": 85,
+ "per_vibe": {
+  "late night drive": 21,
+  "dancing on the beach": 24,
+  "workout": 20,
+  "morning groove": 20
+ },
+ "draws_per_vibe": 500,
+ "settings": 402,
+ "random_expected_hits": {
+  "late night drive": 1.0,
+  "dancing on the beach": 1.19,
+  "workout": 0.94,
+  "morning groove": 0.94
+ },
+ "app_as_shipped": {
+  "config": "centroid, app weights, year x1.0, popularity 0.25, all features",
+  "spec": {
+   "family": "ranker",
+   "profile": "centroid",
+   "weights": "app",
+   "year": 1.0,
+   "popularity": 0.25,
+   "features": "all"
+  },
+  "late night drive": 2.648,
+  "dancing on the beach": 0.848,
+  "workout": 0.92,
+  "morning groove": 1.952,
+  "all": 1.592,
+  "se": 0.026
+ },
+ "popularity_only": {
+  "config": "popularity",
+  "spec": {
+   "family": "popularity"
+  },
+  "late night drive": 2.75,
+  "dancing on the beach": 0.784,
+  "workout": 0,
+  "morning groove": 0.742,
+  "all": 1.069,
+  "se": 0.024
+ },
+ "random": {
+  "config": "random",
+  "spec": {
+   "family": "random"
+  },
+  "late night drive": 0.978,
+  "dancing on the beach": 1.176,
+  "workout": 0.868,
+  "morning groove": 0.934,
+  "all": 0.989,
+  "se": 0.019
+ },
+ "top10": [
+  {
+   "config": "centroid, app weights, year x0.5, popularity 0.1, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "centroid",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.1,
+    "features": "core"
+   },
+   "late night drive": 2.778,
+   "dancing on the beach": 0.98,
+   "workout": 1.536,
+   "morning groove": 2.196,
+   "all": 1.873,
+   "se": 0.026
+  },
+  {
+   "config": "centroid, app weights, year x0.5, popularity 0.25, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "centroid",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.25,
+    "features": "core"
+   },
+   "late night drive": 3.072,
+   "dancing on the beach": 0.958,
+   "workout": 1.232,
+   "morning groove": 2.18,
+   "all": 1.861,
+   "se": 0.027
+  },
+  {
+   "config": "centroid, app weights, year x1.0, popularity 0.1, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "centroid",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.1,
+    "features": "core"
+   },
+   "late night drive": 2.918,
+   "dancing on the beach": 0.902,
+   "workout": 1.276,
+   "morning groove": 2.32,
+   "all": 1.854,
+   "se": 0.028
+  },
+  {
+   "config": "nearest-3, app weights, year x0.0, popularity 0.1, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-3",
+    "weights": "app",
+    "year": 0.0,
+    "popularity": 0.1,
+    "features": "core"
+   },
+   "late night drive": 1.86,
+   "dancing on the beach": 1.03,
+   "workout": 2.31,
+   "morning groove": 2.202,
+   "all": 1.851,
+   "se": 0.023
+  },
+  {
+   "config": "centroid, app weights, year x0.5, popularity 0.5, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "centroid",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.5,
+    "features": "core"
+   },
+   "late night drive": 3.246,
+   "dancing on the beach": 0.96,
+   "workout": 0.85,
+   "morning groove": 2.294,
+   "all": 1.837,
+   "se": 0.029
+  },
+  {
+   "config": "nearest-3, app weights, year x0.0, popularity 0.0, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-3",
+    "weights": "app",
+    "year": 0.0,
+    "popularity": 0.0,
+    "features": "core"
+   },
+   "late night drive": 1.504,
+   "dancing on the beach": 0.936,
+   "workout": 2.43,
+   "morning groove": 2.48,
+   "all": 1.837,
+   "se": 0.024
+  },
+  {
+   "config": "centroid, app weights, year x1.0, popularity 0.25, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "centroid",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.25,
+    "features": "core"
+   },
+   "late night drive": 3.178,
+   "dancing on the beach": 0.92,
+   "workout": 0.906,
+   "morning groove": 2.31,
+   "all": 1.829,
+   "se": 0.029
+  },
+  {
+   "config": "nearest-2, app weights, year x0.0, popularity 0.0, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-2",
+    "weights": "app",
+    "year": 0.0,
+    "popularity": 0.0,
+    "features": "core"
+   },
+   "late night drive": 1.312,
+   "dancing on the beach": 0.976,
+   "workout": 2.508,
+   "morning groove": 2.448,
+   "all": 1.811,
+   "se": 0.024
+  },
+  {
+   "config": "nearest-3, learned(0.01) weights, year x1.0, popularity 0.0, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-3",
+    "weights": "learned(0.01)",
+    "year": 1.0,
+    "popularity": 0.0,
+    "features": "all"
+   },
+   "late night drive": 1.77,
+   "dancing on the beach": 1.124,
+   "workout": 2.38,
+   "morning groove": 1.882,
+   "all": 1.789,
+   "se": 0.026
+  },
+  {
+   "config": "nearest-3, app weights, year x0.5, popularity 0.1, core features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-3",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.1,
+    "features": "core"
+   },
+   "late night drive": 2.624,
+   "dancing on the beach": 1.058,
+   "workout": 1.896,
+   "morning groove": 1.544,
+   "all": 1.78,
+   "se": 0.025
+  }
+ ],
+ "bottom10": [
+  {
+   "config": "nearest-1, app weights, year x0.5, popularity 0.25, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.25,
+    "features": "all"
+   },
+   "late night drive": 1.854,
+   "dancing on the beach": 0.738,
+   "workout": 1.582,
+   "morning groove": 0.388,
+   "all": 1.141,
+   "se": 0.022
+  },
+  {
+   "config": "nearest-1, app weights, year x0.5, popularity 0.1, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.1,
+    "features": "all"
+   },
+   "late night drive": 1.422,
+   "dancing on the beach": 0.708,
+   "workout": 2.002,
+   "morning groove": 0.348,
+   "all": 1.12,
+   "se": 0.024
+  },
+  {
+   "config": "nearest-1, app weights, year x1.0, popularity 0.25, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.25,
+    "features": "all"
+   },
+   "late night drive": 2.114,
+   "dancing on the beach": 0.726,
+   "workout": 1.166,
+   "morning groove": 0.464,
+   "all": 1.117,
+   "se": 0.023
+  },
+  {
+   "config": "nearest-1, app weights, year x1.0, popularity 0.0, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.0,
+    "features": "all"
+   },
+   "late night drive": 1.182,
+   "dancing on the beach": 0.652,
+   "workout": 2.254,
+   "morning groove": 0.3,
+   "all": 1.097,
+   "se": 0.025
+  },
+  {
+   "config": "nearest-1, app weights, year x1.0, popularity 0.1, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.1,
+    "features": "all"
+   },
+   "late night drive": 1.582,
+   "dancing on the beach": 0.734,
+   "workout": 1.714,
+   "morning groove": 0.356,
+   "all": 1.097,
+   "se": 0.023
+  },
+  {
+   "config": "nearest-1, app weights, year x0.5, popularity 0.5, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.5,
+    "features": "all"
+   },
+   "late night drive": 2.27,
+   "dancing on the beach": 0.778,
+   "workout": 0.9,
+   "morning groove": 0.41,
+   "all": 1.089,
+   "se": 0.023
+  },
+  {
+   "config": "popularity",
+   "spec": {
+    "family": "popularity"
+   },
+   "late night drive": 2.75,
+   "dancing on the beach": 0.784,
+   "workout": 0,
+   "morning groove": 0.742,
+   "all": 1.069,
+   "se": 0.024
+  },
+  {
+   "config": "nearest-1, app weights, year x0.5, popularity 0.0, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 0.5,
+    "popularity": 0.0,
+    "features": "all"
+   },
+   "late night drive": 1.088,
+   "dancing on the beach": 0.61,
+   "workout": 2.204,
+   "morning groove": 0.344,
+   "all": 1.062,
+   "se": 0.025
+  },
+  {
+   "config": "nearest-1, app weights, year x1.0, popularity 0.5, all features",
+   "spec": {
+    "family": "ranker",
+    "profile": "nearest-1",
+    "weights": "app",
+    "year": 1.0,
+    "popularity": 0.5,
+    "features": "all"
+   },
+   "late night drive": 2.388,
+   "dancing on the beach": 0.752,
+   "workout": 0.52,
+   "morning groove": 0.528,
+   "all": 1.047,
+   "se": 0.024
+  },
+  {
+   "config": "random",
+   "spec": {
+    "family": "random"
+   },
+   "late night drive": 0.978,
+   "dancing on the beach": 1.176,
+   "workout": 0.868,
+   "morning groove": 0.934,
+   "all": 0.989,
+   "se": 0.019
+  }
+ ],
+ "best_per_vibe": {
+  "late night drive": {
+   "config": "centroid, app weights, year x0.5, popularity 0.5, core features",
+   "hits": 3.246
+  },
+  "dancing on the beach": {
+   "config": "cosine k=1, no year, all features",
+   "hits": 1.862
+  },
+  "workout": {
+   "config": "nearest-1, app weights, year x1.0, popularity 0.0, core features",
+   "hits": 3.04
+  },
+  "morning groove": {
+   "config": "nearest-3, learned(1.0) weights, year x0.0, popularity 0.0, core features",
+   "hits": 2.664
+  }
+ },
+ "setting_effects": {
+  "profile": {
+   "centroid": {
+    "late night drive": 2.003,
+    "dancing on the beach": 0.806,
+    "workout": 1.631,
+    "morning groove": 1.805,
+    "all": 1.561
+   },
+   "nearest-1": {
+    "late night drive": 1.237,
+    "dancing on the beach": 1.158,
+    "workout": 2.181,
+    "morning groove": 1.105,
+    "all": 1.42
+   },
+   "nearest-2": {
+    "late night drive": 1.548,
+    "dancing on the beach": 1.071,
+    "workout": 2.132,
+    "morning groove": 1.332,
+    "all": 1.521
+   },
+   "nearest-3": {
+    "late night drive": 1.726,
+    "dancing on the beach": 1.055,
+    "workout": 2.045,
+    "morning groove": 1.529,
+    "all": 1.589
+   }
+  },
+  "weights": {
+   "app": {
+    "late night drive": 2.071,
+    "dancing on the beach": 0.947,
+    "workout": 1.744,
+    "morning groove": 1.431,
+    "all": 1.548
+   },
+   "equal": {
+    "late night drive": 1.489,
+    "dancing on the beach": 1.09,
+    "workout": 2.116,
+    "morning groove": 1.22,
+    "all": 1.479
+   },
+   "learned(0.01)": {
+    "late night drive": 1.478,
+    "dancing on the beach": 0.875,
+    "workout": 1.885,
+    "morning groove": 1.71,
+    "all": 1.487
+   },
+   "learned(1.0)": {
+    "late night drive": 1.476,
+    "dancing on the beach": 1.178,
+    "workout": 2.242,
+    "morning groove": 1.411,
+    "all": 1.577
+   }
+  },
+  "year": {
+   "0.0": {
+    "late night drive": 1.447,
+    "dancing on the beach": 1.046,
+    "workout": 2.126,
+    "morning groove": 1.559,
+    "all": 1.544
+   },
+   "0.5": {
+    "late night drive": 1.688,
+    "dancing on the beach": 1.014,
+    "workout": 1.975,
+    "morning groove": 1.386,
+    "all": 1.516
+   },
+   "1.0": {
+    "late night drive": 1.751,
+    "dancing on the beach": 1.008,
+    "workout": 1.89,
+    "morning groove": 1.384,
+    "all": 1.508
+   }
+  },
+  "popularity": {
+   "0.0": {
+    "late night drive": 1.301,
+    "dancing on the beach": 0.991,
+    "workout": 2.391,
+    "morning groove": 1.547,
+    "all": 1.557
+   },
+   "0.1": {
+    "late night drive": 1.529,
+    "dancing on the beach": 1.038,
+    "workout": 2.205,
+    "morning groove": 1.455,
+    "all": 1.557
+   },
+   "0.25": {
+    "late night drive": 1.726,
+    "dancing on the beach": 1.048,
+    "workout": 1.893,
+    "morning groove": 1.384,
+    "all": 1.513
+   },
+   "0.5": {
+    "late night drive": 1.957,
+    "dancing on the beach": 1.013,
+    "workout": 1.5,
+    "morning groove": 1.385,
+    "all": 1.464
+   }
+  },
+  "features": {
+   "all": {
+    "late night drive": 1.671,
+    "dancing on the beach": 1.107,
+    "workout": 2.148,
+    "morning groove": 1.16,
+    "all": 1.522
+   },
+   "core": {
+    "late night drive": 1.586,
+    "dancing on the beach": 0.938,
+    "workout": 1.846,
+    "morning groove": 1.725,
+    "all": 1.524
+   }
+  }
+ },
+ "learned_weights": {
+  "without late night drive, all, lam 0.01": {
+   "acousticness": 0.096,
+   "danceability": 0.0,
+   "energy": 0.0,
+   "instrumentalness": 0.0,
+   "liveness": 0.004,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.023,
+   "valence": 0.234,
+   "key": 0.0,
+   "mode": 0.3,
+   "era": 0.004
+  },
+  "without dancing on the beach, all, lam 0.01": {
+   "acousticness": 0.119,
+   "danceability": 0.116,
+   "energy": 0.093,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.004,
+   "valence": 0.313,
+   "key": 0.0,
+   "mode": 0.227,
+   "era": 0.006
+  },
+  "without workout, all, lam 0.01": {
+   "acousticness": 0.064,
+   "danceability": 0.062,
+   "energy": 0.142,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.006,
+   "valence": 0.209,
+   "key": 0.045,
+   "mode": 0.036,
+   "era": 0.013
+  },
+  "without morning groove, all, lam 0.01": {
+   "acousticness": 0.105,
+   "danceability": 0.018,
+   "energy": 0.091,
+   "instrumentalness": 0.0,
+   "liveness": 0.012,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.0,
+   "valence": 0.121,
+   "key": 0.009,
+   "mode": 0.318,
+   "era": 0.012
+  },
+  "without late night drive, core, lam 0.01": {
+   "acousticness": 0.102,
+   "danceability": 0.0,
+   "energy": 0.0,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.023,
+   "valence": 0.237,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.007
+  },
+  "without dancing on the beach, core, lam 0.01": {
+   "acousticness": 0.119,
+   "danceability": 0.12,
+   "energy": 0.085,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.011,
+   "valence": 0.316,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.008
+  },
+  "without workout, core, lam 0.01": {
+   "acousticness": 0.063,
+   "danceability": 0.061,
+   "energy": 0.141,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.006,
+   "valence": 0.208,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.013
+  },
+  "without morning groove, core, lam 0.01": {
+   "acousticness": 0.109,
+   "danceability": 0.011,
+   "energy": 0.087,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.0,
+   "speechiness": 0.0,
+   "tempo": 0.0,
+   "valence": 0.122,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.013
+  },
+  "without late night drive, all, lam 1.0": {
+   "acousticness": 0.972,
+   "danceability": 0.919,
+   "energy": 0.833,
+   "instrumentalness": 0.479,
+   "liveness": 0.611,
+   "loudness": 0.111,
+   "speechiness": 0.614,
+   "tempo": 0.569,
+   "valence": 0.958,
+   "key": 0.974,
+   "mode": 0.991,
+   "era": 0.081
+  },
+  "without dancing on the beach, all, lam 1.0": {
+   "acousticness": 0.942,
+   "danceability": 0.973,
+   "energy": 0.89,
+   "instrumentalness": 0.407,
+   "liveness": 0.589,
+   "loudness": 0.14,
+   "speechiness": 0.802,
+   "tempo": 0.698,
+   "valence": 0.98,
+   "key": 0.97,
+   "mode": 0.975,
+   "era": 0.196
+  },
+  "without workout, all, lam 1.0": {
+   "acousticness": 0.924,
+   "danceability": 0.932,
+   "energy": 0.956,
+   "instrumentalness": 0.628,
+   "liveness": 0.636,
+   "loudness": 0.132,
+   "speechiness": 0.648,
+   "tempo": 0.487,
+   "valence": 0.945,
+   "key": 0.979,
+   "mode": 0.955,
+   "era": 0.181
+  },
+  "without morning groove, all, lam 1.0": {
+   "acousticness": 0.931,
+   "danceability": 0.909,
+   "energy": 0.858,
+   "instrumentalness": 0.558,
+   "liveness": 0.794,
+   "loudness": 0.109,
+   "speechiness": 0.64,
+   "tempo": 0.353,
+   "valence": 0.892,
+   "key": 0.982,
+   "mode": 0.998,
+   "era": 0.237
+  },
+  "without late night drive, core, lam 1.0": {
+   "acousticness": 0.951,
+   "danceability": 0.886,
+   "energy": 0.796,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.059,
+   "speechiness": 0.598,
+   "tempo": 0.52,
+   "valence": 0.901,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.102
+  },
+  "without dancing on the beach, core, lam 1.0": {
+   "acousticness": 0.91,
+   "danceability": 0.949,
+   "energy": 0.871,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.084,
+   "speechiness": 0.78,
+   "tempo": 0.658,
+   "valence": 0.954,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.242
+  },
+  "without workout, core, lam 1.0": {
+   "acousticness": 0.889,
+   "danceability": 0.894,
+   "energy": 0.928,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.073,
+   "speechiness": 0.635,
+   "tempo": 0.423,
+   "valence": 0.905,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.164
+  },
+  "without morning groove, core, lam 1.0": {
+   "acousticness": 0.89,
+   "danceability": 0.879,
+   "energy": 0.836,
+   "instrumentalness": 0.0,
+   "liveness": 0.0,
+   "loudness": 0.052,
+   "speechiness": 0.632,
+   "tempo": 0.32,
+   "valence": 0.883,
+   "key": 0.0,
+   "mode": 0.0,
+   "era": 0.172
+  }
+ }
+}

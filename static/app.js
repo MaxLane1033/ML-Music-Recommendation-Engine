@@ -170,10 +170,6 @@ function renderSeedChips() {
   el.generateBtn.textContent = hasRounds ? "Generate 5 more" : "Generate recommendations";
 }
 
-// roundId -> { active: bool, order: [songId,...], confirmation?: string }
-// Ephemeral UI-only state for the "Rank Recs" flow -- not part of the persisted vibe.
-const rankingState = {};
-
 function renderRounds() {
   el.rounds.innerHTML = "";
   for (const round of state.currentVibe.rounds) {
@@ -189,160 +185,41 @@ function buildRoundCard(round) {
   headerRow.className = "round-header";
 
   const heading = document.createElement("h3");
-  heading.textContent = `Round ${round.round_number} (from ${round.seed_count_at_time} seed songs)`;
+  heading.textContent = `Round ${round.round_number}`;
   headerRow.appendChild(heading);
 
-  const entry = rankingState[round.id];
-  const rankBtn = document.createElement("button");
-  rankBtn.type = "button";
-  rankBtn.textContent = entry && entry.active ? "Cancel ranking" : "Rank Recs";
-  rankBtn.addEventListener("click", () => toggleRanking(round));
-  headerRow.appendChild(rankBtn);
+  const sub = document.createElement("span");
+  sub.className = "round-sub";
+  const rated = round.songs.filter((s) => s.thumbs === 1 || s.thumbs === -1).length;
+  sub.textContent = `from ${round.seed_count_at_time} seed songs · ${rated}/${round.songs.length} rated`;
+  headerRow.appendChild(sub);
 
   roundDiv.appendChild(headerRow);
 
-  if (entry && entry.confirmation) {
-    const msg = document.createElement("p");
-    msg.className = "rank-confirmation";
-    msg.textContent = entry.confirmation;
-    roundDiv.appendChild(msg);
-  }
+  const hint = document.createElement("p");
+  hint.className = "hint";
+  hint.textContent = "Thumbs up the songs that fit this vibe, thumbs down the ones that don't. Your next round uses your votes.";
+  roundDiv.appendChild(hint);
 
-  if (entry && entry.active) {
-    roundDiv.appendChild(buildRankingList(round));
-  } else {
-    for (const song of round.songs) {
-      roundDiv.appendChild(buildSongCard(song));
-    }
+  for (const song of round.songs) {
+    roundDiv.appendChild(buildSongCard(song, round));
   }
-
   return roundDiv;
 }
 
-function toggleRanking(round) {
-  const current = rankingState[round.id];
-  if (current && current.active) {
-    delete rankingState[round.id];
-  } else {
-    const order = [...round.songs]
-      .sort((a, b) => (a.user_rank ?? a.rank) - (b.user_rank ?? b.rank))
-      .map((s) => s.id);
-    rankingState[round.id] = { active: true, order };
-  }
-  renderRounds();
-}
-
-function buildRankingList(round) {
-  const wrap = document.createElement("div");
-  wrap.className = "ranking-list";
-
-  const hint = document.createElement("p");
-  hint.className = "hint";
-  hint.textContent = "Drag to reorder, or use the arrows — #1 is your best match, #5 your worst.";
-  wrap.appendChild(hint);
-
-  const entry = rankingState[round.id];
-  const songsById = Object.fromEntries(round.songs.map((s) => [s.id, s]));
-
-  const rows = document.createElement("div");
-  rows.className = "ranking-rows";
-
-  let dragFromIndex = null;
-
-  entry.order.forEach((songId, index) => {
-    const song = songsById[songId];
-    const row = document.createElement("div");
-    row.className = "ranking-row";
-    row.draggable = true;
-
-    row.addEventListener("dragstart", () => {
-      dragFromIndex = index;
-      row.classList.add("dragging");
-    });
-    row.addEventListener("dragend", () => row.classList.remove("dragging"));
-    row.addEventListener("dragover", (e) => e.preventDefault());
-    row.addEventListener("drop", (e) => {
-      e.preventDefault();
-      if (dragFromIndex === null || dragFromIndex === index) return;
-      moveRankingItem(round, dragFromIndex, index);
-    });
-
-    const posBadge = document.createElement("span");
-    posBadge.className = "rank-position";
-    posBadge.textContent = `#${index + 1}`;
-    row.appendChild(posBadge);
-
-    if (song.thumbnail_url) {
-      const img = document.createElement("img");
-      img.className = "thumb";
-      img.src = song.thumbnail_url;
-      row.appendChild(img);
-    }
-
-    const label = document.createElement("span");
-    label.className = "ranking-label";
-    label.textContent = `${song.title} — ${song.artist}`;
-    row.appendChild(label);
-
-    const arrows = document.createElement("span");
-    arrows.className = "ranking-arrows";
-
-    const upBtn = document.createElement("button");
-    upBtn.type = "button";
-    upBtn.textContent = "↑";
-    upBtn.disabled = index === 0;
-    upBtn.addEventListener("click", () => moveRankingItem(round, index, index - 1));
-    arrows.appendChild(upBtn);
-
-    const downBtn = document.createElement("button");
-    downBtn.type = "button";
-    downBtn.textContent = "↓";
-    downBtn.disabled = index === entry.order.length - 1;
-    downBtn.addEventListener("click", () => moveRankingItem(round, index, index + 1));
-    arrows.appendChild(downBtn);
-
-    row.appendChild(arrows);
-    rows.appendChild(row);
-  });
-
-  wrap.appendChild(rows);
-
-  const submitBtn = document.createElement("button");
-  submitBtn.type = "button";
-  submitBtn.textContent = "Submit";
-  submitBtn.addEventListener("click", () => submitRanking(round));
-  wrap.appendChild(submitBtn);
-
-  return wrap;
-}
-
-function moveRankingItem(round, fromIndex, toIndex) {
-  const entry = rankingState[round.id];
-  const [moved] = entry.order.splice(fromIndex, 1);
-  entry.order.splice(toIndex, 0, moved);
-  renderRounds();
-}
-
-async function submitRanking(round) {
-  const entry = rankingState[round.id];
+async function setThumbs(round, song, value) {
+  const next = song.thumbs === value ? null : value; // clicking the same thumb again clears it
   try {
-    await api(`/api/vibes/${state.currentVibe.id}/rounds/${round.id}/rank`, {
-      method: "PUT",
-      body: JSON.stringify({ song_ids: entry.order }),
-    });
+    const updated = await api(
+      `/api/vibes/${state.currentVibe.id}/rounds/${round.id}/songs/${song.id}/thumbs`,
+      { method: "PUT", body: JSON.stringify({ thumbs: next }) },
+    );
+    song.thumbs = updated.thumbs;
   } catch (err) {
     alert(err.message);
     return;
   }
-  state.currentVibe = await api(`/api/vibes/${state.currentVibe.id}`);
-  rankingState[round.id] = { active: false, confirmation: "Your preferences have been updated." };
   renderRounds();
-  setTimeout(() => {
-    if (rankingState[round.id]) {
-      delete rankingState[round.id].confirmation;
-      renderRounds();
-    }
-  }, 3000);
 }
 
 el.weightsToggle.addEventListener("click", () => {
@@ -406,9 +283,16 @@ async function saveWeight(key, value) {
   });
 }
 
-function buildSongCard(song) {
+function buildSongCard(song, round) {
   const card = document.createElement("div");
   card.className = "song-card";
+  if (song.thumbs === 1) card.classList.add("liked");
+  if (song.thumbs === -1) card.classList.add("disliked");
+
+  const rankBadge = document.createElement("span");
+  rankBadge.className = "rec-rank";
+  rankBadge.textContent = String(song.rank).padStart(2, "0");
+  card.appendChild(rankBadge);
 
   if (song.thumbnail_url) {
     const img = document.createElement("img");
@@ -427,9 +311,6 @@ function buildSongCard(song) {
   const score = document.createElement("div");
   score.className = "score";
   score.textContent = `Match: ${song.match_score}%`;
-  if (song.user_rank) {
-    score.textContent += ` — Your rank: #${song.user_rank}`;
-  }
   meta.appendChild(score);
 
   const explanation = document.createElement("div");
@@ -448,6 +329,23 @@ function buildSongCard(song) {
   }
 
   card.appendChild(meta);
+
+  if (round) {
+    const votes = document.createElement("div");
+    votes.className = "votes";
+    for (const [value, icon, label] of [[1, "\u{1F44D}", "Fits the vibe"], [-1, "\u{1F44E}", "Doesn't fit"]]) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vote " + (value === 1 ? "up" : "down") + (song.thumbs === value ? " selected" : "");
+      btn.textContent = icon;
+      btn.title = label;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("aria-pressed", song.thumbs === value ? "true" : "false");
+      btn.addEventListener("click", () => setThumbs(round, song, value));
+      votes.appendChild(btn);
+    }
+    card.appendChild(votes);
+  }
   return card;
 }
 

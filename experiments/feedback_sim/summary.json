@@ -1,0 +1,101 @@
+{
+ "songs": 85,
+ "draws_per_vibe": 500,
+ "rounds": 4,
+ "results": {
+  "App as shipped": {
+   "none": {
+    "hits_per_round": [
+     1.58,
+     1.45,
+     1.32,
+     1.19
+    ],
+    "rounds_2_to_4_total": 3.96,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 5.37,
+     "dancing on the beach": 4.83,
+     "workout": 3.27,
+     "morning groove": 2.36
+    }
+   },
+   "app ranking": {
+    "hits_per_round": [
+     1.58,
+     1.44,
+     1.34,
+     1.17
+    ],
+    "rounds_2_to_4_total": 3.95,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 5.55,
+     "dancing on the beach": 4.77,
+     "workout": 3.29,
+     "morning groove": 2.2
+    }
+   },
+   "thumbs": {
+    "hits_per_round": [
+     1.58,
+     1.58,
+     1.41,
+     1.15
+    ],
+    "rounds_2_to_4_total": 4.14,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 5.61,
+     "dancing on the beach": 4.66,
+     "workout": 3.85,
+     "morning groove": 2.46
+    }
+   }
+  },
+  "Best setting from all-songs run": {
+   "none": {
+    "hits_per_round": [
+     1.87,
+     1.42,
+     1.29,
+     1.16
+    ],
+    "rounds_2_to_4_total": 3.88,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 4.52,
+     "dancing on the beach": 3.88,
+     "workout": 4.19,
+     "morning groove": 2.91
+    }
+   },
+   "app ranking": {
+    "hits_per_round": [
+     1.87,
+     1.49,
+     1.33,
+     1.17
+    ],
+    "rounds_2_to_4_total": 4.0,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 4.72,
+     "dancing on the beach": 3.87,
+     "workout": 4.54,
+     "morning groove": 2.85
+    }
+   },
+   "thumbs": {
+    "hits_per_round": [
+     1.87,
+     1.56,
+     1.35,
+     1.24
+    ],
+    "rounds_2_to_4_total": 4.14,
+    "rounds_2_to_4_by_vibe": {
+     "late night drive": 4.81,
+     "dancing on the beach": 3.86,
+     "workout": 4.96,
+     "morning groove": 2.94
+    }
+   }
+  }
+ }
+}

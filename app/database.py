@@ -43,6 +43,9 @@ def run_lightweight_migrations() -> None:
         if "user_rank" not in columns:
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE recommended_songs ADD COLUMN user_rank INTEGER"))
+        if "thumbs" not in columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE recommended_songs ADD COLUMN thumbs INTEGER"))
 
     if "vibes" in table_names:
         columns = {col["name"] for col in inspect(engine).get_columns("vibes")}
