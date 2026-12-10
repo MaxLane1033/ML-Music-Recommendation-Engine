@@ -90,12 +90,15 @@ class VibeDetail(BaseModel):
     rounds: list[RoundOut]
     feature_weights: dict[str, float] | None = None
     popularity_fraction: float | None = None
+    source: str | None = None
 
     class Config:
         from_attributes = True
 
     @model_validator(mode="after")
     def _fill_defaults(self) -> "VibeDetail":
+        if self.source is None:
+            self.source = "catalog"
         # Phase 2: slider values are multipliers on the ranker's learned weights; 1.0 = as learned.
         merged = {f: 1.0 for f in FEATURE_NAMES}
         merged.update({k: v for k, v in (self.feature_weights or {}).items() if k in FEATURE_NAMES})
@@ -111,6 +114,18 @@ class FeatureWeightsUpdate(BaseModel):
 
 class PopularityFractionUpdate(BaseModel):
     popularity_fraction: float
+
+
+class SourceUpdate(BaseModel):
+    source: Literal["catalog", "playlist"]
+
+
+class PlaylistSong(BaseModel):
+    reccobeats_id: str
+    title: str
+    artist: str
+    label: str
+    spotify_url: str | None = None
 
 
 class SongThumbs(BaseModel):

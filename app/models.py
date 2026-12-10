@@ -19,6 +19,9 @@ class Vibe(Base):
     # drawn from -- e.g. 0.5 = only the more popular half is eligible, 1.0 = no popularity
     # restriction at all. None means "use the default" -- see routers.vibes.DEFAULT_POPULARITY_FRACTION.
     popularity_fraction: Mapped[float | None] = mapped_column(Float, nullable=True)
+    # Where recommendations come from: "catalog" (ReccoBeats' catalogue) or "playlist" (only the
+    # hand-labeled playlist, as in the experiments). None means "catalog".
+    source: Mapped[str | None] = mapped_column(String, nullable=True)
 
     seeds: Mapped[list["SeedSong"]] = relationship(
         back_populates="vibe", cascade="all, delete-orphan", order_by="SeedSong.added_at"

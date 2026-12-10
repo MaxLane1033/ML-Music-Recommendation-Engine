@@ -251,6 +251,73 @@ input[type="range"] {
   accent-color: var(--orange);
 }
 
+/* ---------- recommendation source switch ---------- */
+
+.source-switch {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.source-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-right: 6px;
+}
+
+.source-option {
+  margin: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+}
+
+.source-option.active {
+  background: var(--teal);
+  color: var(--card);
+}
+
+#source-hint {
+  margin-bottom: 18px;
+}
+
+select {
+  font: inherit;
+  padding: 6px 10px;
+  margin: 4px 0 8px 6px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+#playlist-pick-panel {
+  margin: 6px 0 10px;
+}
+
+#playlist-pick-list {
+  max-width: 560px;
+  max-height: 280px;
+  overflow-y: auto;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+
+.label-chip {
+  display: inline-block;
+  margin: 4px 0 2px 6px;
+  padding: 1px 8px;
+  font-size: 0.8em;
+  font-weight: 700;
+  color: var(--card);
+  background: var(--plum);
+  border-radius: 999px;
+}
+
 /* ---------- search & seeds ---------- */
 
 #search-results {

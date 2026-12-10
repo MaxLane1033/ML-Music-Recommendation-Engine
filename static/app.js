@@ -31,6 +31,12 @@ const el = {
   generateBtn: document.getElementById("generate-btn"),
   generateError: document.getElementById("generate-error"),
   rounds: document.getElementById("rounds"),
+  sourceButtons: document.querySelectorAll(".source-option"),
+  sourceHint: document.getElementById("source-hint"),
+  playlistPickToggle: document.getElementById("playlist-pick-toggle"),
+  playlistPickPanel: document.getElementById("playlist-pick-panel"),
+  playlistLabelFilter: document.getElementById("playlist-label-filter"),
+  playlistPickList: document.getElementById("playlist-pick-list"),
 };
 
 const MIN_SEEDS = 3;
@@ -99,6 +105,7 @@ async function deleteVibe(vibe) {
 
 async function selectVibe(id) {
   state.currentVibe = await api(`/api/vibes/${id}`);
+  if (state.currentVibe.source === "playlist") await loadPlaylist();
   renderSidebar();
   renderVibeView();
 }
@@ -116,10 +123,93 @@ function renderVibeView() {
   el.artistTrackList.innerHTML = "";
   el.weightsPanel.classList.add("hidden");
   el.generateError.classList.add("hidden");
+  el.playlistPickPanel.classList.add("hidden");
+  renderSource();
   renderSeedChips();
   renderRounds();
   renderWeights();
   renderPopularitySlider();
+}
+
+// ---------- recommendation source: ReccoBeats catalogue or the hand-labeled playlist ----------
+
+const SOURCE_HINTS = {
+  catalog: "Recommendations come from ReccoBeats' whole catalogue.",
+  playlist: "Recommendations come only from our 108 hand-labeled playlist songs, the same pool as the experiments. Each song shows its label.",
+};
+
+async function loadPlaylist() {
+  if (!state.playlist) {
+    state.playlist = await api("/api/playlist");
+    state.playlistLabel = Object.fromEntries(state.playlist.map((s) => [s.reccobeats_id, s.label]));
+    const labels = [...new Set(state.playlist.map((s) => s.label))].sort();
+    el.playlistLabelFilter.innerHTML = "";
+    for (const value of ["", ...labels]) {
+      const opt = document.createElement("option");
+      opt.value = value;
+      opt.textContent = value || "All vibes";
+      el.playlistLabelFilter.appendChild(opt);
+    }
+  }
+  return state.playlist;
+}
+
+function isPlaylistMode() {
+  return state.currentVibe && state.currentVibe.source === "playlist";
+}
+
+function renderSource() {
+  const source = state.currentVibe.source || "catalog";
+  el.sourceButtons.forEach((btn) => {
+    const active = btn.dataset.source === source;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  el.sourceHint.textContent = SOURCE_HINTS[source];
+  el.playlistPickToggle.classList.toggle("hidden", source !== "playlist");
+  if (source !== "playlist") el.playlistPickPanel.classList.add("hidden");
+}
+
+el.sourceButtons.forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    if (btn.dataset.source === state.currentVibe.source) return;
+    try {
+      state.currentVibe = await api(`/api/vibes/${state.currentVibe.id}/source`, {
+        method: "PUT",
+        body: JSON.stringify({ source: btn.dataset.source }),
+      });
+      if (isPlaylistMode()) await loadPlaylist();
+    } catch (err) {
+      alert(err.message);
+      return;
+    }
+    renderSource();
+    renderRounds();
+  });
+});
+
+el.playlistPickToggle.addEventListener("click", async () => {
+  el.playlistPickPanel.classList.toggle("hidden");
+  if (!el.playlistPickPanel.classList.contains("hidden")) {
+    await loadPlaylist();
+    renderPlaylistPicker();
+  }
+});
+
+el.playlistLabelFilter.addEventListener("change", renderPlaylistPicker);
+
+function renderPlaylistPicker() {
+  const seedIds = new Set(state.currentVibe.seeds.map((s) => s.reccobeats_id));
+  const wanted = el.playlistLabelFilter.value;
+  const songs = state.playlist
+    .filter((s) => !seedIds.has(s.reccobeats_id) && (!wanted || s.label === wanted))
+    .map((s) => ({ ...s, title: s.title, artist: `${s.artist}  ·  ${s.label}` }));
+  renderTrackRows(el.playlistPickList, songs, async (song) => {
+    const original = state.playlist.find((s) => s.reccobeats_id === song.reccobeats_id);
+    await addSeed({ reccobeats_id: original.reccobeats_id, title: original.title, artist: original.artist,
+                    spotify_url: original.spotify_url });
+    renderPlaylistPicker();
+  });
 }
 
 function renderPopularitySlider() {
@@ -312,6 +402,14 @@ function buildSongCard(song, round) {
   score.className = "score";
   score.textContent = `Match: ${song.match_score}%`;
   meta.appendChild(score);
+
+  const label = isPlaylistMode() && state.playlistLabel ? state.playlistLabel[song.reccobeats_id] : null;
+  if (label) {
+    const chip = document.createElement("span");
+    chip.className = "label-chip";
+    chip.textContent = label;
+    meta.appendChild(chip);
+  }
 
   const explanation = document.createElement("div");
   explanation.className = "explanation";

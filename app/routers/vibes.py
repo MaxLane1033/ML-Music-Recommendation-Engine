@@ -6,7 +6,8 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from .. import language_filter, models, musicbrainz_client, ranker_v2, reccobeats_client, recommender, schemas, spotify_art
+from .. import (labeled_playlist, language_filter, models, musicbrainz_client, ranker_v2, reccobeats_client,
+               recommender, schemas, spotify_art)
 from ..database import get_db
 
 router = APIRouter(prefix="/api/vibes", tags=["vibes"])
@@ -210,6 +211,74 @@ def update_popularity_fraction(
     return vibe
 
 
+@router.put("/{vibe_id}/source", response_model=schemas.VibeDetail)
+def update_source(vibe_id: int, payload: schemas.SourceUpdate, db: Session = Depends(get_db)):
+    """Where recommendations come from: "catalog" (ReccoBeats) or "playlist" (hand-labeled songs only)."""
+    vibe = _get_vibe_or_404(db, vibe_id)
+    vibe.source = payload.source
+    db.commit()
+    db.refresh(vibe)
+    return vibe
+
+
+def _playlist_candidates(seen_ids: set[str], seen_keys: set[tuple[str, str]]) -> list[dict]:
+    """Every labeled-playlist song not yet used as a seed or recommended (closed pool, as in the
+    experiments). Features, years and popularity are bundled, so no API calls are needed."""
+    candidates = [dict(c) for c in labeled_playlist.SONGS
+                  if c["reccobeats_id"] not in seen_ids and _song_key(c["title"], c["artist"]) not in seen_keys]
+    if not candidates:
+        raise HTTPException(status_code=400, detail="Every song in the labeled playlist has already been "
+                                                    "recommended or used as a seed for this vibe.")
+    return candidates
+
+
+def _catalog_candidates(db: Session, vibe: models.Vibe, profile_ids: list[str], seen_ids: set[str],
+                        seen_keys: set[tuple[str, str]]) -> list[dict]:
+    """Phase-2 retrieval from ReccoBeats' catalogue, cleaned and enriched (see generate_recommendations)."""
+    # ---- retrieval: one seed-only call per seed, rotated across rounds
+    rng = random.Random(f"{vibe.id}:{len(vibe.rounds)}")
+    retrieval_seeds = profile_ids[:]
+    rng.shuffle(retrieval_seeds)
+    results = [reccobeats_client.get_seed_recommendations(sid) for sid in retrieval_seeds[:RETRIEVAL_SEEDS_PER_ROUND]]
+    if not any(results):
+        raise HTTPException(status_code=502, detail="ReccoBeats returned no recommendations. Try again in a moment.")
+    if not all(results):
+        _log.warning("vibe %s: %d of %d retrieval calls came back empty", vibe.id,
+                     sum(1 for r in results if not r), len(results))
+
+    # ---- clean
+    pool, by_key = [], {}
+    for pos in range(max(len(r) for r in results)):  # interleave calls so no single seed dominates
+        for r in results:
+            if pos >= len(r):
+                continue
+            c = r[pos]
+            key = _song_key(c["title"], c["artist"])
+            if c["reccobeats_id"] in seen_ids or key in seen_keys:
+                continue
+            dedupe = c.get("isrc") or key
+            if dedupe in by_key or key in by_key:
+                continue
+            if not language_filter.is_english(c["title"], c["artist"]):
+                continue
+            by_key[dedupe] = by_key[key] = c
+            pool.append(c)
+    pool = sorted(pool, key=lambda c: -(c.get("popularity") or 0))[:FEATURE_CANDIDATE_CAP]
+
+    feats = _ensure_audio_features(db, [c["reccobeats_id"] for c in pool])
+    pool = [c for c in pool if c["reccobeats_id"] in feats]
+    if not pool:
+        raise HTTPException(status_code=502,
+                            detail="No usable English-language candidates came back. Try again, or add a few more seeds.")
+    era = _ensure_genre_era(db, [c["isrc"] for c in pool if c.get("isrc")])
+    candidates = [{**c, **feats[c["reccobeats_id"]],
+                   "era": (era.get(c.get("isrc") or "") or {}).get("release_year")} for c in pool]
+    known_year = sum(1 for c in candidates if c["era"])
+    if known_year < 0.3 * len(candidates):  # normal is ~55-60%; far lower means MusicBrainz lookups failed
+        _log.warning("vibe %s: only %d of %d candidates have a release year", vibe.id, known_year, len(candidates))
+    return candidates
+
+
 @router.post("/{vibe_id}/generate", response_model=schemas.RoundOut)
 def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
     """Phase-2 pipeline (see phase2_experiments.md for the evidence behind each step):
@@ -260,50 +329,15 @@ def generate_recommendations(vibe_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=502,
                             detail="Couldn't fetch audio features for enough seed songs. Try again in a moment.")
 
-    # ---- retrieval: one seed-only call per seed, rotated across rounds
-    rng = random.Random(f"{vibe.id}:{len(vibe.rounds)}")
-    retrieval_seeds = profile_ids[:]
-    rng.shuffle(retrieval_seeds)
-    results = [reccobeats_client.get_seed_recommendations(sid) for sid in retrieval_seeds[:RETRIEVAL_SEEDS_PER_ROUND]]
-    if not any(results):
-        raise HTTPException(status_code=502, detail="ReccoBeats returned no recommendations. Try again in a moment.")
-    if not all(results):
-        _log.warning("vibe %s: %d of %d retrieval calls came back empty", vibe.id,
-                     sum(1 for r in results if not r), len(results))
-
-    # ---- clean
     seen_ids = set(seed_ids) | {song.reccobeats_id for r in vibe.rounds for song in r.songs}
     seen_keys = {_song_key(s_.title, s_.artist) for s_ in vibe.seeds} | {
         _song_key(song.title, song.artist) for r in vibe.rounds for song in r.songs}
-    pool, by_key = [], {}
-    for pos in range(max(len(r) for r in results)):  # interleave calls so no single seed dominates
-        for r in results:
-            if pos >= len(r):
-                continue
-            c = r[pos]
-            key = _song_key(c["title"], c["artist"])
-            if c["reccobeats_id"] in seen_ids or key in seen_keys:
-                continue
-            dedupe = c.get("isrc") or key
-            if dedupe in by_key or key in by_key:
-                continue
-            if not language_filter.is_english(c["title"], c["artist"]):
-                continue
-            by_key[dedupe] = by_key[key] = c
-            pool.append(c)
-    pool = sorted(pool, key=lambda c: -(c.get("popularity") or 0))[:FEATURE_CANDIDATE_CAP]
 
-    feats = _ensure_audio_features(db, [c["reccobeats_id"] for c in pool])
-    pool = [c for c in pool if c["reccobeats_id"] in feats]
-    if not pool:
-        raise HTTPException(status_code=502,
-                            detail="No usable English-language candidates came back. Try again, or add a few more seeds.")
-    era = _ensure_genre_era(db, [c["isrc"] for c in pool if c.get("isrc")])
-    candidates = [{**c, **feats[c["reccobeats_id"]],
-                   "era": (era.get(c.get("isrc") or "") or {}).get("release_year")} for c in pool]
-    known_year = sum(1 for c in candidates if c["era"])
-    if known_year < 0.3 * len(candidates):  # normal is ~55-60%; far lower means MusicBrainz lookups failed
-        _log.warning("vibe %s: only %d of %d candidates have a release year", vibe.id, known_year, len(candidates))
+    # ---- candidates: ReccoBeats' catalogue (default) or only the hand-labeled playlist
+    if (vibe.source or "catalog") == "playlist":
+        candidates = _playlist_candidates(seen_ids, seen_keys)
+    else:
+        candidates = _catalog_candidates(db, vibe, profile_ids, seen_ids, seen_keys)
 
     # ---- rank
     fraction = vibe.popularity_fraction or recommender.DEFAULT_POPULARITY_FRACTION

@@ -52,3 +52,6 @@ def run_lightweight_migrations() -> None:
         if "popularity_fraction" not in columns:
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE vibes ADD COLUMN popularity_fraction FLOAT"))
+        if "source" not in columns:
+            with engine.begin() as conn:
+                conn.execute(text("ALTER TABLE vibes ADD COLUMN source VARCHAR"))

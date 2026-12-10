@@ -34,6 +34,13 @@
       <div id="vibe-view" class="hidden">
         <h2 id="vibe-title"></h2>
 
+        <div class="source-switch" role="group" aria-label="Recommend from">
+          <span class="source-label">Recommend from</span>
+          <button type="button" class="source-option" data-source="catalog">All of ReccoBeats</button>
+          <button type="button" class="source-option" data-source="playlist">Our labeled playlist</button>
+        </div>
+        <p id="source-hint" class="hint"></p>
+
         <section id="seed-section">
           <h3>Seed songs</h3>
           <p class="hint">Add 3-5 songs that capture this vibe. The more you add, the better the recommendations.</p>
@@ -43,6 +50,13 @@
           <button id="artist-filter-toggle" type="button">Filter by artist</button>
           <input id="artist-filter-input" type="text" placeholder="Artist name" autocomplete="off" class="hidden" />
           <div id="search-results"></div>
+
+          <button id="playlist-pick-toggle" type="button" class="hidden">Pick seeds from the playlist</button>
+          <div id="playlist-pick-panel" class="hidden">
+            <label class="hint" for="playlist-label-filter">Show</label>
+            <select id="playlist-label-filter"></select>
+            <div id="playlist-pick-list"></div>
+          </div>
 
           <button id="artist-browse-toggle" type="button">Browse by artist</button>
           <div id="artist-browse-panel" class="hidden">

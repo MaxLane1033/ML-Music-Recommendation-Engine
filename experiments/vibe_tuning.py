@@ -80,7 +80,8 @@ def fetch_songs(blocks=LABEL_BLOCKS, page_tag="apple-page-100") -> list[dict]:
                "duration_ms": it.get("duration") or 0}
         out, extra = match_one(row)
         song = {"position": pos, "label": label, "title": row["title"], "artist": row["artist"],
-                "reccobeats_id": out["reccobeats_id"], "isrc": out["isrc"], "match_status": out["status"]}
+                "reccobeats_id": out["reccobeats_id"], "isrc": out["isrc"], "match_status": out["status"],
+                "spotify_url": out["spotify_url"] or None}
         if out["reccobeats_id"]:
             song.update(extra["features"] or audio_features(out["reccobeats_id"]))
             song["popularity"] = out["rb_popularity"] or 0
