@@ -1,0 +1,157 @@
+{
+ "playlist": "https://music.apple.com/us/playlist/ml-project/pl.u-e98lMR9uagyRagm",
+ "random_seed": 1261,
+ "seeds_per_vibe": 5,
+ "results": [
+  {
+   "vibe": "late night drive",
+   "seeds": [
+    "Belong to the City - PARTYNEXTDOOR",
+    "Citgo - Chief Keef",
+    "The Color Violet - Tory Lanez",
+    "Roll Some Mo - Lucky Daye",
+    "Delilah (pull me out of this) - Fred again.. & Delilah Montagu"
+   ],
+   "remaining_songs": 11,
+   "remaining_matched_on_reccobeats": 10,
+   "recommendations": [
+    {
+     "rank": 1,
+     "title": "DAISIES",
+     "artist": "Justin Bieber",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 2,
+     "title": "No One Noticed",
+     "artist": "The Marías",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 3,
+     "title": "Sweet",
+     "artist": "Cigarettes After Sex",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 4,
+     "title": "Stargirl Interlude",
+     "artist": "The Weeknd, Lana Del Rey",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 5,
+     "title": "bellyache",
+     "artist": "Billie Eilish",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    }
+   ],
+   "hits": 0
+  },
+  {
+   "vibe": "dancing on the beach",
+   "seeds": [
+    "Love Never Felt So Good - Michael Jackson & Justin Timberlake",
+    "The Good Good (feat. Iza Lach) - Snoop Lion",
+    "Teen Scene (feat. Buddy) - Maeta",
+    "Love With A Quality (feat. Damian \"Jr. Gong\" Marley) - KAROL G",
+    "Passionfruit - Drake"
+   ],
+   "remaining_songs": 10,
+   "remaining_matched_on_reccobeats": 5,
+   "recommendations": [
+    {
+     "rank": 1,
+     "title": "Is There Someone Else?",
+     "artist": "The Weeknd",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 2,
+     "title": "Your Love (9PM)",
+     "artist": "ATB, Topic, A7S",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 3,
+     "title": "Wish (feat. Trippie Redd) - Trippie Mix",
+     "artist": "Diplo, Trippie Redd",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 4,
+     "title": "New Light",
+     "artist": "John Mayer",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 5,
+     "title": "No Doubt",
+     "artist": "ENHYPEN",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    }
+   ],
+   "hits": 0
+  },
+  {
+   "vibe": "workout",
+   "seeds": [
+    "DNA - Empire Of The Sun",
+    "Clarity (feat. Foxes) - Zedd",
+    "Fly Away XTC - KETTAMA",
+    "SIRENS - Travis Scott",
+    "Waterfalls (feat. Sam Harper & Bobby Harvey) - James Hype"
+   ],
+   "remaining_songs": 10,
+   "remaining_matched_on_reccobeats": 8,
+   "recommendations": [
+    {
+     "rank": 1,
+     "title": "Lose Control",
+     "artist": "Teddy Swims",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 2,
+     "title": "Prada",
+     "artist": "cassö, RAYE, D-Block Europe",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 3,
+     "title": "RADAR",
+     "artist": "Playboi Carti",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 4,
+     "title": "Everyday",
+     "artist": "Ariana Grande, Future",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    },
+    {
+     "rank": 5,
+     "title": "CRANK",
+     "artist": "Playboi Carti",
+     "same_vibe_hit": false,
+     "other_vibe_song": false
+    }
+   ],
+   "hits": 0
+  }
+ ]
+}

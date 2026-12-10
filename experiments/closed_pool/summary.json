@@ -1,0 +1,205 @@
+{
+ "n_songs_used": 38,
+ "draws_per_vibe": 100,
+ "seeds": 5,
+ "top_k": 5,
+ "random_seed": 1261,
+ "vibes": {
+  "late night drive": {
+   "songs": 15,
+   "same_vibe_candidates": 10,
+   "candidates": 33,
+   "random_expected_hits": 1.52
+  },
+  "dancing on the beach": {
+   "songs": 10,
+   "same_vibe_candidates": 5,
+   "candidates": 33,
+   "random_expected_hits": 0.76
+  },
+  "workout": {
+   "songs": 13,
+   "same_vibe_candidates": 8,
+   "candidates": 33,
+   "random_expected_hits": 1.21
+  }
+ },
+ "methods": {
+  "App ranker (with popularity boost)": {
+   "late night drive": {
+    "mean_hits": 3.18,
+    "se": 0.08,
+    "at_least_one": 1.0
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.49,
+    "se": 0.06,
+    "at_least_one": 0.42
+   },
+   "workout": {
+    "mean_hits": 1.45,
+    "se": 0.1,
+    "at_least_one": 0.77
+   },
+   "all": {
+    "mean_hits": 1.71,
+    "se": 0.08,
+    "at_least_one": 0.73
+   }
+  },
+  "App ranker (no popularity boost)": {
+   "late night drive": {
+    "mean_hits": 2.18,
+    "se": 0.1,
+    "at_least_one": 0.98
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.3,
+    "se": 0.06,
+    "at_least_one": 0.25
+   },
+   "workout": {
+    "mean_hits": 2.69,
+    "se": 0.14,
+    "at_least_one": 0.91
+   },
+   "all": {
+    "mean_hits": 1.72,
+    "se": 0.09,
+    "at_least_one": 0.71
+   }
+  },
+  "Centroid (audio)": {
+   "late night drive": {
+    "mean_hits": 1.83,
+    "se": 0.08,
+    "at_least_one": 0.94
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.52,
+    "se": 0.06,
+    "at_least_one": 0.49
+   },
+   "workout": {
+    "mean_hits": 2.48,
+    "se": 0.13,
+    "at_least_one": 0.91
+   },
+   "all": {
+    "mean_hits": 1.61,
+    "se": 0.07,
+    "at_least_one": 0.78
+   }
+  },
+  "Centroid (audio + year)": {
+   "late night drive": {
+    "mean_hits": 1.97,
+    "se": 0.08,
+    "at_least_one": 0.96
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.26,
+    "se": 0.04,
+    "at_least_one": 0.26
+   },
+   "workout": {
+    "mean_hits": 2.49,
+    "se": 0.13,
+    "at_least_one": 0.93
+   },
+   "all": {
+    "mean_hits": 1.57,
+    "se": 0.08,
+    "at_least_one": 0.72
+   }
+  },
+  "Nearest neighbors, k=2 (audio)": {
+   "late night drive": {
+    "mean_hits": 1.22,
+    "se": 0.09,
+    "at_least_one": 0.77
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.94,
+    "se": 0.07,
+    "at_least_one": 0.72
+   },
+   "workout": {
+    "mean_hits": 3.2,
+    "se": 0.08,
+    "at_least_one": 1.0
+   },
+   "all": {
+    "mean_hits": 1.79,
+    "se": 0.07,
+    "at_least_one": 0.83
+   }
+  },
+  "Cosine similarity, k=2 (audio)": {
+   "late night drive": {
+    "mean_hits": 1.51,
+    "se": 0.09,
+    "at_least_one": 0.84
+   },
+   "dancing on the beach": {
+    "mean_hits": 1.45,
+    "se": 0.08,
+    "at_least_one": 0.89
+   },
+   "workout": {
+    "mean_hits": 2.6,
+    "se": 0.09,
+    "at_least_one": 0.99
+   },
+   "all": {
+    "mean_hits": 1.85,
+    "se": 0.06,
+    "at_least_one": 0.91
+   }
+  },
+  "Popularity only": {
+   "late night drive": {
+    "mean_hits": 3.08,
+    "se": 0.04,
+    "at_least_one": 1.0
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.54,
+    "se": 0.05,
+    "at_least_one": 0.54
+   },
+   "workout": {
+    "mean_hits": 0,
+    "se": 0.0,
+    "at_least_one": 0.0
+   },
+   "all": {
+    "mean_hits": 1.21,
+    "se": 0.08,
+    "at_least_one": 0.51
+   }
+  },
+  "Random": {
+   "late night drive": {
+    "mean_hits": 1.57,
+    "se": 0.1,
+    "at_least_one": 0.84
+   },
+   "dancing on the beach": {
+    "mean_hits": 0.92,
+    "se": 0.09,
+    "at_least_one": 0.64
+   },
+   "workout": {
+    "mean_hits": 1.35,
+    "se": 0.09,
+    "at_least_one": 0.85
+   },
+   "all": {
+    "mean_hits": 1.28,
+    "se": 0.05,
+    "at_least_one": 0.78
+   }
+  }
+ }
+}
